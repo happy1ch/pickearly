@@ -18,6 +18,12 @@ tags:
   - "AI 메모기"
   - "알리 추천"
 disclosure: "이 글은 알리익스프레스 어필리에이트 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+quick_name: "BOYA Notra Neo — 명함보다 얇은 AI 녹음기"
+quick_price: "₩94,800"
+quick_meta: "12월 3일까지 특가 · 무료 전사 월 320분 · 통화가 와도 녹음이 끊기지 않음"
+quick_url: "https://s.click.aliexpress.com/e/_c3wbmTVR"
+quick_cta: "알리에서 보기"
+quick_note: "NEWYES Ailog(₩56,700) 비교는 본문 2장 · 제휴 링크"
 takeaways:
   - "이 기기는 <b>기기 값보다 '앱 이용 조건'</b>에서 갈립니다. 한국어 전사 지원 여부가 아직 판매 페이지에 확정 표기되어 있지 않습니다."
   - "무료 전사량은 BOYA 월 320분, NEWYES 월 600분이지만 <b>초과 요금</b>은 NEWYES가 훨씬 비쌉니다."

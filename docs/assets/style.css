@@ -1031,6 +1031,79 @@ button { font: inherit; color: inherit; }
 .takeaways li::marker { color: var(--accent); font-weight: 700; font-size: 0.9em; }
 .takeaways b { color: var(--ink); font-weight: 750; }
 
+/* 글 상단 제품 카드 — 모바일에서 첫 화면 안쪽에 제품·가격·구매 버튼을 먼저 보여 준다 */
+.quick-card {
+  margin: 0 0 22px;
+  padding: 15px 17px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  border-left: 3px solid var(--accent);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--accent-soft) 62%, var(--paper));
+  display: grid;
+  gap: 5px;
+}
+.quick-card .qc-eyebrow {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--accent-ink);
+}
+.quick-card .qc-name {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.quick-card .qc-spec {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.quick-card .qc-price {
+  font-weight: 800;
+  font-size: 16.5px;
+  color: var(--accent-ink);
+  letter-spacing: -0.02em;
+  margin-right: 7px;
+}
+.quick-card .qc-btn {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--paper) !important;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none !important;
+  box-shadow: var(--shadow-sm);
+  justify-self: start;
+  transition: background 0.18s var(--ease), transform 0.18s var(--ease);
+}
+.quick-card .qc-btn:hover { background: var(--accent); transform: translateY(-1px); }
+.quick-card .qc-note {
+  margin: 1px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-4);
+}
+@media (max-width: 560px) {
+  .quick-card { padding: 14px 15px 13px; }
+  .quick-card .qc-name { font-size: 15.5px; }
+  .quick-card .qc-btn { justify-self: stretch; margin-top: 8px; }
+}
+
 /* article end */
 .article-end {
   margin: 56px 0 0;

@@ -59,7 +59,9 @@ PUBLISHED = []   # build 시 채워진다 (load_content 참고)
 # 프런트매터에 쓸 수 있는 키 — 이 순서대로 파일에 기록한다.
 FM_ORDER = [
     "slug", "cat", "title", "short_title", "excerpt", "date", "updated",
-    "thumb", "thumb_alt", "og", "tags", "disclosure", "takeaways",
+    "thumb", "thumb_alt", "og", "tags", "disclosure",
+    "quick_name", "quick_price", "quick_meta", "quick_url", "quick_cta",
+    "quick_note", "takeaways",
     "collapse_notes", "featured", "order", "draft", "spec", "links",
 ]
 REQUIRED = ("slug", "cat", "title", "excerpt", "date")
@@ -103,6 +105,11 @@ def load_content(verbose=True):
         a.setdefault("thumb_alt", a["title"])
         a.setdefault("og", "assets/og/og-home.png")
         a.setdefault("tags", [])
+        # 글 상단 제품 소개 카드(빌드가 그림). 네 값이 다 있어야 그린다.
+        for k in ("quick_name", "quick_price", "quick_meta", "quick_url", "quick_cta", "quick_note"):
+            a.setdefault(k, "")
+        if not isinstance(a["quick_url"], str):
+            a["quick_url"] = str(a["quick_url"] or "")
         a.setdefault("takeaways", [])
         a.setdefault("collapse_notes", [])
         a.setdefault("disclosure", "")
@@ -124,6 +131,13 @@ def load_content(verbose=True):
     if verbose:
         for p in problems:
             print(f"  ! {p}", file=sys.stderr)
+        for a in published:
+            if not (str(a.get("quick_name") or "").strip() and str(a.get("quick_url") or "").strip()):
+                print(
+                    f"  · 상단 제품 카드 없음: {a['file']} "
+                    "(프런트매터에 quick_name · quick_url 을 적으면 상단에 그립니다)",
+                    file=sys.stderr,
+                )
         if drafts:
             print(f"  · 초안 {len(drafts)}편은 사이트에서 제외: " + ", ".join(d["file"] for d in drafts))
     return published, drafts, problems
@@ -892,6 +906,37 @@ def build_articles_index():
 # --------------------------------------------------------------------------
 # 페이지: 기사
 # --------------------------------------------------------------------------
+def quick_card(a):
+    """글 상단의 '제품 한눈에 보기' 카드.
+
+    모바일에서 긴 글을 내리기 전에 제품명·가격·구매 링크를 먼저 만나게 한다.
+    프런트매터 quick_* 값으로 그리며, 필수 값(name·url)이 없으면 그리지 않는다.
+    하단의 상세 비교와 최종 구매 버튼은 그대로 둔다.
+    """
+    name = str(a.get("quick_name") or "").strip()
+    url = str(a.get("quick_url") or "").strip()
+    if not (name and url):
+        return ""
+    price = str(a.get("quick_price") or "").strip()
+    meta = str(a.get("quick_meta") or "").strip()
+    cta = str(a.get("quick_cta") or "").strip() or "구매 링크 열기"
+    note = str(a.get("quick_note") or "").strip() or "제휴 링크 · 구매 가격은 동일합니다"
+    vendor = CATS[a["cat"]]["vendor"]
+    spec_html = (
+        f'<b class="qc-price">{esc(price)}</b>'
+        + (f' {esc(meta)}' if meta else "")
+        if price
+        else esc(meta)
+    )
+    return f"""<aside class="quick-card" aria-label="이 글의 제품">
+        <p class="qc-eyebrow">이 글의 제품 · {esc(vendor)}</p>
+        <p class="qc-name">{esc(name)}</p>
+        <p class="qc-spec">{spec_html}</p>
+        <a class="qc-btn" href="{esc(url)}" target="_blank" rel="noopener sponsored nofollow">{esc(cta)} <span aria-hidden="true">→</span></a>
+        <p class="qc-note">{esc(note)}</p>
+      </aside>"""
+
+
 def build_article(a):
     md = article_body(a)
     body_html, toc, md_tags, h1 = md_to_html(md, a.get("collapse_notes"))
@@ -919,6 +964,7 @@ def build_article(a):
 </details>"""
 
     takeaways = "\n".join(f"<li>{t}</li>" for t in a["takeaways"])
+    quick_html = quick_card(a)
     others = [x for x in PUBLISHED if x["slug"] != a["slug"]]
     related = ""
     if others:
@@ -992,11 +1038,12 @@ def build_article(a):
 
   <div class="wrap article-layout">
     <div>
-      {mobile_toc}
+      {quick_html}
       <aside class="takeaways" style="border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 34px;background:var(--paper-2)">
         <p style="margin:0 0 10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4);font-weight:700">3줄 요약</p>
         <ol style="margin:0;padding-left:1.15em;display:grid;gap:8px;font-size:15px;line-height:1.7;color:var(--ink-2)">{takeaways}</ol>
       </aside>
+      {mobile_toc}
       <div class="prose">
 {body_html}
       </div>
