@@ -61,7 +61,7 @@ FM_ORDER = [
     "slug", "cat", "title", "short_title", "excerpt", "date", "updated",
     "thumb", "thumb_alt", "og", "tags", "disclosure",
     "quick_name", "quick_price", "quick_meta", "quick_url", "quick_cta",
-    "quick_note", "takeaways",
+    "quick_note", "takeaways", "takeaways_title",
     "collapse_notes", "featured", "order", "draft", "spec", "links",
 ]
 REQUIRED = ("slug", "cat", "title", "excerpt", "date")
@@ -111,6 +111,7 @@ def load_content(verbose=True):
         if not isinstance(a["quick_url"], str):
             a["quick_url"] = str(a["quick_url"] or "")
         a.setdefault("takeaways", [])
+        a.setdefault("takeaways_title", "")
         a.setdefault("collapse_notes", [])
         a.setdefault("disclosure", "")
         a.setdefault("featured", False)
@@ -340,8 +341,11 @@ def parse_quote(lines, i, collapse_keys):
     return f"<blockquote>\n{body}\n</blockquote>", i
 
 
-def md_to_html(md: str, collapse_keys=None):
+def md_to_html(md: str, collapse_keys=None, cat=None, primary_url=""):
     collapse_keys = collapse_keys or []
+    # 구매 버튼 색은 플랫폼을 따른다(쿠팡=코발트, 알리=코랄 레드).
+    plat = "coupang" if cat == "coupang" else ("ali" if cat == "ali" else "")
+    primary_url = (primary_url or "").strip()
     lines = md.replace("\r\n", "\n").split("\n")
 
     # 발행 메모 블록 제거 (원고에만 있는 내부 메모)
@@ -352,6 +356,16 @@ def md_to_html(md: str, collapse_keys=None):
         while start > 0 and "<!--" not in lines[start]:
             start -= 1
         lines = lines[:start]
+
+    # 대표 상품 버튼은 글 맨 끝(결론부)의 링크 하나만 크게 그린다.
+    primary_line = None
+    if primary_url:
+        for _n, _l in enumerate(lines):
+            _s = _l.strip()
+            if _s.startswith("👉"):
+                _m = re.search(r"\[([^\]]+)\]\(([^)\s]+)\)", _s)
+                if _m and _m.group(2).strip() == primary_url:
+                    primary_line = _n
 
     out = []
     toc = []
@@ -442,19 +456,31 @@ def md_to_html(md: str, collapse_keys=None):
                 i += 1
                 continue
 
-        # 👉 CTA 줄
+        # 👉 CTA 줄 — 이 글의 대표 상품은 큰 버튼, 다른 대안 링크는 작은 버튼
         if s.startswith("👉"):
             mm = re.search(r"\[([^\]]+)\]\(([^)\s]+)\)", s)
             if mm:
                 label, href = mm.group(1), mm.group(2)
-                out.append(
-                    '<p class="cta-line"><a class="cta" href="'
-                    + href
-                    + '" target="_blank" rel="noopener sponsored nofollow">'
-                    + inline(label)
-                    + ' <span class="cta-arrow">→</span></a>'
-                    + '<span class="cta-note">제휴 링크 · 구매 가격은 동일합니다</span></p>'
-                )
+                is_primary = primary_line is not None and i == primary_line
+                if is_primary:
+                    cls = "cta cta-buy" + (f" cta--{plat}" if plat else "")
+                    out.append(
+                        '<p class="cta-line"><a class="' + cls + '" href="'
+                        + href
+                        + '" target="_blank" rel="noopener sponsored nofollow">'
+                        + inline(label)
+                        + ' <span class="cta-arrow">→</span></a>'
+                        + '<span class="cta-note">제휴 링크 · 구매 가격은 동일합니다</span></p>'
+                    )
+                else:
+                    cls = "cta cta-alt" + (f" cta--{plat}" if plat else "")
+                    out.append(
+                        '<p class="cta-line"><a class="' + cls + '" href="'
+                        + href
+                        + '" target="_blank" rel="noopener sponsored nofollow">'
+                        + inline(label)
+                        + ' <span class="cta-arrow">→</span></a></p>'
+                    )
                 i += 1
                 continue
 
@@ -739,8 +765,8 @@ def build_home():
         <p class="lab-title">픽얼리가 글을 쓰는 방식</p>
         <ul class="lab-list">
           <li><span class="num">01</span><span><b>직접 확인한 값만.</b> 가격·재고·평점은 판매 페이지에서 확인한 시점을 함께 적습니다.</span></li>
-          <li><span class="num">02</span><span><b>단점을 먼저.</b> 후기에서 반복되는 아쉬운 점이 없으면 그 글은 아직 덜 쓴 글입니다.</span></li>
-          <li><span class="num">03</span><span><b>구매 전 확인 순서.</b> 설치·구독·인증처럼 나중에 발목 잡는 조건을 먼저 봅니다.</span></li>
+          <li><span class="num">02</span><span><b>유리한 이유부터.</b> 지금 값이 왜 유리한지, 무엇이 남는지를 먼저 보여 줍니다. 단점은 지우지 않고 뒤에서 정직하게 다룹니다.</span></li>
+          <li><span class="num">03</span><span><b>구매 전 확인 순서.</b> 설치·구독·인증처럼 나중에 발목 잡는 조건은 ‘구매 전 꼭 확인할 점’에 모아 둡니다.</span></li>
           <li><span class="num">04</span><span><b>제휴는 숨기지 않습니다.</b> 수수료를 받는 글은 맨 위에 먼저 밝힙니다.</span></li>
         </ul>
       </aside>
@@ -919,7 +945,9 @@ def quick_card(a):
         return ""
     price = str(a.get("quick_price") or "").strip()
     meta = str(a.get("quick_meta") or "").strip()
-    cta = str(a.get("quick_cta") or "").strip() or "구매 링크 열기"
+    plat = a["cat"]
+    default_cta = "쿠팡에서 현재가 보기" if plat == "coupang" else "알리에서 실제 가격 보기"
+    cta = str(a.get("quick_cta") or "").strip() or default_cta
     note = str(a.get("quick_note") or "").strip() or "제휴 링크 · 구매 가격은 동일합니다"
     vendor = CATS[a["cat"]]["vendor"]
     spec_html = (
@@ -932,14 +960,16 @@ def quick_card(a):
         <p class="qc-eyebrow">이 글의 제품 · {esc(vendor)}</p>
         <p class="qc-name">{esc(name)}</p>
         <p class="qc-spec">{spec_html}</p>
-        <a class="qc-btn" href="{esc(url)}" target="_blank" rel="noopener sponsored nofollow">{esc(cta)} <span aria-hidden="true">→</span></a>
+        <a class="qc-btn qc-btn--{plat}" href="{esc(url)}" target="_blank" rel="noopener sponsored nofollow">{esc(cta)} <span class="qc-arrow" aria-hidden="true">→</span></a>
         <p class="qc-note">{esc(note)}</p>
       </aside>"""
 
 
 def build_article(a):
     md = article_body(a)
-    body_html, toc, md_tags, h1 = md_to_html(md, a.get("collapse_notes"))
+    body_html, toc, md_tags, h1 = md_to_html(
+        md, a.get("collapse_notes"), cat=a["cat"], primary_url=str(a.get("quick_url") or "")
+    )
     body_html = re.sub(r'^(\s*<hr>\s*)+', '', body_html).strip()
     body_html = re.sub(r'(<p class="dateline">.*?</p>)\s*(<hr>\s*)+', r'\1', body_html, flags=re.S)
     # 섹션 제목(h2)이 이미 구분선을 그리므로 앞의 hr은 중복
@@ -964,6 +994,7 @@ def build_article(a):
 </details>"""
 
     takeaways = "\n".join(f"<li>{t}</li>" for t in a["takeaways"])
+    takeaways_title = str(a.get("takeaways_title") or "지금 사면 유리한 3가지 이유").strip()
     quick_html = quick_card(a)
     others = [x for x in PUBLISHED if x["slug"] != a["slug"]]
     related = ""
@@ -1029,6 +1060,7 @@ def build_article(a):
         <span class="sep">·</span>
         <span>읽는 시간 {mins}분</span>
       </div>
+      {quick_html}
       <div class="notice">
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1" fill="currentColor"/></svg>
         <span><b>제휴 고지</b> · {esc(a['disclosure'])}</span>
@@ -1038,10 +1070,9 @@ def build_article(a):
 
   <div class="wrap article-layout">
     <div>
-      {quick_html}
-      <aside class="takeaways" style="border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 34px;background:var(--paper-2)">
-        <p style="margin:0 0 10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4);font-weight:700">3줄 요약</p>
-        <ol style="margin:0;padding-left:1.15em;display:grid;gap:8px;font-size:15px;line-height:1.7;color:var(--ink-2)">{takeaways}</ol>
+      <aside class="takeaways" aria-label="지금 사면 유리한 이유">
+        <p class="tk-head">{esc(takeaways_title)}</p>
+        <ol>{takeaways}</ol>
       </aside>
       {mobile_toc}
       <div class="prose">
