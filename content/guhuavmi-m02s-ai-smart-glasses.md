@@ -208,11 +208,11 @@ draft: false
 
 ### 5-1. 문장이 똑같은 후기가 여러 건 있습니다
 
-후기를 더 읽다 보면 이상한 점이 나옵니다. 아래 문장은 서로 다른 구매자가 **2026년 3월 30일, 4월 28일, 3월 25일, 7월 25일**에 남긴 후기입니다.
+후기를 더 읽다 보면 이상한 점이 나옵니다. 아래 문장은 서로 다른 구매자가 **2026년 3월 17일, 3월 26일, 3월 30일, 4월 28일, 8월 18일**에 남긴 후기입니다.
 
 > "일주일쯤 써 보니 생각보다 일상에 잘 붙습니다. 차에서 햇빛으로 걸어 들어갈 때 변색 렌즈가 정말 편하고, 너무 어둡지 않게만 짙어집니다. 프레임이 가볍고 다리가 얇아서…"
 
-**단어 하나 다르지 않습니다.** 같은 문장이 여러 계정·여러 날짜에 반복되는 것은 정상적인 구매 후기에서 나오기 어려운 모습입니다. 이 글은 그런 후기를 근거로 삼지 않았습니다.
+**다섯 건이 단어 하나 다르지 않습니다.** 같은 문장이 여러 계정·여러 날짜에 반복되는 것은 정상적인 구매 후기에서 나오기 어려운 모습입니다. 이 글은 그런 후기를 근거로 삼지 않았습니다.
 
 ### 5-2. 그래도 남는 후기 — 좋은 점
 
@@ -325,7 +325,7 @@ draft: false
 - 후기 합산 고지("several overseas merchants", "Reviews displayed are from various sellers for similar items"): 같은 페이지 "Explanation of the seller / Important Notes" 및 후기 목록 하단
 - 규격 전체(FCC ID 2A5HP-M02S, Lenses Degree No, Frame Replace Available no, Auto Focus Yes, OIS Yes, WIFI Standard NONE, Gesture Recognition no, Monitor Resolution 3840×2160, High Definition Support 1080p, Resolution 1080P, Take pictures·Video recording 1080P 30 frames, Camera 800W·Sony 219, Bluetooth 5.3, Jerry JL7018, 16GB, 290mAh, 충전 2H, Listening 7H, Talk about 4H, IP65, TR90+ABS/PMMA, Language 18개 목록, App name Heycyan): 같은 페이지 "Specifications → View more"
 - 조작법·촬영 시 LED 동작·배터리 15% 제한·번역 방식·웨이크워드·착용 감지·충전 규격: 상품 페이지 첨부 **사용 설명서 PDF**(영문·중문·러시아어·독일어·프랑스어·일본어 등 다국어), `ae-pic-a1.aliexpress-media.com/kf/Scdcaa20a1f5443208981cc45f1e0d151Q.pdf`
-- 후기 인용: 2026-03-30·2026-03-25·2026-04-28·2026-05-25·2026-05-27·2026-06-04·2026-06-15·2026-07-27·2026-07-31·2026-09-14·2026-11-25 (유사 상품 후기 포함, 원문 그대로 번역)
+- 후기 인용: 2026-03-17·2026-03-26·2026-03-30·2026-04-28·2026-05-25·2026-05-27·2026-06-04·2026-06-15·2026-07-27·2026-07-31·2026-08-18·2026-09-14·2026-11-25 (유사 상품 후기 포함, 원문 그대로 번역)
 - 관련 상품 가격·평점: 같은 페이지 관련 상품 목록(₩23,900~₩75,600), 2026-11-29 조회
 - 제휴 추적 링크 생성·연결 확인: AliExpress SiteStripe "Get link" → `https://s.click.aliexpress.com/e/_c2REj3OV` → 상품 1005011942832560 리다이렉트 확인(HTTP 200)
 - 제휴 수수료율 7.0%: 판매자 센터 "Estimated direct/indirect linking commission" 표기(2026-11-29)
