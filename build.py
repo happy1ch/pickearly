@@ -1181,6 +1181,9 @@ def build_about():
 
 def build_privacy():
     email = CONTACT_EMAIL
+    # Cloudflare의 이메일 주소 난독화가 mailto/주소를 가로채지 않도록 @ 를 엔티티로 적는다.
+    email_href = CONTACT_EMAIL.replace("@", "&#64;")
+    email_txt = CONTACT_EMAIL.replace("@", "&#64;")
     body = f"""
 <div class="wrap">
   <div class="page-head">
@@ -1241,7 +1244,7 @@ def build_privacy():
     <p>개인정보 처리에 관한 문의·요청은 아래로 보내 주세요.</p>
     <ul>
       <li>운영 · 픽얼리 편집부(PickEarly Lab)</li>
-      <li>이메일 · <a href="mailto:{email}">{email}</a></li>
+      <li>이메일 · <a href="mailto:{email_href}">{email_txt}</a></li>
     </ul>
 
     <h2>8. 방침의 변경</h2>
