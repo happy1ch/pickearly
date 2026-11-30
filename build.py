@@ -70,6 +70,19 @@ GA4_ID = "G-CYHNJCFCG5"
 # Clarity: 프로젝트 '픽얼리 PickEarly' (https://pickearly.com)
 CLARITY_ID = "zlhow5e2j4"
 
+# IndexNow (2026-11-30) — Bing·네이버에 새 글 주소를 즉시 알리는 색인 통지.
+# key 는 32자리 hex. 빌드가 사이트 루트 docs/<key>.txt 를 자동으로 다시 만들므로
+# 이 값 하나가 유일한 관리 지점이다(키를 바꾸면 파일 이름도 함께 바뀐다).
+# 제출은 scripts/indexnow.py 가 한다:  python3 scripts/indexnow.py
+INDEXNOW = {
+    "key": "445fb28ba1d30089cc618ee56c565be2",
+    # 엔드포인트 두 곳 — api.indexnow.org(Bing 등 공용)와 네이버 서치어드바이저.
+    "endpoints": [
+        "https://api.indexnow.org/indexnow",
+        "https://searchadvisor.naver.com/indexnow",
+    ],
+}
+
 GA4_SCRIPT = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>\n'
     "<script>\n"
@@ -1339,6 +1352,19 @@ def build_404():
 # --------------------------------------------------------------------------
 # sitemap / robots / rss
 # --------------------------------------------------------------------------
+def build_indexnow():
+    """IndexNow 키 확인 파일 — 사이트 루트에 <key>.txt (내용은 key 한 줄).
+
+    IndexNow 는 제출한 주소의 호스트에서 이 파일을 받아 키 소유를 확인한다.
+    빌드가 매번 다시 쓰므로 지워지거나 낡을 일이 없다.
+    """
+    key = INDEXNOW["key"]
+    path = os.path.join(OUT, key + ".txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(key + "\n")
+    return key + ".txt"
+
+
 def build_feeds():
     today = dt.date.today().isoformat()
     urls = [
@@ -1525,10 +1551,11 @@ def main():
     open(os.path.join(OUT, "_headers"), "w", encoding="utf-8").write(HEADERS)
     stale = clean_stale_articles()
     build_feeds()
+    indexnow_file = build_indexnow()
 
     # 검증용 요약
     print("built:")
-    extra = [f"articles/{a['slug']}.html" for a in PUBLISHED] + ["sitemap.xml", "robots.txt", "feed.xml", "ads.txt"]
+    extra = [f"articles/{a['slug']}.html" for a in PUBLISHED] + ["sitemap.xml", "robots.txt", "feed.xml", "ads.txt", indexnow_file]
     if admin:
         extra.append(admin)
     for name in list(pages) + extra:

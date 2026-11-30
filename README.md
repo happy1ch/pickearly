@@ -19,8 +19,9 @@ theme/style.css         사이트 디자인 (다크 모드 자동 대응)
 theme/app.js            카테고리 필터 · 검색 · 목차 · 링크 복사
 theme/assets/images/    관리자에서 올린 대표 이미지 (빌드가 docs/assets/images/ 로 복사)
 functions/api/          Cloudflare Pages Functions — 로그인·글 저장·이미지 업로드
-build.py                사이트 빌드 (HTML · sitemap.xml · robots.txt · feed.xml · ads.txt · admin)
+build.py                사이트 빌드 (HTML · sitemap.xml · robots.txt · feed.xml · ads.txt · <indexnow key>.txt · admin)
 frontmatter.py          원고 프런트매터 읽기/쓰기 (외부 라이브러리 없이)
+scripts/indexnow.py     새 글을 IndexNow(Bing·네이버)에 즉시 색인 통지
 gen_images.py           OG 이미지 / 썸네일 생성 (PIL)
 docs/                   배포되는 결과물
 ```
@@ -66,6 +67,7 @@ GitHub 웹 편집기에서 파일을 고치거나 새 파일을 만들어도 똑
 ### 발행 후 체크리스트 (발행할 때마다)
 
 - [ ] `https://pickearly.com/articles/<slug>`가 200으로 열리는지 확인
+- [ ] **IndexNow 제출** — `python3 scripts/indexnow.py` (오늘 발행한 글 + 홈 주소를 Bing·네이버에 즉시 통지. 12장 참고)
 - [ ] 구글 서치 콘솔 → **URL 검사**에 새 글 주소를 넣고 **색인 생성 요청**(+ `sitemap.xml` 발견 페이지 수 확인·필요 시 재제출) — 하루 할당량이 3~4건이라 밀리면 다음 날 이어서 요청
 - [ ] 네이버 서치어드바이저 → **웹 페이지 수집** 요청
 - [ ] 쿠팡파트너스·알리 실적은 글 단위가 아니라 링크 클릭으로 잡히므로, 새 링크가 정상 동작하는지 한 번 눌러 확인
@@ -160,7 +162,8 @@ python3 build.py --domain https://staging.example.com
 ```
 
 - 표준 라이브러리만 씁니다(PyYAML 불필요). 빌드 환경에 파이썬 3만 있으면 됩니다.
-- `docs/admin/index.html` · `sitemap.xml` · `robots.txt` · `feed.xml` · `_headers`도 함께 만듭니다.
+- `docs/admin/index.html` · `sitemap.xml` · `robots.txt` · `feed.xml` · `_headers` · `<indexnow key>.txt`도 함께 만듭니다.
+  (IndexNow 키 파일은 `build.py`의 `INDEXNOW["key"]`에서 매번 다시 쓰므로 손으로 관리하지 않습니다 — 12장 참고.)
 - `content/`에서 사라진 글의 `docs/articles/*.html`은 빌드할 때 정리됩니다.
 - 주소 규칙: Cloudflare Pages는 `.html` 주소를 확장자 없는 주소로 308 정규화합니다.
   그래서 링크·canonical·sitemap·feed는 모두 `/articles`, `/articles/<slug>`, `/about` 형태입니다. 링크를 손으로 넣을 때도 `.html`을 붙이지 마세요.
@@ -304,3 +307,31 @@ npx wrangler pages dev docs --compatibility-date=2026-01-01 \
 - 방침에 적은 문의 주소는 `build.py`의 `CONTACT_EMAIL` 한 곳에서 바꾼다. 문의 주소를 바꾸면 재빌드 후 푸시만 하면 된다.
 - 2026-11-30 09:15 KST에 소유권 확인·검토 요청을 마쳤고 사이트 상태는 **준비 중(Getting ready)** 이다. 애드센스의 `Ads.txt 상태`는 자체 크롤러가 다시 읽은 뒤 `승인됨`으로 바뀌므로, '찾을 수 없음'이 남아 있으면 하루 뒤 사이트 목록에서 다시 확인한다.
 - 정적 사이트라 페이지에 직접 광고 단위를 넣지 않았다. 승인 후 자동 광고(Auto ads)나 광고 단위 코드를 원하면 `article_body()`에 삽입 지점을 만든다.
+
+---
+
+## 12. IndexNow — 새 글을 Bing·네이버에 즉시 알리기 (2026-11-30 연동)
+
+구글은 서치 콘솔에서 직접 색인을 요청하지만, **Bing과 네이버**는 IndexNow라는 공용 규격으로
+“이 주소가 새로 생겼다”를 바로 통지할 수 있다. 구글이 목록을 훑을 때까지 기다리지 않아도 된다.
+
+- **키** `445fb28ba1d30089cc618ee56c565be2` (32자리 hex). 관리 지점은 `build.py`의 `INDEXNOW` 하나다.
+  빌드가 사이트 루트에 `docs/445fb28ba1d30089cc618ee56c565be2.txt`(내용은 키 한 줄)를 자동으로 만든다.
+  → 라이브: https://pickearly.com/445fb28ba1d30089cc618ee56c565be2.txt 가 200으로 열려야 한다. 이 파일이 키 소유 증명이다.
+- **제출** — 글을 발행해 사이트에 반영된 뒤(보통 30초~1분) 한 번:
+
+  ```bash
+  python3 scripts/indexnow.py                 # 오늘 발행한 글 + 홈 → api.indexnow.org, searchadvisor.naver.com
+  python3 scripts/indexnow.py --dry-run       # 보낼 본문만 확인
+  python3 scripts/indexnow.py --days 2        # 밀린 날 따라잡기
+  python3 scripts/indexnow.py --slug <slug>   # 특정 글만
+  python3 scripts/indexnow.py --endpoint naver  # 한 곳만 (bing | naver | both)
+  ```
+
+  스크립트가 먼저 키 파일이 200으로 열리는지 확인하고(아니면 배포 대기 안내 후 멈춤, `--force`로 무시),
+  주소를 모아 표준 JSON(`host`·`key`·`keyLocation`·`urlList`)으로 두 엔드포인트에 POST한다.
+- **응답 읽는 법** — `200`/`202` 면 접수된 것. `403` 은 키 파일을 못 찾음(배포 전이거나 파일명·내용 불일치),
+  `422` 는 주소가 사이트 호스트가 아니거나 키가 틀림, `429` 는 요청 과다(잠시 뒤 다시).
+- **어디에 쓰이나** — `api.indexnow.org` 는 Bing·Yandex 등이 함께 쓰는 공용 엔드포인트, `searchadvisor.naver.com/indexnow` 는 네이버 전용.
+  네이버는 서치어드바이저에 `pickearly.com` 이 등록돼 있어야 통지가 쌓인다(소유확인 태그는 `build.py`의 `naver_verify`).
+- 하루 대량으로 보내면 429가 나므로 **발행할 때마다 그날 글만** 보내는 것이 기본값이다. 사이트맵(`sitemap.xml`)은 그대로 같이 쓰면 된다.
