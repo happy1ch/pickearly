@@ -19,7 +19,7 @@ theme/style.css         사이트 디자인 (다크 모드 자동 대응)
 theme/app.js            카테고리 필터 · 검색 · 목차 · 링크 복사
 theme/assets/images/    관리자에서 올린 대표 이미지 (빌드가 docs/assets/images/ 로 복사)
 functions/api/          Cloudflare Pages Functions — 로그인·글 저장·이미지 업로드
-build.py                사이트 빌드 (HTML · sitemap.xml · robots.txt · feed.xml · admin)
+build.py                사이트 빌드 (HTML · sitemap.xml · robots.txt · feed.xml · ads.txt · admin)
 frontmatter.py          원고 프런트매터 읽기/쓰기 (외부 라이브러리 없이)
 gen_images.py           OG 이미지 / 썸네일 생성 (PIL)
 docs/                   배포되는 결과물
@@ -291,3 +291,16 @@ npx wrangler pages dev docs --compatibility-date=2026-01-01 \
 ## 10. 제휴 고지
 
 쿠팡 파트너스 및 알리익스프레스 어필리에이트 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 구매 가격은 동일합니다.
+
+---
+
+## 11. 애드센스 (2026-11-30 준비 완료)
+
+- 계정 `iloveyou0191@gmail.com` / 게시자 ID **`pub-6511220223492127`**. 다른 티스토리 5개와 같은 계정에서 `pickearly.com`만 따로 사이트로 추가했다.
+- `build.py` 상단 `ADSENSE` 값이 유일한 관리 지점이다. 빌드가 다음 두 가지를 자동으로 넣는다.
+  - 모든 페이지 `<head>`의 소유권 확인 스니펫(`ADSENSE_SCRIPT`)
+  - 사이트 루트 `docs/ads.txt` — `google.com, pub-6511220223492127, DIRECT, f08c47fec0942fa0`
+- 고정 페이지는 `about.html`(연구소 소개)과 **`privacy.html`(개인정보처리방침)** 이며, 모든 페이지 푸터에 방침 링크가 붙는다.
+- 방침에 적은 문의 주소는 `build.py`의 `CONTACT_EMAIL` 한 곳에서 바꾼다. 문의 주소를 바꾸면 재빌드 후 푸시만 하면 된다.
+- 2026-11-30 09:15 KST에 소유권 확인·검토 요청을 마쳤고 사이트 상태는 **준비 중(Getting ready)** 이다. 애드센스의 `Ads.txt 상태`는 자체 크롤러가 다시 읽은 뒤 `승인됨`으로 바뀌므로, '찾을 수 없음'이 남아 있으면 하루 뒤 사이트 목록에서 다시 확인한다.
+- 정적 사이트라 페이지에 직접 광고 단위를 넣지 않았다. 승인 후 자동 광고(Auto ads)나 광고 단위 코드를 원하면 `article_body()`에 삽입 지점을 만든다.
