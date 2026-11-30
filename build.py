@@ -51,6 +51,19 @@ CATS = {
     "ali": {"label": "AI 아이디어 기기", "vendor": "알리", "class": "cat-ali"},
 }
 
+# Google AdSense (iloveyou0191@gmail.com 계정, 2026-11-30 사이트 추가)
+ADSENSE = {
+    "client": "ca-pub-6511220223492127",
+    "pub": "pub-6511220223492127",
+    # 애드센스 대시보드가 준 문자열 그대로. docs/ads.txt 로 기록된다.
+    "ads_txt": "google.com, pub-6511220223492127, DIRECT, f08c47fec0942fa0",
+}
+ADSENSE_SCRIPT = (
+    '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+    '?client=' + ADSENSE["client"] + '" crossorigin="anonymous"></script>'
+)
+CONTACT_EMAIL = "iloveyou0191@gmail.com"
+
 PUBLISHED = []   # build 시 채워진다 (load_content 참고)
 
 # --------------------------------------------------------------------------
@@ -561,6 +574,7 @@ def head_tags(title, desc, canonical, og_image, depth, extra_json=None, page_typ
             '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + "</script>"
             for o in extra_json
         )
+    ads = ADSENSE_SCRIPT
     og = ""
     if og_image:
         og = (
@@ -576,6 +590,7 @@ def head_tags(title, desc, canonical, og_image, depth, extra_json=None, page_typ
 <meta name="description" content="{esc(desc)}">
 <meta name="author" content="{esc(SITE['author'])}">
 {verify}<link rel="canonical" href="{canonical}">
+{ads}
 <meta name="theme-color" content="#15171b">
 <meta property="og:type" content="{page_type}">
 <meta property="og:site_name" content="픽얼리 PickEarly">
@@ -647,6 +662,7 @@ def footer_html(depth):
         <ul>
           <li><a href="{R('about.html')}">연구소 소개</a></li>
           <li><a href="{R('about.html')}#disclosure">제휴 고지</a></li>
+          <li><a href="{R('privacy.html')}">개인정보처리방침</a></li>
           <li><a href="{R('feed.xml')}">RSS 구독</a></li>
         </ul>
       </div>
@@ -654,7 +670,7 @@ def footer_html(depth):
     <div class="disclosure">
       <b>제휴 고지</b> · 픽얼리는 쿠팡 파트너스와 알리익스프레스 어필리에이트 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 수수료는 글의 결론에 영향을 주지 않으며, 구매 가격은 동일합니다.<br>
       <b>정보 고지</b> · 본 사이트의 가격·재고·사양은 각 글에 적힌 확인 시점의 값이며, 판매처 사정에 따라 달라질 수 있습니다. 중요한 결정 전에는 판매 페이지의 최종 조건을 확인하세요.<br>
-      © {year} PickEarly · 픽얼리 얼리어답터 연구소
+      © {year} PickEarly · 픽얼리 얼리어답터 연구소 · <a href="{R('privacy.html')}">개인정보처리방침</a>
     </div>
   </div>
 </footer>
@@ -1163,6 +1179,88 @@ def build_about():
     )
 
 
+def build_privacy():
+    email = CONTACT_EMAIL
+    body = f"""
+<div class="wrap">
+  <div class="page-head">
+    <p class="eyebrow">Privacy Policy</p>
+    <h1>개인정보처리방침</h1>
+    <p>픽얼리(PickEarly, 이하 '사이트')는 방문자의 개인정보를 소중히 다룹니다. 이 문서는 사이트가 어떤 정보를 수집하고, 그것이 어떤 목적으로 쓰이며, 방문자가 무엇을 선택할 수 있는지를 밝힙니다.</p>
+  </div>
+  <div class="about-body">
+    <div class="privacy-summary">
+      <b>한 줄 요약</b>
+      <ul>
+        <li>사이트는 <b>회원가입·로그인·댓글이 없는 정적 웹사이트</b>로, 이름·전화번호 같은 개인정보를 직접 입력받아 저장하지 않습니다.</li>
+        <li>광고는 <b>Google AdSense</b>를 통해 게재되며, Google과 그 파트너가 광고 목적으로 쿠키를 사용할 수 있습니다.</li>
+        <li>글 안의 구매 링크는 <b>쿠팡 파트너스·알리익스프레스 어필리에이트</b> 링크이며, 클릭 시 제휴사가 자체 쿠키를 설정할 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <h2>1. 수집하는 정보</h2>
+    <p>사이트는 별도의 데이터베이스나 회원 시스템을 운영하지 않습니다. 따라서 방문자가 이름·연락처·주소·결제 정보를 사이트에 입력하거나 저장하는 절차가 없습니다.</p>
+    <ul>
+      <li><b>접속 기록</b> · 사이트는 Cloudflare를 통해 제공되며, Cloudflare가 보안과 서비스 품질 유지 목적으로 접속 IP·브라우저 정보·요청 시각을 일시적으로 처리할 수 있습니다. 이 기록은 사이트 운영자가 개별 방문자를 식별하는 데 쓰지 않습니다.</li>
+      <li><b>방문 통계</b> · Cloudflare Web Analytics를 사용합니다. 이 도구는 <b>쿠키를 설정하지 않고</b> 개별 방문자를 추적하지 않는 방식으로 페이지 조회수를 집계합니다.</li>
+      <li><b>이메일 문의</b> · 방문자가 이메일로 문의하면 보낸 사람의 주소와 내용이 남습니다. 이는 문의에 답하기 위해서만 쓰고, 목적이 끝나면 지체 없이 삭제합니다.</li>
+    </ul>
+
+    <h2>2. 쿠키와 제3자 광고</h2>
+    <p>사이트는 <b>Google AdSense</b>를 이용해 광고를 게재합니다. Google을 포함한 제3자 광고 사업자는 쿠키(예: DoubleClick DART 쿠키)를 사용해, 방문자가 이 사이트와 인터넷의 다른 사이트를 방문한 기록을 바탕으로 광고를 게재할 수 있습니다.</p>
+    <ul>
+      <li>Google의 광고 쿠키 사용에 대한 자세한 내용과 선택지는 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 광고 기술 안내</a>에서 확인할 수 있습니다.</li>
+      <li>맞춤 광고를 끄려면 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google 광고 설정</a>에서 '맞춤 광고 사용 중지'를 선택하세요.</li>
+      <li>여러 광고 사업자의 맞춤 광고를 한 번에 끄려면 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>를 이용할 수 있습니다.</li>
+      <li>브라우저 설정에서 쿠키를 차단하거나 삭제할 수 있습니다. 이 경우 글은 그대로 읽을 수 있습니다.</li>
+    </ul>
+    <p>사이트는 방문자가 입력한 정보를 광고 사업자에게 직접 넘기지 않습니다.</p>
+
+    <h2>3. 제휴 링크(어필리에이트)</h2>
+    <p>사이트의 글에는 <b>쿠팡 파트너스</b>와 <b>알리익스프레스 어필리에이트</b> 링크가 포함됩니다. 이 링크를 통해 판매처 사이트로 이동하면, 해당 판매처가 구매 추적을 위해 쿠키를 설정할 수 있고, 사이트는 구매가 이루어질 경우 일정액의 수수료를 받습니다.</p>
+    <ul>
+      <li>제휴 링크를 통한 구매 가격은 링크를 쓰지 않았을 때와 동일합니다.</li>
+      <li>제휴 링크를 통해 사이트가 받는 정보는 '구매가 발생했다'는 집계 수준이며, 구매자의 이름·배송지·결제 정보는 사이트에 제공되지 않습니다.</li>
+      <li>판매처의 개인정보 처리에 대해서는 각 판매처의 방침이 적용됩니다.</li>
+    </ul>
+
+    <h2>4. 개인정보의 보관과 파기</h2>
+    <p>사이트가 직접 보관하는 개인정보는 이메일 문의 기록 외에 없습니다. 문의가 끝난 메일은 답변에 필요한 기간이 지나면 삭제하며, 별도의 마케팅 목록을 만들지 않습니다.</p>
+
+    <h2>5. 방문자의 권리</h2>
+    <ul>
+      <li>광고 맞춤설정은 위 2항의 Google 광고 설정에서 언제든지 끄거나 다시 켜 수 있습니다.</li>
+      <li>브라우저에 남은 쿠키는 브라우저 설정에서 직접 삭제할 수 있습니다.</li>
+      <li>본인에 관한 정보(예: 문의 메일)의 열람·삭제를 원하시면 아래 문의 주소로 알려 주세요. 확인 후 처리합니다.</li>
+    </ul>
+
+    <h2>6. 만 14세 미만 아동</h2>
+    <p>사이트는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다. 보호자가 아동의 정보가 남았다고 판단하시면 아래 문의 주소로 알려 주시면 삭제합니다.</p>
+
+    <h2>7. 문의</h2>
+    <p>개인정보 처리에 관한 문의·요청은 아래로 보내 주세요.</p>
+    <ul>
+      <li>운영 · 픽얼리 편집부(PickEarly Lab)</li>
+      <li>이메일 · <a href="mailto:{email}">{email}</a></li>
+    </ul>
+
+    <h2>8. 방침의 변경</h2>
+    <p>광고 도구나 수집 항목이 바뀌면 이 페이지를 고쳐 게시합니다. 중요한 변경은 시행일과 함께 이 페이지에 적습니다.</p>
+    <p class="legal-meta">공고일·시행일 · 2026년 11월 30일</p>
+  </div>
+</div>
+"""
+    return page_shell(
+        "개인정보처리방침 — 픽얼리 PickEarly",
+        "픽얼리의 개인정보처리방침입니다. 수집 항목, 쿠키와 Google AdSense 제3자 광고, 제휴 링크, 문의처를 안내합니다.",
+        absu("privacy.html"),
+        "assets/og/og-home.png",
+        0,
+        body,
+        "privacy.html",
+    )
+
+
 def build_404():
     body = """
 <div class="wrap" style="padding:90px 0 120px;text-align:center">
@@ -1188,7 +1286,12 @@ def build_404():
 # --------------------------------------------------------------------------
 def build_feeds():
     today = dt.date.today().isoformat()
-    urls = [(absu("index.html"), today, "1.0"), (absu("articles.html"), today, "0.8"), (absu("about.html"), today, "0.5")]
+    urls = [
+        (absu("index.html"), today, "1.0"),
+        (absu("articles.html"), today, "0.8"),
+        (absu("about.html"), today, "0.5"),
+        (absu("privacy.html"), today, "0.3"),
+    ]
     for a in PUBLISHED:
         urls.append((absu(f"articles/{a['slug']}.html"), a.get("updated", a["date"]), "0.9"))
 
@@ -1351,10 +1454,14 @@ def main():
         "index.html": build_home(),
         "articles.html": build_articles_index(),
         "about.html": build_about(),
+        "privacy.html": build_privacy(),
         "404.html": build_404(),
     }
     for name, content in pages.items():
         open(os.path.join(OUT, name), "w", encoding="utf-8").write(content)
+
+    # ads.txt — 애드센스가 준 문자열 그대로, 사이트 루트에 둔다.
+    open(os.path.join(OUT, "ads.txt"), "w", encoding="utf-8").write(ADSENSE["ads_txt"] + "\n")
 
     for a in PUBLISHED:
         open(os.path.join(OUT, "articles", a["slug"] + ".html"), "w", encoding="utf-8").write(build_article(a))
@@ -1366,7 +1473,7 @@ def main():
 
     # 검증용 요약
     print("built:")
-    extra = [f"articles/{a['slug']}.html" for a in PUBLISHED] + ["sitemap.xml", "robots.txt", "feed.xml"]
+    extra = [f"articles/{a['slug']}.html" for a in PUBLISHED] + ["sitemap.xml", "robots.txt", "feed.xml", "ads.txt"]
     if admin:
         extra.append(admin)
     for name in list(pages) + extra:
