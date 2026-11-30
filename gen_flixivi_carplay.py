@@ -148,7 +148,7 @@ def figure_price():
 
 # ---------------------------------------------------------------- 도해 2: 되는 일 / 안 되는 일
 def figure_limits():
-    H = 1250
+    H = 1340
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img, "RGBA")
     texture(d, W, H)
@@ -208,7 +208,13 @@ def figure_limits():
     text(d, (M + 496, by + 14), "OTTOCAST Play2Video  ₩40,678", 22, BLUE, bold=True)
     para(d, (M + 496, by + 52), "안드로이드 박스를 품은 다른 급 — 유튜브·넷플릭스 재생", 20, SUB, 410, 1.4, tag="v2")
 
-    fy = by + 178
+    # 안드로이드오토 차의 '조용한 정상'
+    ay = by + 172
+    d.rounded_rectangle([M, ay, R, ay + 78], radius=12, fill=WARN_BG)
+    text(d, (M + 24, ay + 12), "안드로이드오토 차는 동글을 꽂아도 화면에 아무 표시가 없습니다 — 고장이 아니라 정상입니다", 22, WARN, R - 24, bold=True)
+    text(d, (M + 24, ay + 46), "매뉴얼 4쪽이 대문자로 강조합니다. 폰에서 'WirelessDongle-xxxx'에 페어링해야 시작됩니다.", 19, SUB, R - 24)
+
+    fy = by + 272
     fy = para(d, (M, fy), "\"2016년형 올 뉴 카니발에서 아주 잘 됩니다. 티맵·음악 동기화 잘 되고, 넷플릭스는 안 됩니다\" — 한국어 후기(2026-02-26)가 이 경계를 그대로 말합니다.", 20, SUB, R - M, 1.5, tag="foot1")
     para(d, (M, fy + 6), "값만 보면 ₩10,250(Pionray)·₩11,900(2in1)이 더 쌉니다. 이 제품의 차이는 12/5~7 도착, 지연·분실·파손·30일 미도착 환불과 무료 반품 표기입니다.", 20, WARN, R - M, 1.5, tag="foot2")
 
