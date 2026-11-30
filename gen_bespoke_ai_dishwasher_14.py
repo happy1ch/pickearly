@@ -173,20 +173,20 @@ def figure_price():
 
 # ---------------------------------------------------------------- 도해 2 · 설치
 def figure_fit():
-    H = 1540
+    H = 1330
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img, "RGBA")
     texture(d, W, H)
 
-    text(d, (M, 56), "설치 조건 · DW80F73X1UEWS", 25, ACCENT, R, bold=True)
-    text(d, (M - 2, 96), "제품은 815mm,", 52, INK, R + 40, bold=True)
-    text(d, (M - 2, 158), "가구장은 870mm", 52, INK, R + 40, bold=True)
-    text(d, (M, 236), "쿠팡 상품문의 답변 두 개를 같은 자로 다시 그린 그림 · 2026-11-30", 20, SUB, R)
+    text(d, (M, 54), "설치 조건 · DW80F73X1UEWS", 27, ACCENT, R, bold=True)
+    text(d, (M - 2, 100), "제품은 815mm,", 56, INK, R + 40, bold=True)
+    text(d, (M - 2, 168), "가구장은 870mm", 56, INK, R + 40, bold=True)
+    text(d, (M, 252), "쿠팡 상품문의 답변 두 개를 같은 자로 다시 그린 그림 · 2026-11-30", 22, SUB, R)
 
     # --- 단면 도해
-    floor = 1060
-    s = 0.72  # px per mm
-    x0, x1 = 232, 500
+    floor = 1010
+    s = 0.76  # px per mm
+    x0, x1 = 268, 556
     h870 = int(870 * s)
     h815 = int(815 * s)
     h100 = int(100 * s)
@@ -194,90 +194,62 @@ def figure_fit():
     y815 = floor - h815
 
     # 상판 (윗면이 y870 — 이 선부터 바닥까지가 870mm)
-    d.rectangle([186, y870, 546, y870 + 22], fill=(90, 88, 84))
-    text(d, (186, y870 - 38), "가구장 상판 윗면 = 870mm 이상", 21, ACCENT, 620, bold=True)
+    d.rectangle([206, y870, 618, y870 + 24], fill=(90, 88, 84))
+    text(d, (206, y870 - 44), "가구장 상판 윗면 = 870mm 이상", 26, ACCENT, 700, bold=True)
 
     # 870 기준 점선
-    for xx in range(150, 546, 16):
-        d.line([(xx, y870), (xx + 8, y870)], fill=ACCENT, width=3)
+    for xx in range(170, 618, 18):
+        d.line([(xx, y870), (xx + 9, y870)], fill=ACCENT, width=4)
 
     # 제품 본체
-    d.rounded_rectangle([x0, y815, x1, floor], radius=6, fill=CARD, outline=INK, width=3)
-    text(d, (x0 + 20, y815 + 26), "식기세척기", 22, INK, x1 - 10, bold=True)
-    text(d, (x0 + 20, y815 + 58), "595 × 815 × 572", 19, SUB, x1 - 10)
-    text(d, (x0 + 20, y815 + 108), "3단 바구니", 18, SUB, x1 - 10)
+    d.rounded_rectangle([x0, y815, x1, floor], radius=8, fill=CARD, outline=INK, width=4)
+    text(d, (x0 + 24, y815 + 28), "식기세척기", 28, INK, x1 - 12, bold=True)
+    text(d, (x0 + 24, y815 + 68), "595 × 815 × 572", 24, SUB, x1 - 12)
+    text(d, (x0 + 24, y815 + 132), "3단 바구니", 22, SUB, x1 - 12)
     for i in range(3):
-        yy = y815 + 142 + i * 62
-        d.line([(x0 + 20, yy), (x1 - 20, yy)], fill=(206, 200, 188), width=2)
+        yy = y815 + 176 + i * 78
+        d.line([(x0 + 24, yy), (x1 - 24, yy)], fill=(206, 200, 188), width=3)
 
     # 걸레받이
     d.rectangle([x0, floor - h100, x1, floor], fill=(226, 221, 210))
-    d.line([(x0, floor - h100), (x1, floor - h100)], fill=(150, 146, 138), width=2)
-    text(d, (x0 + 20, floor - h100 + 14), "걸레받이 100mm", 18, INK, x1 - 10, bold=True)
+    d.line([(x0, floor - h100), (x1, floor - h100)], fill=(150, 146, 138), width=3)
+    text(d, (x0 + 24, floor - h100 + 16), "걸레받이 100mm", 22, INK, x1 - 12, bold=True)
 
     # 바닥
-    d.line([(140, floor), (566, floor)], fill=INK, width=4)
+    d.line([(160, floor), (640, floor)], fill=INK, width=5)
 
     # 높이 치수선 (815)
-    d.line([(196, y815), (196, floor)], fill=INK, width=2)
-    d.line([(188, y815), (204, y815)], fill=INK, width=2)
-    d.line([(188, floor), (204, floor)], fill=INK, width=2)
-    d.text((106, (y815 + floor) // 2 - 12), "815", font=f(21, True), fill=INK)
+    d.line([(226, y815), (226, floor)], fill=INK, width=3)
+    d.line([(214, y815), (238, y815)], fill=INK, width=3)
+    d.line([(214, floor), (238, floor)], fill=INK, width=3)
+    d.text((118, (y815 + floor) // 2 - 16), "815", font=f(28, True), fill=INK)
+    d.text((104, (y815 + floor) // 2 + 18), "mm", font=f(20), fill=SUB)
 
-    # 여유 구간 (870-815=55mm)
-    d.line([(520, y870), (520, y815)], fill=ACCENT, width=3)
-    d.line([(512, y870), (528, y870)], fill=ACCENT, width=3)
-    d.line([(512, y815), (528, y815)], fill=ACCENT, width=3)
-    d.text((534, (y870 + y815) // 2 - 16), "55mm", font=f(21, True), fill=ACCENT)
-    d.text((534, (y870 + y815) // 2 + 12), "여유", font=f(18), fill=ACCENT)
+    # 여유 표기 (제품 815 + 여유 55 = 870)
+    text(d, (170, floor + 16), "제품 815mm + 여유 55mm = 가구장 870mm", 22, SUB, 640)
 
-    # --- 오른쪽: 확인 항목
-    cx = 620
+    # --- 오른쪽: 제품 치수 (큰 숫자)
+    cx = 712
     cw = R - cx
-    y = 318
-    d.rounded_rectangle([cx, y, R, y + 232], radius=16, fill=INK)
-    text(d, (cx + 22, y + 16), "제품 치수", 21, (206, 201, 192), R - 12, bold=True)
-    for lab, val, yy in [("가로", "595mm", 54), ("높이", "815mm", 94), ("깊이", "572mm", 134), ("무게", "44kg", 174)]:
-        text(d, (cx + 22, y + yy), lab, 20, (152, 148, 140), cx + 100)
-        d.text((R - 22, y + yy - 5), val, font=f(25, True), fill=PAPER, anchor="ra")
-    y += 254
+    d.rounded_rectangle([cx, 300, R, 736], radius=18, fill=INK)
+    text(d, (cx + 24, 322), "제품 치수", 24, (206, 201, 192), R - 16, bold=True)
+    for lab, val, yy in [("가로", "595", 372), ("높이", "815", 462), ("깊이", "572", 552), ("무게", "44kg", 642)]:
+        text(d, (cx + 24, yy + 8), lab, 24, (152, 148, 140), cx + 110)
+        unit = "mm" if val != "44kg" else ""
+        vw = d.textlength(val, font=f(40, True))
+        d.text((R - 26, yy - 6), val, font=f(40, True), fill=PAPER, anchor="ra")
+        if unit:
+            d.text((R - 26 - vw - 4, yy + 12), unit, font=f(22), fill=(152, 148, 140), anchor="ra")
 
-    d.rounded_rectangle([cx, y, R, y + 128], radius=14, fill=WARN_BG)
-    text(d, (cx + 20, y + 12), "두 답변이 다릅니다", 20, WARN, R - 10, bold=True)
-    for i, ln in enumerate(wrap(d, "Q&A에는 870mm(상판~바닥)와 815mm(최소)가 함께 달려 있습니다.", 17, cw - 40)):
-        text(d, (cx + 20, y + 42 + i * 24), ln, 17, WARN, R - 10)
-    y += 148
+    d.rounded_rectangle([cx, 764, R, 924], radius=16, fill=WARN_BG)
+    text(d, (cx + 22, 782), "두 답변이 다릅니다", 23, WARN, R - 14, bold=True)
+    for i, ln in enumerate(wrap(d, "Q&A에는 870mm(상판~바닥)와 815mm(최소)가 함께 달려 있습니다.", 20, cw - 44)):
+        text(d, (cx + 22, 818 + i * 28), ln, 20, WARN, R - 14)
 
-    d.rounded_rectangle([cx, y, R, y + 148], radius=14, fill=CARD)
-    text(d, (cx + 20, y + 12), "걸레받이", 20, INK, R - 10, bold=True)
-    for i, ln in enumerate(wrap(d, "높이 100mm · 도어 간섭 없는 최소 85mm. 커팅하면 추가 비용이 붙을 수 있습니다.", 17, cw - 40)):
-        text(d, (cx + 20, y + 42 + i * 24), ln, 17, SUB, R - 10)
-    y += 168
-
-    d.rounded_rectangle([cx, y, R, y + 130], radius=14, fill=BLUE_BG)
-    text(d, (cx + 20, y + 12), "설치비", 20, BLUE, R - 10, bold=True)
-    for i, ln in enumerate(wrap(d, "무료 기본설치(환경별 상이) · 규격장 철거 무료 · 리폼은 별도.", 17, cw - 40)):
-        text(d, (cx + 20, y + 42 + i * 24), ln, 17, BLUE, R - 10)
-
-    # --- 하단 체크리스트
-    y = 1146
-    text(d, (M, y), "배송 전 해피콜에서 확인할 네 가지", 27, INK, R, bold=True)
-    y += 44
-    checks = [
-        ("01", "상판 아래 높이", "줄자로 상판 윗면에서 바닥까지. 여유 5cm를 남깁니다."),
-        ("02", "폭과 깊이", "폭 600mm 규격장인지, 깊이 572mm에 문 열림 여유가 있는지."),
-        ("03", "걸레받이", "100mm 기준. 85mm보다 낮으면 커팅과 비용을 물어봅니다."),
-        ("04", "급수·배수", "수전에 다른 기기가 물려 있으면 설치 방식이 달라집니다."),
-    ]
-    cw2 = (R - M - 20) // 2
-    for n, (num, head, note) in enumerate(checks):
-        bx = M + (n % 2) * (cw2 + 20)
-        by = y + (n // 2) * 110
-        d.rounded_rectangle([bx, by, bx + cw2, by + 96], radius=12, fill=CARD)
-        text(d, (bx + 16, by + 12), num, 20, ACCENT, bx + 60, bold=True)
-        text(d, (bx + 52, by + 10), head, 20, INK, bx + cw2 - 12, bold=True)
-        for i, ln in enumerate(wrap(d, note, 17, cw2 - 70)):
-            text(d, (bx + 52, by + 40 + i * 23), ln, 17, SUB, bx + cw2 - 12)
+    # --- 하단 한 줄 조건
+    d.rounded_rectangle([M, 1096, R, 1198], radius=14, fill=TINT)
+    text(d, (M + 24, 1114), "설치비: 무료 기본설치(환경별 상이) · 규격장 철거 무료 · 리폼은 별도", 22, INK, R - 20, bold=True)
+    text(d, (M + 24, 1152), "걸레받이 100mm · 도어 간섭 최소 85mm · 상단을 커팅하면 추가 비용이 붙을 수 있습니다", 20, SUB, R - 20)
 
     brand(d, H, "쿠팡 상품문의·삼성전자 사양 (2026-11-30)")
     out = os.path.join(IMG, "bespoke-ai-dishwasher-14-fit.png")
