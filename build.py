@@ -64,6 +64,35 @@ ADSENSE_SCRIPT = (
 )
 CONTACT_EMAIL = "iloveyou0191@gmail.com"
 
+# 방문 분석 (2026-11-30) — Google Analytics 4 + Microsoft Clarity
+# GA4: 속성 '픽얼리 pickearly.com - GA4' (아이오니오스 계정 178890382) · 스트림 16442658971
+GA4_ID = "G-CYHNJCFCG5"
+# Clarity: 프로젝트 '픽얼리 PickEarly' (https://pickearly.com)
+CLARITY_ID = "zlhow5e2j4"
+
+GA4_SCRIPT = (
+    f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>\n'
+    "<script>\n"
+    "window.dataLayer = window.dataLayer || [];\n"
+    "function gtag(){dataLayer.push(arguments);}\n"
+    "gtag('js', new Date());\n"
+    f"gtag('config', '{GA4_ID}');\n"
+    "</script>"
+)
+
+# Clarity 공식 스니펫 그대로 (프로젝트 ID만 변수로 둔다)
+CLARITY_SCRIPT = (
+    '<script type="text/javascript">\n'
+    "(function(c,l,a,r,i,t,y){\n"
+    "    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n"
+    '    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;\n'
+    "    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n"
+    f'}})(window, document, "clarity", "script", "{CLARITY_ID}");\n'
+    "</script>"
+)
+
+ANALYTICS_SCRIPT = GA4_SCRIPT + "\n" + CLARITY_SCRIPT
+
 PUBLISHED = []   # build 시 채워진다 (load_content 참고)
 
 # --------------------------------------------------------------------------
@@ -575,6 +604,7 @@ def head_tags(title, desc, canonical, og_image, depth, extra_json=None, page_typ
             for o in extra_json
         )
     ads = ADSENSE_SCRIPT
+    analytics = ANALYTICS_SCRIPT
     og = ""
     if og_image:
         og = (
@@ -591,6 +621,7 @@ def head_tags(title, desc, canonical, og_image, depth, extra_json=None, page_typ
 <meta name="author" content="{esc(SITE['author'])}">
 {verify}<link rel="canonical" href="{canonical}">
 {ads}
+{analytics}
 <meta name="theme-color" content="#15171b">
 <meta property="og:type" content="{page_type}">
 <meta property="og:site_name" content="픽얼리 PickEarly">
@@ -1196,6 +1227,7 @@ def build_privacy():
       <b>한 줄 요약</b>
       <ul>
         <li>사이트는 <b>회원가입·로그인·댓글이 없는 정적 웹사이트</b>로, 이름·전화번호 같은 개인정보를 직접 입력받아 저장하지 않습니다.</li>
+        <li>방문 분석에는 <b>Google Analytics 4</b>와 <b>Microsoft Clarity</b>를 씁니다. 둘 다 쿠키를 쓰며, Clarity는 클릭·스크롤 같은 <b>비식별 이용 행태</b>만 기록하고 입력값은 기본으로 가립니다.</li>
         <li>광고는 <b>Google AdSense</b>를 통해 게재되며, Google과 그 파트너가 광고 목적으로 쿠키를 사용할 수 있습니다.</li>
         <li>글 안의 구매 링크는 <b>쿠팡 파트너스·알리익스프레스 어필리에이트</b> 링크이며, 클릭 시 제휴사가 자체 쿠키를 설정할 수 있습니다.</li>
       </ul>
@@ -1205,11 +1237,30 @@ def build_privacy():
     <p>사이트는 별도의 데이터베이스나 회원 시스템을 운영하지 않습니다. 따라서 방문자가 이름·연락처·주소·결제 정보를 사이트에 입력하거나 저장하는 절차가 없습니다.</p>
     <ul>
       <li><b>접속 기록</b> · 사이트는 Cloudflare를 통해 제공되며, Cloudflare가 보안과 서비스 품질 유지 목적으로 접속 IP·브라우저 정보·요청 시각을 일시적으로 처리할 수 있습니다. 이 기록은 사이트 운영자가 개별 방문자를 식별하는 데 쓰지 않습니다.</li>
-      <li><b>방문 통계</b> · Cloudflare Web Analytics를 사용합니다. 이 도구는 <b>쿠키를 설정하지 않고</b> 개별 방문자를 추적하지 않는 방식으로 페이지 조회수를 집계합니다.</li>
+      <li><b>방문 통계</b> · Cloudflare Web Analytics로 페이지 조회수를 집계하며, 이 도구는 <b>쿠키를 설정하지 않고</b> 개별 방문자를 추적하지 않습니다. 이와 별도로 Google Analytics 4와 Microsoft Clarity를 함께 사용하며, 수집 범위는 아래 2항에 적었습니다.</li>
       <li><b>이메일 문의</b> · 방문자가 이메일로 문의하면 보낸 사람의 주소와 내용이 남습니다. 이는 문의에 답하기 위해서만 쓰고, 목적이 끝나면 지체 없이 삭제합니다.</li>
     </ul>
 
-    <h2>2. 쿠키와 제3자 광고</h2>
+    <h2>2. 방문 분석 도구 (Google Analytics 4 · Microsoft Clarity)</h2>
+    <p>사이트는 어떤 글이 실제로 도움이 되는지 판단하기 위해 두 가지 분석 도구를 사용합니다. 두 도구는 IP 주소·이름·연락처를 사이트 운영자에게 제공하지 않으며, 수집된 기록은 위 1항의 이메일 문의 기록과 분리되어 보관됩니다.</p>
+    <h3>Google Analytics 4 (GA4)</h3>
+    <ul>
+      <li>측정 항목 · 페이지 조회, 방문 경로(검색·제휴 링크·직접 입력 등 유입 경로), 체류 시간, 스크롤 깊이(75%·90% 도달), 외부 링크 클릭, 파일 다운로드, 사이트 내 검색어.</li>
+      <li>쿠키 · 방문자를 구분하기 위해 <code>_ga</code>, <code>_ga_*</code> 같은 쿠키를 사용합니다. 이 쿠키에는 무작위로 생성된 식별자가 들어가며 이름·이메일 같은 개인 식별 정보는 담기지 않습니다.</li>
+      <li>처리 · 데이터는 Google LLC가 처리하며, GA4는 IP 주소를 기록·저장하지 않습니다(지리적 위치는 대략적인 수준으로만 추정).</li>
+      <li>보관 기간 · GA4 속성의 기본 데이터 보관 기간(2개월)이 지나면 방문자 단위 상세 기록은 집계 형태로만 남습니다.</li>
+    </ul>
+    <h3>Microsoft Clarity</h3>
+    <ul>
+      <li>측정 항목 · 클릭·스크롤·마우스 이동·페이지 이동을 히트맵과 세션 영상(recording)으로 기록해, 읽기 어려운 화면이나 막히는 지점을 찾는 데 씁니다.</li>
+      <li>비식별 처리 · Clarity의 <b>자동 마스킹</b>이 기본으로 켜져 있어, 입력 양식의 값과 화면의 민감한 텍스트는 기록에서 가려집니다. 사이트는 회원가입·결제·댓글이 없어 방문자가 입력하는 개인정보 자체가 없습니다.</li>
+      <li>쿠키 · 세션을 이어 붙이기 위해 Clarity 쿠키(<code>_clck</code>, <code>_clsk</code>, <code>MUID</code> 등)를 사용합니다. 쿠키를 끄면 세션이 여러 페이지로 이어지지 않고 페이지 단위로만 집계됩니다.</li>
+      <li>처리 · 데이터는 Microsoft Corporation이 처리하며, Clarity는 광고 맞춤설정 목적으로 방문자를 프로파일링하지 않습니다.</li>
+    </ul>
+    <p>두 도구 모두 <b>거부하는 방법</b>이 있습니다. 브라우저 설정에서 쿠키를 차단하거나 삭제하면 수집이 이루어지지 않으며, 글은 그대로 읽을 수 있습니다. GA4는 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics 차단 브라우저 부가기능</a>으로, Clarity는 <a href="https://privacy.microsoft.com/ko-kr/privacystatement" target="_blank" rel="noopener">Microsoft 개인정보처리방침</a>과 브라우저의 추적 방지 기능으로 각각 차단할 수 있습니다.</p>
+    <p>사이트는 두 도구로 수집한 기록을 <b>다른 서비스에 판매하거나 광고 사업자에게 넘기지 않습니다</b>. 글별 조회수와 읽는 흐름을 파악해 더 나은 글을 쓰는 데만 씁니다.</p>
+
+    <h2>3. 쿠키와 제3자 광고</h2>
     <p>사이트는 <b>Google AdSense</b>를 이용해 광고를 게재합니다. Google을 포함한 제3자 광고 사업자는 쿠키(예: DoubleClick DART 쿠키)를 사용해, 방문자가 이 사이트와 인터넷의 다른 사이트를 방문한 기록을 바탕으로 광고를 게재할 수 있습니다.</p>
     <ul>
       <li>Google의 광고 쿠키 사용에 대한 자세한 내용과 선택지는 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 광고 기술 안내</a>에서 확인할 수 있습니다.</li>
@@ -1219,7 +1270,7 @@ def build_privacy():
     </ul>
     <p>사이트는 방문자가 입력한 정보를 광고 사업자에게 직접 넘기지 않습니다.</p>
 
-    <h2>3. 제휴 링크(어필리에이트)</h2>
+    <h2>4. 제휴 링크(어필리에이트)</h2>
     <p>사이트의 글에는 <b>쿠팡 파트너스</b>와 <b>알리익스프레스 어필리에이트</b> 링크가 포함됩니다. 이 링크를 통해 판매처 사이트로 이동하면, 해당 판매처가 구매 추적을 위해 쿠키를 설정할 수 있고, 사이트는 구매가 이루어질 경우 일정액의 수수료를 받습니다.</p>
     <ul>
       <li>제휴 링크를 통한 구매 가격은 링크를 쓰지 않았을 때와 동일합니다.</li>
@@ -1227,27 +1278,28 @@ def build_privacy():
       <li>판매처의 개인정보 처리에 대해서는 각 판매처의 방침이 적용됩니다.</li>
     </ul>
 
-    <h2>4. 개인정보의 보관과 파기</h2>
+    <h2>5. 개인정보의 보관과 파기</h2>
     <p>사이트가 직접 보관하는 개인정보는 이메일 문의 기록 외에 없습니다. 문의가 끝난 메일은 답변에 필요한 기간이 지나면 삭제하며, 별도의 마케팅 목록을 만들지 않습니다.</p>
 
-    <h2>5. 방문자의 권리</h2>
+    <h2>6. 방문자의 권리</h2>
     <ul>
-      <li>광고 맞춤설정은 위 2항의 Google 광고 설정에서 언제든지 끄거나 다시 켤 수 있습니다.</li>
+      <li>방문 분석은 위 2항의 방법(쿠키 차단·GA 차단 부가기능)으로 언제든 거부할 수 있습니다.</li>
+      <li>광고 맞춤설정은 위 3항의 Google 광고 설정에서 언제든지 끄거나 다시 켤 수 있습니다.</li>
       <li>브라우저에 남은 쿠키는 브라우저 설정에서 직접 삭제할 수 있습니다.</li>
       <li>본인에 관한 정보(예: 문의 메일)의 열람·삭제를 원하시면 아래 문의 주소로 알려 주세요. 확인 후 처리합니다.</li>
     </ul>
 
-    <h2>6. 만 14세 미만 아동</h2>
+    <h2>7. 만 14세 미만 아동</h2>
     <p>사이트는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다. 보호자가 아동의 정보가 남았다고 판단하시면 아래 문의 주소로 알려 주시면 삭제합니다.</p>
 
-    <h2>7. 문의</h2>
+    <h2>8. 문의</h2>
     <p>개인정보 처리에 관한 문의·요청은 아래로 보내 주세요.</p>
     <ul>
       <li>운영 · 픽얼리 편집부(PickEarly Lab)</li>
       <li>이메일 · <a href="mailto:{email_href}">{email_txt}</a></li>
     </ul>
 
-    <h2>8. 방침의 변경</h2>
+    <h2>9. 방침의 변경</h2>
     <p>광고 도구나 수집 항목이 바뀌면 이 페이지를 고쳐 게시합니다. 중요한 변경은 시행일과 함께 이 페이지에 적습니다.</p>
     <p class="legal-meta">공고일·시행일 · 2026년 11월 30일</p>
   </div>
@@ -1255,7 +1307,7 @@ def build_privacy():
 """
     return page_shell(
         "개인정보처리방침 — 픽얼리 PickEarly",
-        "픽얼리의 개인정보처리방침입니다. 수집 항목, 쿠키와 Google AdSense 제3자 광고, 제휴 링크, 문의처를 안내합니다.",
+        "픽얼리의 개인정보처리방침입니다. 수집 항목, Google Analytics 4·Microsoft Clarity 방문 분석, 쿠키와 Google AdSense 제3자 광고, 제휴 링크, 문의처를 안내합니다.",
         absu("privacy.html"),
         "assets/og/og-home.png",
         0,
