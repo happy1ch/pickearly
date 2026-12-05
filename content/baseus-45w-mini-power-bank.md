@@ -38,7 +38,7 @@ takeaways:
 collapse_notes:
   - "링크 검증 메모"
 featured: false
-order: 2
+order: 0
 draft: false
 ---
 
