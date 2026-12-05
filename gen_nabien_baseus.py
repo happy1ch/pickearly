@@ -166,8 +166,8 @@ def nabien_price():
 
     fy = cy + 296
     d.rounded_rectangle([M, fy, R, fy + 118], radius=12, fill=WARN_BG)
-    text(d, (M + 24, fy + 16), "확인하지 못한 것", 21, WARN, bold=True)
-    para(d, (M + 24, fy + 50), "같은 카드에 '최저 191,200원' 다른 판매자 표시가 있었지만, 상세 페이지 접속이 막혀 신품·동일 구성인지 확인하지 못했습니다.", 19, INK, R - 48, 1.35, tag="warn")
+    text(d, (M + 24, fy + 16), "확인하지 못한 것 — 다른 판매자", 21, WARN, bold=True)
+    para(d, (M + 24, fy + 50), "같은 카드에 '새 상품, 반품 33건 · 최저 191,200원' 표시. 그 33건에 반품 상품이 섞여 있어 신품·동일 구성인지 확인하지 못했습니다.", 19, INK, R - 48, 1.35, tag="warn")
 
     brand(d, H, "쿠팡 검색 화면 · 쿠팡 파트너스 (2026-12-05)", COBALT)
     out = os.path.join(IMG, "nabien-carbon-mat-price.png")
