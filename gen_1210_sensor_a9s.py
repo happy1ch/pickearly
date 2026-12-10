@@ -171,16 +171,16 @@ def presence_range():
 
 # ------------------------------------------------------------------ 쿠팡 2-A
 def a9s_price():
-    H = 1240
+    H = 1085
     img, d = canvas(H)
     text(d, (M, 56), "쿠팡 · LG 코드제로 오브제컬렉션 A9S + 올인원타워 AX920BWE", 25, COBALT, R, bold=True)
     text(d, (M - 2, 96), "118만 원이", 50, INK, R + 40, bold=True)
-    text(d, (M - 2, 158), "70만 원이 된 계산", 50, INK, R + 40, bold=True)
+    text(d, (M - 2, 158), "66만 원이 된 계산", 50, INK, R + 40, bold=True)
     text(d, (M, 230), "2026년 12월 10일 오전, 쿠팡 파트너스 상품 정보와 쿠팡 상품 페이지에서 직접 확인", 22, SUB, R)
 
     y = 286
     d.rounded_rectangle([M, y, R, y + 244], radius=16, fill=CARD, outline=LINE, width=2)
-    text(d, (M + 30, y + 22), "본체 O920BWE + 올인원타워 4.0 T-ST4WL · 카밍베이지", 21, SUB)
+    text(d, (M + 30, y + 22), "O920BWE + 타워 T-ST4WL · 카밍베이지", 21, SUB)
     sw = text(d, (M + 30, y + 58), "1,180,000원", 38, SUB, bold=True)
     d.line([(M + 28, y + 92), (M + 28 + sw + 4, y + 92)], fill=(150, 148, 144), width=2)
     text(d, (M + 30, y + 114), "43% 할인 · 카드 결제 시", 24, COBALT, bold=True)
@@ -189,8 +189,8 @@ def a9s_price():
 
     text(d, (M + 470, y + 18), "카드 결제가", 22, GOOD, bold=True)
     d.text((M + 468, y + 54), "661,790원", font=f(58, True), fill=GOOD)
-    text(d, (M + 472, y + 138), "−518,210원 (43%)", 26, GOOD, bold=True)
-    text(d, (M + 472, y + 178), "표시가 700,420원(40%)", 20, SUB)
+    text(d, (M + 472, y + 146), "−518,210원 (43%)", 26, GOOD, bold=True)
+    text(d, (M + 472, y + 192), "표시가 700,420원(40%)", 20, SUB)
 
     text(d, (M, y + 276), "값을 만드는 조건", 25, INK, R, bold=True)
     by = y + 318
