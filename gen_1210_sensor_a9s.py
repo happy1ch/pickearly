@@ -55,7 +55,7 @@ def row_table(d, y, head, rows, widths, accent=INK, h=52, sz=21):
 
 # ------------------------------------------------------------------ 알리 1-A
 def presence_price():
-    H = 1230
+    H = 1060
     img, d = canvas(H)
     text(d, (M, 56), "알리 · Tuya GIRIER 24GHz 재실감지 센서", 27, CORAL, R, bold=True)
     text(d, (M - 2, 96), "1만 2,840원이", 50, INK, R + 40, bold=True)
@@ -64,7 +64,7 @@ def presence_price():
 
     y = 286
     d.rounded_rectangle([M, y, R, y + 244], radius=16, fill=CARD, outline=LINE, width=2)
-    text(d, (M + 30, y + 22), "Zigbee 24G mmWave · TYPE4(Tuya Zigbee) 기준", 22, SUB)
+    text(d, (M + 30, y + 22), "Zigbee 24G mmWave · TYPE4 기준", 22, SUB)
     sw = text(d, (M + 30, y + 58), "12,840원", 40, SUB, bold=True)
     d.line([(M + 28, y + 92), (M + 28 + sw + 4, y + 92)], fill=(150, 148, 144), width=2)
     text(d, (M + 30, y + 114), "54% 할인 · Choice 한정딜", 23, CORAL, bold=True)
