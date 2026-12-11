@@ -535,6 +535,7 @@ button { font: inherit; color: inherit; }
 }
 .badge.cat-coupang { background: var(--accent-soft); color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent) 26%, transparent); }
 .badge.cat-ali { background: var(--cool-soft); color: var(--cool); border-color: color-mix(in srgb, var(--cool) 26%, transparent); }
+.badge.cat-guide { background: var(--paper-2); color: var(--ink-2); border-color: color-mix(in srgb, var(--ink) 16%, transparent); }
 .badge.new { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
 .meta-row {
@@ -726,6 +727,7 @@ button { font: inherit; color: inherit; }
   max-width: 72ch;
 }
 .notice svg { flex: none; width: 15px; height: 15px; margin-top: 3px; }
+.notice--info { border-color: color-mix(in srgb, var(--cool) 24%, transparent); background: var(--cool-soft); color: var(--cool); }
 
 .article-layout {
   display: grid;

@@ -49,6 +49,9 @@ SITE = {
 CATS = {
     "coupang": {"label": "AI 스마트 가전", "vendor": "쿠팡", "class": "cat-coupang"},
     "ali": {"label": "AI 아이디어 기기", "vendor": "알리", "class": "cat-ali"},
+    # 제휴 링크 없는 순수 정보성 가이드(2026-12-11). quick_* 값이 없으면 제품 카드와
+    # 구매 버튼이 그려지지 않고, 고지 문구는 프런트매터 notice 로 대신한다.
+    "guide": {"label": "구매 가이드", "vendor": "픽얼리", "class": "cat-guide"},
 }
 
 # Google AdSense (iloveyou0191@gmail.com 계정, 2026-11-30 사이트 추가)
@@ -114,7 +117,7 @@ PUBLISHED = []   # build 시 채워진다 (load_content 참고)
 # 프런트매터에 쓸 수 있는 키 — 이 순서대로 파일에 기록한다.
 FM_ORDER = [
     "slug", "cat", "title", "short_title", "excerpt", "date", "updated",
-    "thumb", "thumb_alt", "og", "tags", "disclosure",
+    "thumb", "thumb_alt", "og", "tags", "disclosure", "notice", "notice_label",
     "quick_name", "quick_price", "quick_meta", "quick_url", "quick_cta",
     "quick_note", "takeaways", "takeaways_title",
     "collapse_notes", "featured", "order", "draft", "spec", "links",
@@ -169,6 +172,8 @@ def load_content(verbose=True):
         a.setdefault("takeaways_title", "")
         a.setdefault("collapse_notes", [])
         a.setdefault("disclosure", "")
+        a.setdefault("notice", "")
+        a.setdefault("notice_label", "")
         a.setdefault("featured", False)
         if not isinstance(a["tags"], list):
             a["tags"] = [t.strip() for t in str(a["tags"]).split(",") if t.strip()]
@@ -188,7 +193,9 @@ def load_content(verbose=True):
         for p in problems:
             print(f"  ! {p}", file=sys.stderr)
         for a in published:
-            if not (str(a.get("quick_name") or "").strip() and str(a.get("quick_url") or "").strip()):
+            if a["cat"] != "guide" and not (
+                str(a.get("quick_name") or "").strip() and str(a.get("quick_url") or "").strip()
+            ):
                 print(
                     f"  · 상단 제품 카드 없음: {a['file']} "
                     "(프런트매터에 quick_name · quick_url 을 적으면 상단에 그립니다)",
@@ -699,6 +706,7 @@ def footer_html(depth):
           <li><a href="{R('articles.html')}">전체 기사</a></li>
           <li><a href="{R('articles.html')}?c=coupang">AI 스마트 가전</a></li>
           <li><a href="{R('articles.html')}?c=ali">AI 아이디어 기기</a></li>
+          <li><a href="{R('articles.html')}?c=guide">구매 가이드</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -1056,6 +1064,18 @@ def build_article(a):
     takeaways = "\n".join(f"<li>{t}</li>" for t in a["takeaways"])
     takeaways_title = str(a.get("takeaways_title") or "지금 사면 유리한 3가지 이유").strip()
     quick_html = quick_card(a)
+    # 정보성 가이드는 제휴 고지 대신 기준일·출처 안내를 같은 자리에 둔다.
+    notice_label = str(a.get("notice_label") or "제휴 고지").strip()
+    notice_text = str(a.get("notice") or a.get("disclosure") or "").strip()
+    notice_cls = "notice notice--info" if a["cat"] == "guide" else "notice"
+    notice_html = (
+        f"""<div class="{notice_cls}">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1" fill="currentColor"/></svg>
+        <span><b>{esc(notice_label)}</b> · {esc(notice_text)}</span>
+      </div>"""
+        if notice_text
+        else ""
+    )
     others = [x for x in PUBLISHED if x["slug"] != a["slug"]]
     related = ""
     if others:
@@ -1121,16 +1141,13 @@ def build_article(a):
         <span>읽는 시간 {mins}분</span>
       </div>
       {quick_html}
-      <div class="notice">
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1" fill="currentColor"/></svg>
-        <span><b>제휴 고지</b> · {esc(a['disclosure'])}</span>
-      </div>
+      {notice_html}
     </div>
   </header>
 
   <div class="wrap article-layout">
     <div>
-      <aside class="takeaways" aria-label="지금 사면 유리한 이유">
+      <aside class="takeaways" aria-label="{esc(takeaways_title)}">
         <p class="tk-head">{esc(takeaways_title)}</p>
         <ol>{takeaways}</ol>
       </aside>
