@@ -73,6 +73,10 @@ GA4_ID = "G-CYHNJCFCG5"
 # Clarity: 프로젝트 '픽얼리 PickEarly' (https://pickearly.com)
 CLARITY_ID = "zlhow5e2j4"
 
+# 정적 자산 버전 — CSS·JS 를 고치면 이 값을 올린다. 주소에 ?v= 로 붙어
+# 오래 캐시된 옛 스타일이 새 화면을 덮지 않게 한다(Cloudflare 캐시 4시간).
+ASSET_VER = "20261211"
+
 # IndexNow (2026-11-30) — Bing·네이버에 새 글 주소를 즉시 알리는 색인 통지.
 # key 는 32자리 hex. 빌드가 사이트 루트 docs/<key>.txt 를 자동으로 다시 만들므로
 # 이 값 하나가 유일한 관리 지점이다(키를 바꾸면 파일 이름도 함께 바뀐다).
@@ -657,7 +661,7 @@ def head_tags(title, desc, canonical, og_image, depth, extra_json=None, page_typ
 <link rel="icon" href="{R('assets/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{R('assets/favicon.svg')}">
 <link rel="alternate" type="application/rss+xml" title="픽얼리 PickEarly" href="{R('feed.xml')}">
-<link rel="stylesheet" href="{R('assets/style.css')}">
+<link rel="stylesheet" href="{R('assets/style.css')}?v={ASSET_VER}">
 {js}"""
 
 
@@ -726,7 +730,7 @@ def footer_html(depth):
     </div>
   </div>
 </footer>
-<script src="{R('assets/app.js')}" defer></script>"""
+<script src="{R('assets/app.js')}?v={ASSET_VER}" defer></script>"""
 
 
 def page_shell(title, desc, canonical, og_image, depth, body, current, extra_json=None, page_type="website", cls=""):
