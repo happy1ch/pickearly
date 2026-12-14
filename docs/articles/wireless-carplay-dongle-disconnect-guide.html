@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무선 카플레이·안드로이드오토 동글 끊김과 지연 해결 순서 — 픽얼리 PickEarly</title>
+<meta name="description" content="무선 카플레이·안드로이드오토 동글이 끊기는 이유는 하나가 아닙니다. 블루투스로 문을 열고 5GHz 와이파이로 화면을 보내는 구조, USB 전원 부족(0.12~0.21A), 5GHz 채널 간섭, 차량 부팅 타이밍, 폰의 자동 연결 규칙, 오디오 버퍼(기본 1000ms)까지 증상별로 나눠 순서대로 점검하는 방법을 정리했습니다. 제휴 링크 없는 가이드입니다.">
+<meta name="author" content="픽얼리 편집부">
+<meta name="naver-site-verification" content="62c134f9f35274486d6aafe568e36546e251930f">
+<link rel="canonical" href="https://pickearly.com/articles/wireless-carplay-dongle-disconnect-guide">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6511220223492127" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CYHNJCFCG5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-CYHNJCFCG5');
+</script>
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zlhow5e2j4");
+</script>
+<meta name="theme-color" content="#15171b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="픽얼리 PickEarly">
+<meta property="og:title" content="무선 카플레이·안드로이드오토 동글 끊김과 지연 해결 순서 — 픽얼리 PickEarly">
+<meta property="og:description" content="무선 카플레이·안드로이드오토 동글이 끊기는 이유는 하나가 아닙니다. 블루투스로 문을 열고 5GHz 와이파이로 화면을 보내는 구조, USB 전원 부족(0.12~0.21A), 5GHz 채널 간섭, 차량 부팅 타이밍, 폰의 자동 연결 규칙, 오디오 버퍼(기본 1000ms)까지 증상별로 나눠 순서대로 점검하는 방법을 정리했습니다. 제휴 링크 없는 가이드입니다.">
+<meta property="og:url" content="https://pickearly.com/articles/wireless-carplay-dongle-disconnect-guide">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://pickearly.com/assets/og/og-carplay-dongle.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PickEarly 픽얼리">
+<meta name="twitter:image" content="https://pickearly.com/assets/og/og-carplay-dongle.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="무선 카플레이·안드로이드오토 동글 끊김과 지연 해결 순서 — 픽얼리 PickEarly">
+<meta name="twitter:description" content="무선 카플레이·안드로이드오토 동글이 끊기는 이유는 하나가 아닙니다. 블루투스로 문을 열고 5GHz 와이파이로 화면을 보내는 구조, USB 전원 부족(0.12~0.21A), 5GHz 채널 간섭, 차량 부팅 타이밍, 폰의 자동 연결 규칙, 오디오 버퍼(기본 1000ms)까지 증상별로 나눠 순서대로 점검하는 방법을 정리했습니다. 제휴 링크 없는 가이드입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="픽얼리 PickEarly" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css?v=20261211">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "무선 카플레이·안드로이드오토 동글 끊김과 지연 해결 순서", "description": "무선 카플레이·안드로이드오토 동글이 끊기는 이유는 하나가 아닙니다. 블루투스로 문을 열고 5GHz 와이파이로 화면을 보내는 구조, USB 전원 부족(0.12~0.21A), 5GHz 채널 간섭, 차량 부팅 타이밍, 폰의 자동 연결 규칙, 오디오 버퍼(기본 1000ms)까지 증상별로 나눠 순서대로 점검하는 방법을 정리했습니다. 제휴 링크 없는 가이드입니다.", "inLanguage": "ko", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "픽얼리 편집부"}, "publisher": {"@type": "Organization", "name": "픽얼리 PickEarly"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://pickearly.com/articles/wireless-carplay-dongle-disconnect-guide"}, "image": "https://pickearly.com/assets/og/og-carplay-dongle.png", "articleSection": "구매 가이드", "keywords": "무선 카플레이 끊김, 안드로이드오토 끊김, 카플레이 동글, 5GHz Wi-Fi 채널, 카플레이 오디오 지연, Media Delay, Startup Delay, USB 전원 부족, 무선 카플레이 원리, 구매 가이드", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://pickearly.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 기사", "item": "https://pickearly.com/articles"}, {"@type": "ListItem", "position": 3, "name": "무선 카플레이·안드로이드오토 동글 끊김과 지연 해결 순서", "item": "https://pickearly.com/articles/wireless-carplay-dongle-disconnect-guide"}]}</script>
+</head>
+<body class="page-article">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="픽얼리 홈">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3 23h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 24.2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M7.6 17.6A9.6 9.6 0 0 1 24.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="16" cy="9.4" r="2.5" fill="currentColor"/>
+</svg>
+      <span class="brand-text">
+        <span class="brand-name">Pick<span class="thin">Early</span></span>
+        <span class="brand-sub">얼리어답터 연구소</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../">홈</a><a href="../articles" aria-current="page">전체 기사</a><a href="../about">연구소 소개</a>
+    </nav>
+    <a class="header-cta" href="../#lab">연구소 원칙 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+
+<div class="progress" data-progress></div>
+<article>
+  <header class="article-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="위치">
+        <a href="../">홈</a><span class="sl">/</span>
+        <a href="../articles">구매 가이드</a><span class="sl">/</span>
+        <span>2026.12.14</span>
+      </nav>
+      <span class="badge cat-guide">픽얼리 · 구매 가이드</span>
+      <h1 class="article-title">무선 카플레이·안드로이드오토 동글 끊김과 지연 해결 순서</h1>
+      <p class="article-lede">무선 카플레이·안드로이드오토 동글이 끊기는 이유는 하나가 아닙니다. 블루투스로 문을 열고 5GHz 와이파이로 화면을 보내는 구조, USB 전원 부족(0.12~0.21A), 5GHz 채널 간섭, 차량 부팅 타이밍, 폰의 자동 연결 규칙, 오디오 버퍼(기본 1000ms)까지 증상별로 나눠 순서대로 점검하는 방법을 정리했습니다. 제휴 링크 없는 가이드입니다.</p>
+      <div class="article-meta">
+        <span class="author"><span class="author-chip">PE</span>픽얼리 편집부</span>
+        <span class="sep">·</span>
+        <span>2026.12.14 발행</span>
+        <span class="sep">·</span>
+        <span>읽는 시간 18분</span>
+      </div>
+      
+      <div class="notice notice--info">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1" fill="currentColor"/></svg>
+        <span><b>정보 안내</b> · 이 글은 제휴 링크도 구매 버튼도 없는 정보성 가이드입니다. 기준일은 2026년 12월 14일이고, Apple 개발자 문서(WWDC17)와 Google Android Auto 도움말, 카링킷 공식 FAQ, 픽얼리가 직접 확인한 FLIXIVI 설명서를 근거로 정리했습니다. 동글 모델마다 설정 화면과 지원 항목이 달라, 글에 적힌 주소가 없는 제품도 있습니다.</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <div>
+      <aside class="takeaways" aria-label="이 글에서 먼저 확인할 세 가지">
+        <p class="tk-head">이 글에서 먼저 확인할 세 가지</p>
+        <ol><li>무선 카플레이·안드로이드오토는 <b>블루투스로 연결하고 와이파이로 화면을 보냅니다</b>. Apple도 <b>5GHz</b>를 권장하고, 2.4GHz를 쓰면 세션 중 블루투스를 꺼야 한다고 안내합니다.</li>
+<li>끊김의 절반은 <b>전원과 채널</b>입니다. 차 USB 포트가 <b>1A를 못 내주는</b> 사례가 측정으로 확인됐고, 5GHz 채널은 <b>149</b>부터 바꿔 보는 것이 빠릅니다.</li>
+<li>오디오 지연은 고장이 아니라 <b>버퍼</b>입니다. 카링킷 계열 기본값은 <b>Media Delay 1000ms</b>(조정 범위 300~2000)이고, 300ms로 낮추면 체감 지연이 약 <b>1.5초</b>까지 줄어듭니다.</li></ol>
+      </aside>
+      <details class="mobile-toc">
+  <summary>목차 · 11개 장 <span aria-hidden="true">▾</span></summary>
+  <ol><li><a href="#sec-1" data-toc-link>1. 먼저 구조 — 블루투스는 문을 열고, 와이파이가 짐을 나릅니다</a></li>
+<li><a href="#sec-2" data-toc-link>2. 증상부터 나눕니다 — 같은 '끊김'이 아닙니다</a></li>
+<li><a href="#sec-3" data-toc-link>3. 원인 ① USB 전원과 접촉 — 가장 흔하고 가장 안 보입니다</a></li>
+<li><a href="#sec-4" data-toc-link>4. 원인 ② 5GHz 채널과 간섭 — 차 안은 생각보다 붐빕니다</a></li>
+<li><a href="#sec-5" data-toc-link>5. 원인 ③ 부팅 타이밍 — 차가 켜지기 전에 동글이 말을 겁니다</a></li>
+<li><a href="#sec-6" data-toc-link>6. 원인 ④ 폰 설정 — '마지막에 쓴 폰'이 이깁니다</a></li>
+<li><a href="#sec-7" data-toc-link>7. 원인 ⑤ 펌웨어와 발열 — 업데이트가 답이 아닐 때</a></li>
+<li><a href="#sec-8" data-toc-link>8. 오디오 지연 — 버퍼가 만드는 값입니다</a></li>
+<li><a href="#sec-9" data-toc-link>9. 15분 점검 순서 — 싼 것부터</a></li>
+<li><a href="#sec-10" data-toc-link>10. 동글을 바꿔야 하는 경우</a></li>
+<li><a href="#sec-11" data-toc-link>참고 자료 (2026년 12월 14일 확인)</a></li></ol>
+</details>
+      <div class="prose">
+<p class="dateline"><em>기준일 2026년 12월 14일. 구조는 Apple WWDC17 「Developing Wireless CarPlay Systems」와 Google Android Auto 도움말을, 증상별 조치와 수치는 카링킷 공식 FAQ·설정 안내 및 픽얼리가 2026-12-01 확인한 FLIXIVI 설명서(PDF 9쪽)를 근거로 정리했습니다. 이 글에는 제휴 링크가 없습니다.</em></p>
+<p>동글을 꽂은 첫날은 잘 됩니다. 다음 주부터 시동을 걸어도 화면이 늦게 뜨고, 고속도로에서 한 번 끊기고, 음악을 넘기면 소리가 2초 뒤에 따라옵니다. "불량"이라고 단정하기 전에 확인할 것이 있습니다. <strong>무선 카플레이는 블루투스와 와이파이 두 개를 동시에 쓰는 구조</strong>라, 어느 한쪽만 흔들려도 증상이 다르게 나타납니다. 어떤 동글을 골라야 하는지는 <a href="/articles/flixivi-wireless-carplay-adapter">FLIXIVI 무선 카플레이 어댑터 글</a>에서 값과 후기까지 다뤘습니다.</p>
+<p>이 글은 증상을 다섯 갈래로 나누고, 값이 싼 점검부터 순서대로 놓았습니다. 15분이면 대부분의 원인이 걸러집니다.</p>
+<figure><img src="../assets/images/carplay-fig-flow.png" alt="무선 카플레이 연결 3단계 — 블루투스가 문을 열고 와이파이가 화면을 나릅니다 (도해 = 픽얼리)" loading="lazy"><figcaption>무선 카플레이 연결 3단계 — 블루투스가 문을 열고 와이파이가 화면을 나릅니다 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-1">1. 먼저 구조 — 블루투스는 문을 열고, 와이파이가 짐을 나릅니다</h2>
+<p>Apple이 개발자 문서(WWDC17)에서 밝힌 무선 카플레이의 구조는 이렇습니다.</p>
+<ul><li><strong>블루투스</strong>는 기기를 찾고, 페어링하고, 다음 시동에서 <strong>다시 연결하는 역할</strong>만 합니다.</li>
+<li><strong>와이파이</strong>가 화면(영상)·음성·제어 데이터는 물론 <strong>iAP2 데이터까지 전부</strong> 나릅니다. 통화 음성도 세션이 살아 있으면 와이파이로 갑니다.</li>
+<li>접속점은 <strong>Wi-Fi Alliance 인증</strong>을 받아야 하고, Apple은 <strong>802.11ac·5GHz</strong>를 권장합니다.</li>
+<li><strong>2.4GHz를 쓸 수밖에 없는 설계라면, 카플레이 세션 중에는 블루투스를 완전히 꺼야</strong> 합니다. 간섭 때문입니다.</li></ul>
+<p>안드로이드오토도 같습니다. Google 도움말은 무선 안드로이드오토의 조건으로 <strong>"5GHz Wi-Fi 지원"</strong> 을 명시합니다. 블루투스로 핸드셰이크한 뒤 5GHz 피어투피어 연결로 화면과 소리를 보내는 구조입니다.</p>
+<p>동글은 이 구조에서 <strong>차가 유선 카플레이 기기를 만난 것처럼</strong> 동작합니다. 차의 USB에 꽂히면 유선 카플레이 신호를 흉내 내고, 폰에는 자기가 만든 와이파이 접속점을 내줍니다. 그래서 문제가 생길 지점이 세 곳으로 늘어납니다. <strong>차의 USB, 동글의 와이파이, 폰의 연결 규칙</strong>입니다.</p>
+<h2 id="sec-2">2. 증상부터 나눕니다 — 같은 '끊김'이 아닙니다</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>증상</th>
+<th>유력한 원인</th>
+<th>첫 확인</th>
+</tr></thead><tbody>
+<tr><td>시동 후 화면이 안 뜸</td><td>차량 부팅 타이밍, 폰 자동 연결 꼬임</td><td>10초 뒤 다시 꽂기</td></tr>
+<tr><td>주행 중 갑자기 끊기고 재연결</td><td>USB 접촉·전원 부족, 발열, 채널 간섭</td><td>케이블·포트 교체</td></tr>
+<tr><td>음악·알림 소리만 늦음</td><td>오디오 버퍼(Media Delay)</td><td>1000ms → 300~500ms</td></tr>
+<tr><td>터치가 밀리거나 한꺼번에 처리</td><td>블루투스 링크 지연, 폰 부하</td><td>폰 백그라운드 정리</td></tr>
+<tr><td>통화에서 상대가 에코를 들음</td><td>차 순정 블루투스에 동시 연결</td><td>순정 BT 페어링 삭제</td></tr>
+<tr><td>안드로이드오토만 안 뜸</td><td>5GHz 미지원, 모드 전환 대기</td><td>10~15초 대기, 폰 확인</td></tr>
+<tr><td>1시간 넘게 쓰면 끊김</td><td>발열</td><td>밀폐된 수납함에서 꺼내기</td></tr>
+</tbody></table></div>
+<figure><img src="../assets/images/carplay-fig-symptoms.png" alt="증상별 원인 지도 — 끊김·지연·에코는 서로 다른 곳에서 시작됩니다 (도해 = 픽얼리)" loading="lazy"><figcaption>증상별 원인 지도 — 끊김·지연·에코는 서로 다른 곳에서 시작됩니다 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-3">3. 원인 ① USB 전원과 접촉 — 가장 흔하고 가장 안 보입니다</h2>
+<p>동글은 작지만 <strong>와이파이를 계속 쏘는 기기</strong>입니다. 전원이 흔들리면 세션이 유지되지 않습니다.</p>
+<ul><li><strong>요구 전류</strong>: 픽얼리가 확인한 <a href="/articles/flixivi-wireless-carplay-adapter">FLIXIVI 설명서</a>는 소비전력을 <strong>DC 5V±0.5A</strong>로 적습니다. 카링킷 3.0은 설명서에 <strong>약 1A 이상</strong>을 요구합니다.</li>
+<li><strong>실측 사례</strong>: 2022년 한 사용자가 차량 AV 시스템(티텍 D5)의 USB 포트를 재 보니 전압은 5.0~5.11V로 안정적이었지만, 전류는 <strong>0.12~0.21A</strong>에서 오르내렸습니다. 요구치의 5분의 1 수준입니다. Y케이블로 보조 전원을 더 넣은 뒤에야 주행 중 끊김이 사라졌다고 기록했습니다.</li>
+<li><strong>접촉</strong>: 카링킷 공식 FAQ는 "정품선이 아닌 다른 케이블을 쓰면 USB 접촉 문제로 주행 중 끊김이 생길 수 있다"며 <strong>동봉 케이블을 차량 포트와 기기 양쪽에 단단히</strong> 꽂으라고 안내합니다.</li>
+<li><strong>발열</strong>: 같은 FAQ는 "암레스트 같은 밀폐 공간에서 오래 쓰면 발열로 성능이 떨어지고 끊긴다. <strong>1시간 이상 사용 시 끊긴다면 대부분 발열</strong>"이라고 적습니다.</li></ul>
+<p><strong>점검 순서</strong>: ① 동봉 케이블로 교체 → ② 데이터 지원 포트에 꽂기(충전 전용 포트는 카플레이가 안 됩니다) → ③ 밀폐 공간에서 꺼내기 → ④ 다른 포트에 꽂아 보기 → ⑤ 10초 뺐다가 다시 꽂기. 이 다섯 가지로 안 잡히면 전원 문제일 가능성은 낮아집니다.</p>
+<h2 id="sec-4">4. 원인 ② 5GHz 채널과 간섭 — 차 안은 생각보다 붐빕니다</h2>
+<p>동글은 자기만의 5GHz 네트워크를 만듭니다. 그런데 차 안과 주차장에는 같은 대역을 쓰는 기기가 많습니다. 차량 자체의 와이파이 핫스폿, 와이파이 블랙박스, 동승자의 폰 핫스폿, 옆 차의 동글까지 겹칩니다.</p>
+<ul><li><strong>채널 목록</strong>: FLIXIVI 설명서의 선택지는 UNII-1 <strong>36/40/44/48</strong>(5.180~5.240GHz)과 UNII-3 <strong>149/153/157/161</strong>(5.745~5.805GHz)입니다. 대표 이미지의 "5.8GHz"는 이 UNII-3 구간을 가리킵니다.</li>
+<li><strong>카링킷 계열</strong>도 설정 화면에서 <strong>36/40/44/48/149/153/157/161</strong> 중 하나를 고르게 하고, 오디오 끊김·영상 끊김·화면 깨짐·잦은 연결 해제의 해결책으로 <strong>대역 변경</strong>을 먼저 제시합니다.</li>
+<li><strong>먼저 149</strong>: 여러 안내가 공통으로 149를 권합니다. 국내에서도 흔히 쓰는 상위 채널이고, 자동 선택이 붐비는 채널을 잡는 경우가 있기 때문입니다.</li></ul>
+<p><strong>바꾸는 방법</strong>: 폰이 동글의 와이파이에 붙은 상태에서 브라우저로 설정 주소를 엽니다. FLIXIVI는 <strong>192.168.1.101</strong>, 카링킷 3.0·4.0·5.0은 <strong>192.168.50.2</strong>, 미니 시리즈는 <strong>192.168.50.100</strong>입니다. 주소는 제품마다 다르니 설명서를 보십시오.</p>
+<p>한 가지 더. <strong>2.4GHz만 지원하는 동글이라면 구조적으로 불리합니다.</strong> Apple이 "2.4GHz에서는 세션 중 블루투스를 꺼야 한다"고 안내한 이유가 간섭입니다. 블루투스와 같은 대역을 쓰면 화면이 끊기거나 반응이 늦어지기 쉽습니다. 요즘 동글은 5GHz가 기본이지만, 아주 싼 제품 중에는 2.4GHz만 적는 경우가 있습니다.</p>
+<figure><img src="../assets/images/carplay-fig-channel.png" alt="5GHz 채널 지도 — UNII-1과 UNII-3, 그리고 차 안의 간섭원 (도해 = 픽얼리)" loading="lazy"><figcaption>5GHz 채널 지도 — UNII-1과 UNII-3, 그리고 차 안의 간섭원 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-5">5. 원인 ③ 부팅 타이밍 — 차가 켜지기 전에 동글이 말을 겁니다</h2>
+<p>동글은 전원이 들어오는 순간부터 폰을 찾습니다. 그런데 차의 인포테인먼트는 부팅이 더 느립니다. 동글이 먼저 신호를 보내면, 아직 준비되지 않은 화면이 그 신호를 거절합니다. 증상은 <strong>검은 화면</strong>, <strong>"USB 장치를 인식할 수 없습니다"</strong>, <strong>시동 때마다 수동 재연결</strong>입니다.</p>
+<p>카링킷은 이 문제를 <strong>Startup Delay</strong>로 해결합니다. 기기 부팅 후 <strong>1·3·5·10초</strong>를 기다렸다가 차에 신호를 보내는 설정입니다. "일부 순정 오디오는 부팅이 느려, 신호가 너무 이르면 초기화 전에 연결을 거부한다"고 설명합니다.</p>
+<p><strong>확인법</strong>: 시동을 먼저 걸고 화면이 완전히 뜬 뒤에 동글을 꽂아 보십시오. 그렇게 하면 되고 시동과 동시에 꽂으면 안 된다면, 원인은 전원이 아니라 <strong>타이밍</strong>입니다.</p>
+<h2 id="sec-6">6. 원인 ④ 폰 설정 — '마지막에 쓴 폰'이 이깁니다</h2>
+<ul><li><strong>와이파이 자동 연결</strong>: 아이폰은 카플레이 네트워크의 <strong>자동 연결(Auto-Join)</strong> 이 켜져 있어야 합니다(Apple 지원 문서). 꺼져 있으면 블루투스는 붙는데 화면이 안 뜹니다.</li>
+<li><strong>한 대만 연결</strong>: FLIXIVI 설명서는 <strong>최대 5대까지 등록되지만 동시에 연결되는 것은 한 대</strong>, 기본값은 <strong>마지막에 쓴 폰으로 자동 연결</strong>이라고 적습니다. 배우자 폰이 먼저 잡으면 내 폰은 기다립니다.</li>
+<li><strong>폰을 바꿀 때 순서</strong>: 지금 폰의 <strong>블루투스와 와이파이를 먼저 끄고</strong> 새 폰으로 페어링합니다. 순서를 지키지 않으면 두 폰이 서로를 밀어냅니다.</li>
+<li><strong>카플레이와 안드로이드오토 전환</strong>: 판매자 안내로는 <strong>10~15초</strong> 걸립니다. 급하게 다시 꽂으면 실패로 보입니다.</li>
+<li><strong>차 순정 블루투스와 동시 연결</strong>: 카링킷은 통화 에코의 원인으로 "아이폰이 순정 헤드유닛 블루투스에 함께 연결된 경우"를 꼽고, <strong>동글의 블루투스로 바꾸라</strong>고 안내합니다. 폰 설정의 블루투스 목록에서 차 이름이 켜져 있지 않은지 보십시오.</li></ul>
+<h2 id="sec-7">7. 원인 ⑤ 펌웨어와 발열 — 업데이트가 답이 아닐 때</h2>
+<p>동글 제조사들은 OTA 업데이트를 제공하지만, <strong>"잘 되면 하지 말라"</strong> 는 쪽에 가깝습니다. FLIXIVI 설명서는 "어댑터가 정상 작동한다면 지금 버전이 그 차에 맞는 것이므로 <strong>펌웨어 업데이트는 권장하지 않는다</strong>"고 못 박습니다. 업데이트는 폰의 데이터를 켜고 블루투스로 연결한 뒤 <code>192.168.1.101</code>의 <strong>Online Update</strong>에서 합니다.</p>
+<p>업데이트가 필요한 경우는 분명합니다. 특정 차종에서 연결이 안 되거나, 같은 모델의 최신 펌웨어가 그 증상을 고쳤다는 판매자 답변이 있을 때입니다. <strong>한 번에 하나만 바꾸고, 바꾼 값을 적어 두십시오.</strong> 채널·딜레이·펌웨어를 동시에 건드리면 무엇이 효과였는지 알 수 없습니다.</p>
+<h2 id="sec-8">8. 오디오 지연 — 버퍼가 만드는 값입니다</h2>
+<p>"소리가 2초 늦다"는 말은 대개 <strong>오디오 버퍼</strong> 때문입니다. 무선 구간은 끊김이 생기면 소리가 끊기므로, 동글은 미리 소리를 담아 두었다가 보냅니다. 그 담아 두는 시간이 지연입니다.</p>
+<ul><li><strong>기본값</strong>: 카링킷 계열의 <strong>Media Delay 기본값은 1000ms</strong>, 조정 범위는 <strong>300~2000ms</strong>입니다.</li>
+<li><strong>체감</strong>: 카링킷 5.0 실사용 리뷰에서 기본 1000ms 버퍼일 때 <strong>총 지연이 2초를 넘었고</strong>, 300ms로 낮추면 <strong>약 1.5초</strong>까지 줄었습니다. 300ms에서도 대부분 끊김 없이 재생됐습니다.</li>
+<li><strong>통화 지연</strong>: 같은 리뷰의 왕복 지연(RTT) 측정은 <strong>카플레이 없이 약 300ms, 유선 카플레이 약 600ms, 동글 경유 약 800ms</strong>였습니다. 통화 권장치(편도 150ms 이하)보다 길지만, 대화가 불가능한 수준은 아니라는 평가입니다.</li>
+<li><strong>내비 안내 음성</strong>: 같은 리뷰에서 <strong>턴바이턴 안내는 제때 도착</strong>했습니다. 지도 화면과 음악만 늦는 경우와 구분해서 보십시오.</li></ul>
+<p><strong>설정 이름이 제품마다 다릅니다.</strong> 카링킷 미니 계열은 <code>Audio Delay</code>, <code>Audio Streaming Mode</code>, <code>Hotspot Frequency Band</code>이고, 3.0·4.0·5.0은 <code>Media Delay</code>·<code>Wi-Fi band</code>·<code>Category</code>입니다. <strong>FLIXIVI 설명서에서 확인된 <code>192.168.1.101</code> 화면에는 채널 선택과 온라인 업데이트만 있었고, 미디어 딜레이 항목은 없었습니다.</strong> 모든 동글에 이 조정이 있는 것은 아닙니다.</p>
+<p><strong>조정 원칙</strong>: 소리가 끊기면 딜레이를 <strong>올리고</strong>, 입모양·앨범 표지와 소리가 어긋나면 <strong>내린다</strong>. 한 번에 100~200ms씩 움직이고, 운전 중에는 만지지 마십시오.</p>
+<figure><img src="../assets/images/carplay-fig-delay.png" alt="오디오 지연은 버퍼가 만듭니다 — 1000ms와 300ms의 차이 (도해 = 픽얼리)" loading="lazy"><figcaption>오디오 지연은 버퍼가 만듭니다 — 1000ms와 300ms의 차이 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-9">9. 15분 점검 순서 — 싼 것부터</h2>
+<ol><li><strong>유선으로 먼저 확인</strong>한다. 같은 케이블로 유선 카플레이·안드로이드오토가 안 되면 동글 문제가 아니다.</li>
+<li><strong>동봉 케이블</strong>로 바꾸고 양쪽을 끝까지 꽂는다.</li>
+<li><strong>데이터 포트</strong>인지 확인한다(충전 전용 포트는 안 됨).</li>
+<li>시동 후 화면이 뜬 <strong>뒤에</strong> 꽂아 본다. 되면 <code>Startup Delay</code>를 3~5초로 둔다.</li>
+<li>폰의 <strong>와이파이 자동 연결</strong>을 켜고, 다른 폰의 블루투스·와이파이를 끈다.</li>
+<li>차 <strong>순정 블루투스</strong> 페어링을 지운다(에코·우선순위 문제).</li>
+<li>설정 페이지에서 <strong>5GHz 채널을 149</strong>로 바꾸고 10초 뒤 다시 꽂는다.</li>
+<li>안 되면 <strong>36·44·157</strong>도 시도한다. 한 번에 하나씩.</li>
+<li><strong>밀폐된 수납함에서 꺼내</strong> 열이 빠지게 한다.</li>
+<li>소리 지연이 남으면 <strong>Media Delay를 300~500ms</strong>로 낮춘다(항목이 있는 제품만).</li>
+<li>여기까지 해도 1시간마다 끊기면 <strong>펌웨어</strong>를 확인한다. 잘 되던 기기라면 업데이트하지 않는다.</li></ol>
+<h2 id="sec-10">10. 동글을 바꿔야 하는 경우</h2>
+<ul><li><strong>유선 카플레이가 안 되는 차</strong>: 동글은 유선 카플레이를 무선으로 바꾸는 기기입니다. 유선이 죽었으면 동글로 고칠 수 없습니다.</li>
+<li><strong>사제 안드로이드 올인원</strong>: 판매자들도 "순정이 아닌 화면은 지원되지 않을 수 있다"고 적습니다. 같은 기기에서도 펌웨어에 따라 되고 안 되고가 갈립니다.</li>
+<li><strong>폰이 5GHz를 지원하지 않음</strong>: 무선 안드로이드오토는 5GHz가 조건입니다. 폰이 오래됐다면 동글을 바꿔도 해결되지 않습니다.</li>
+<li><strong>반품 기간이 남아 있음</strong>: 위 점검을 다 했는데도 시동마다 실패한다면, 더 붙잡는 것보다 반품이 낫습니다. 저가 동글은 개체 편차가 큽니다.</li></ul>
+<p>무선은 유선보다 구조적으로 반 박자 늦습니다. 이 글의 조치는 <strong>끊김을 줄이고 지연을 감당할 수준으로 맞추는 일</strong>이지, 유선과 똑같이 만드는 일이 아닙니다. 그 차이가 싫다면 케이블을 쓰는 것이 가장 확실한 해결입니다.</p>
+<h2 class="sources-h" id="sec-11">참고 자료 (2026년 12월 14일 확인)</h2>
+<div class="sources">
+<ul><li>Apple Developer, WWDC17 「Developing Wireless CarPlay Systems」 — 블루투스는 검색·재연결, 와이파이는 영상·음성·iAP2 전송, 5GHz·802.11ac 권장, 2.4GHz 사용 시 세션 중 블루투스 비활성화, 통화 음성도 와이파이 — <a href="https://developer.apple.com/videos/play/wwdc2017/717/" target="_blank" rel="noopener">https://developer.apple.com/videos/play/wwdc2017/717/</a></li>
+<li>Apple 지원 「Use CarPlay with your iPhone」 — 카플레이 네트워크의 Wi-Fi 자동 연결(Auto-Join) 확인 — <a href="https://support.apple.com/en-us/108415" target="_blank" rel="noopener">https://support.apple.com/en-us/108415</a></li>
+<li>Google Android Auto 도움말 「Get started with Android Auto」 — 무선 사용 조건: Android 11 이상·활성 데이터 요금제·<strong>5GHz Wi-Fi 지원</strong> — <a href="https://support.google.com/androidauto/answer/6348019" target="_blank" rel="noopener">https://support.google.com/androidauto/answer/6348019</a></li>
+<li>카링킷 공식 FAQ 「주행중 연결끊김 / 재연결」 — 비정품 케이블의 USB 접촉 문제, 밀폐 공간 발열(1시간 이상 사용 시 끊김이면 대부분 발열), 모드 Compatible·Background Mode — <a href="https://carlinkit.co.kr/자주묻는-질문/카링킷-3-0-faq/" target="_blank" rel="noopener">https://carlinkit.co.kr/자주묻는-질문/카링킷-3-0-faq/</a></li>
+<li>카링킷 공식 「CarlinKit audio lag - Solution」 — Media Delay 1500·2000, Wi-Fi band 149 변경, 미니 시리즈 Audio Streaming Mode·Audio Delay·Hotspot Frequency Band — <a href="https://www.carlinkit.com/faq_carlinkit_audio_lag.html" target="_blank" rel="noopener">https://www.carlinkit.com/faq_carlinkit_audio_lag.html</a></li>
+<li>카링킷 공식 「192.168.50.100 Option Function Explanation」 — Audio Streaming Mode(잡음·무음), Audio Latency(버퍼), Startup Delay(3·5·10초), Hotspot Band(36/40/44/48/149/153/157/161) — <a href="https://www.carlinkit.com/faq_detail/160.html" target="_blank" rel="noopener">https://www.carlinkit.com/faq_detail/160.html</a></li>
+<li>카링킷 스토어 「System Backend Settings」 — Media Delay 기본 1000ms·조정 범위 300~2000ms, Startup Delay — <a href="https://carlinkitcarplay.com/blogs/wireless-dongle-adapter/system-backend-settings" target="_blank" rel="noopener">https://carlinkitcarplay.com/blogs/wireless-dongle-adapter/system-backend-settings</a></li>
+<li>카링킷 5.0(2air) 실사용 리뷰 — 기본 1000ms 버퍼로 총 지연 2초 초과, 300ms에서 약 1.5초, 턴바이턴 안내는 정시 도착, 통화 RTT 300ms(무카플레이)·600ms(유선)·800ms(동글) — <a href="https://carlinkitcarplay.com/blogs/news/carlinkit-5-0-2air-wireless-carplay-adapter-full-review" target="_blank" rel="noopener">https://carlinkitcarplay.com/blogs/news/carlinkit-5-0-2air-wireless-carplay-adapter-full-review</a></li>
+<li>올댓모터스 「카링킷 3.0 오류시 USB 전류 확인」(2022-05-09) — 차량 USB 포트 실측 5.0~5.11V·0.12~0.21A, 제품 요구 약 1A, Y케이블 보조 전원 후 끊김 해소, 미디어 딜레이 조정 — <a href="https://www.allthatmotors.net/single-post/2022/05/09/카링킷3-0-오류-생긴다면-usb전류-확인" target="_blank" rel="noopener">https://www.allthatmotors.net/single-post/2022/05/09/카링킷3-0-오류-생긴다면-usb전류-확인</a></li>
+<li>FLIXIVI 무선 카플레이·안드로이드오토 어댑터 사용 설명서(PDF 9쪽, 2026-12-01 확인) — 소비전력 DC 5V±0.5A, 블루투스 이름 WirelessDongle-xxxx, 최대 5대 등록·1대 연결·마지막 폰 자동 연결, 카플레이/AA 모드 전환 10~15초, 설정 페이지 192.168.1.101·Wi-Fi 채널(UNII-1 36~48 / UNII-3 149~161)·Online Update, "정상 작동 시 업데이트 권장하지 않음", 직접 연결 암호 12345678 — 픽얼리 「FLIXIVI 무선 카플레이 어댑터」 글에서 대조 — /articles/flixivi-wireless-carplay-adapter</li>
+<li>픽얼리 「1만 9,000원에 유선 카플레이가 무선으로 바뀝니다」 — 5.8GHz 표기와 UNII-3 대역의 대응, 채널 변경 안내 — /articles/flixivi-wireless-carplay-adapter</li></ul>
+<p>※ 이 글은 일반 정보이며 차량·기기 보증을 대신하지 않습니다. 설정 화면의 항목과 주소는 동글 모델·펌웨어에 따라 다르므로, 설명서에 없는 값을 임의로 바꾸지 마십시오. 운전 중에는 설정을 조작하지 말고 안전한 곳에 정차한 뒤 확인하십시오.</p>
+</div>
+      </div>
+      <footer class="article-end">
+        <div class="tags">
+          <span class="tag">#무선 카플레이 끊김</span><span class="tag">#안드로이드오토 끊김</span><span class="tag">#카플레이 동글</span><span class="tag">#5GHz Wi-Fi 채널</span><span class="tag">#카플레이 오디오 지연</span><span class="tag">#Media Delay</span><span class="tag">#Startup Delay</span><span class="tag">#USB 전원 부족</span><span class="tag">#무선 카플레이 원리</span><span class="tag">#구매 가이드</span>
+        </div>
+        <div class="share-row">
+          <span class="label">공유</span>
+          <button class="btn-ghost" type="button" data-copy-link="https://pickearly.com/articles/wireless-carplay-dongle-disconnect-guide">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 12.2 12.2 8M8.7 5.3l1.5-1.5a3.2 3.2 0 1 1 4.5 4.5l-1.5 1.5M11.3 14.7l-1.5 1.5a3.2 3.2 0 1 1-4.5-4.5l1.5-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-copy-label>링크 복사</span>
+          </button>
+          <a class="btn-ghost" href="mailto:?subject=%EB%AC%B4%EC%84%A0%20%EC%B9%B4%ED%94%8C%EB%A0%88%EC%9D%B4%C2%B7%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C%EC%98%A4%ED%86%A0%20%EB%8F%99%EA%B8%80%20%EB%81%8A%EA%B9%80%EA%B3%BC%20%EC%A7%80%EC%97%B0%20%ED%95%B4%EA%B2%B0%20%EC%88%9C%EC%84%9C&body=https%3A//pickearly.com/articles/wireless-carplay-dongle-disconnect-guide">메일로 보내기</a>
+          <a class="btn-ghost" href="../articles">전체 기사</a>
+        </div>
+      </footer>
+      <section class="related">
+  <h2>이어서 읽기</h2>
+  <a class="related-card" href="robot-vacuum-sensor-guide">
+    <span class="rc-thumb"><img src="../assets/images/thumb-robot-sensor.png" alt="로봇청소기 센서 5종 — 거울·검은 바닥·문턱에서 갈립니다 (픽얼리 구매 가이드)" loading="lazy"></span>
+    <span class="rc-body">
+      <span class="badge cat-guide">픽얼리 · 구매 가이드</span>
+      <h3>로봇청소기 센서 5종 — 거울·검은 바닥·문턱에서 갈립니다</h3>
+    </span>
+  </a>
+</section>
+    </div>
+    <aside class="toc" aria-label="목차">
+  <div class="toc-title">In this article</div>
+  <ol><li><a href="#sec-1" data-toc-link>1. 먼저 구조 — 블루투스는 문을 열고, 와이파이가 짐을 나릅니다</a></li>
+<li><a href="#sec-2" data-toc-link>2. 증상부터 나눕니다 — 같은 '끊김'이 아닙니다</a></li>
+<li><a href="#sec-3" data-toc-link>3. 원인 ① USB 전원과 접촉 — 가장 흔하고 가장 안 보입니다</a></li>
+<li><a href="#sec-4" data-toc-link>4. 원인 ② 5GHz 채널과 간섭 — 차 안은 생각보다 붐빕니다</a></li>
+<li><a href="#sec-5" data-toc-link>5. 원인 ③ 부팅 타이밍 — 차가 켜지기 전에 동글이 말을 겁니다</a></li>
+<li><a href="#sec-6" data-toc-link>6. 원인 ④ 폰 설정 — '마지막에 쓴 폰'이 이깁니다</a></li>
+<li><a href="#sec-7" data-toc-link>7. 원인 ⑤ 펌웨어와 발열 — 업데이트가 답이 아닐 때</a></li>
+<li><a href="#sec-8" data-toc-link>8. 오디오 지연 — 버퍼가 만드는 값입니다</a></li>
+<li><a href="#sec-9" data-toc-link>9. 15분 점검 순서 — 싼 것부터</a></li>
+<li><a href="#sec-10" data-toc-link>10. 동글을 바꿔야 하는 경우</a></li>
+<li><a href="#sec-11" data-toc-link>참고 자료 (2026년 12월 14일 확인)</a></li></ol>
+</aside>
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="../">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3 23h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 24.2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M7.6 17.6A9.6 9.6 0 0 1 24.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="16" cy="9.4" r="2.5" fill="currentColor"/>
+</svg>
+          <span class="brand-text">
+            <span class="brand-name">Pick<span class="thin">Early</span></span>
+            <span class="brand-sub">얼리어답터 연구소</span>
+          </span>
+        </a>
+        <p>사기 전에 알아야 할 것부터 정리합니다. 쿠팡·알리에서 직접 확인한 값과 후기만으로 쓰는 리뷰 연구소.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Articles</h4>
+        <ul>
+          <li><a href="../articles">전체 기사</a></li>
+          <li><a href="../articles?c=coupang">AI 스마트 가전</a></li>
+          <li><a href="../articles?c=ali">AI 아이디어 기기</a></li>
+          <li><a href="../articles?c=guide">구매 가이드</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="../about">연구소 소개</a></li>
+          <li><a href="../about#disclosure">제휴 고지</a></li>
+          <li><a href="../privacy">개인정보처리방침</a></li>
+          <li><a href="../feed.xml">RSS 구독</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclosure">
+      <b>제휴 고지</b> · 픽얼리는 쿠팡 파트너스와 알리익스프레스 어필리에이트 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 수수료는 글의 결론에 영향을 주지 않으며, 구매 가격은 동일합니다.<br>
+      <b>정보 고지</b> · 본 사이트의 가격·재고·사양은 각 글에 적힌 확인 시점의 값이며, 판매처 사정에 따라 달라질 수 있습니다. 중요한 결정 전에는 판매 페이지의 최종 조건을 확인하세요.<br>
+      © 2026 PickEarly · 픽얼리 얼리어답터 연구소 · <a href="../privacy">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=20261211" defer></script>
+</body>
+</html>

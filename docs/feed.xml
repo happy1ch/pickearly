@@ -6,7 +6,23 @@
     <description>쿠팡·알리에서 진짜 쓸 만한 것만 골라, 사기 전에 알아야 할 것부터 정리하는 얼리어답터 리뷰 연구소.</description>
     <language>ko</language>
     <atom:link href="https://pickearly.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 13 Dec 2026 10:17:36 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 10:15:30 +0900</lastBuildDate>
+    <item>
+      <title>로봇청소기 센서 5종 — 거울·검은 바닥·문턱에서 갈립니다</title>
+      <link>https://pickearly.com/articles/robot-vacuum-sensor-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/robot-vacuum-sensor-guide</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>로봇청소기 센서는 &#x27;무엇을 보는지&#x27;보다 &#x27;무엇을 못 보는지&#x27;로 갈립니다. LDS 삼각측량과 dToF의 차이, 구조광·ToF·RGB 카메라가 각각 놓치는 물체, 검은 카펫에서 낙하 센서가 낭떠러지로 오인하는 이유, 거울 하단 15cm를 가리는 이유, 문턱 20mm의 실제 조건을 제조사 공식 안내로 정리했습니다. 제휴 링크 없는 가이드입니다.</description>
+    </item>
+    <item>
+      <title>무선 카플레이·안드로이드오토 동글 끊김과 지연 해결 순서</title>
+      <link>https://pickearly.com/articles/wireless-carplay-dongle-disconnect-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/wireless-carplay-dongle-disconnect-guide</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>무선 카플레이·안드로이드오토 동글이 끊기는 이유는 하나가 아닙니다. 블루투스로 문을 열고 5GHz 와이파이로 화면을 보내는 구조, USB 전원 부족(0.12~0.21A), 5GHz 채널 간섭, 차량 부팅 타이밍, 폰의 자동 연결 규칙, 오디오 버퍼(기본 1000ms)까지 증상별로 나눠 순서대로 점검하는 방법을 정리했습니다. 제휴 링크 없는 가이드입니다.</description>
+    </item>
     <item>
       <title>히트펌프 건조기 전기요금과 필터·콘덴서 관리</title>
       <link>https://pickearly.com/articles/heat-pump-dryer-power-filter-care</link>
