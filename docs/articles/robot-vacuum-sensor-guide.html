@@ -92,7 +92,7 @@ gtag('config', 'G-CYHNJCFCG5');
       
       <div class="notice notice--info">
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1" fill="currentColor"/></svg>
-        <span><b>정보 안내</b> · 이 글은 제휴 링크도 구매 버튼도 없는 정보성 가이드입니다. 기준일은 2026년 12월 14일이고, LG전자·로보락·에코백스·샤오미·유피(TP-Link)·스위치봇의 공식 지원 문서와 SLAMTEC 기술 자료를 확인해 정리했습니다. 같은 센서를 달아도 모델·펌웨어·집 구조에 따라 동작이 달라지므로, 구매 전 제품 설명서의 센서 항목을 다시 확인하십시오.</span>
+        <span><b>정보 안내</b> · 이 글은 제휴 링크도 구매 버튼도 없는 정보성 가이드입니다. 기준일은 2026년 12월 14일이고, LG전자·로보락·에코백스·샤오미·티피링크(Tapo)·스위치봇의 공식 지원 문서와 SLAMTEC 기술 자료를 확인해 정리했습니다. 같은 센서를 달아도 모델·펌웨어·집 구조에 따라 동작이 달라지므로, 구매 전 제품 설명서의 센서 항목을 다시 확인하십시오.</span>
       </div>
     </div>
   </header>
@@ -121,7 +121,7 @@ gtag('config', 'G-CYHNJCFCG5');
 <li><a href="#sec-12" data-toc-link>참고 자료 (2026년 12월 14일 확인)</a></li></ol>
 </details>
       <div class="prose">
-<p class="dateline"><em>기준일 2026년 12월 14일. 센서 원리는 SLAMTEC의 거리 측정 방식 설명과 제조사 지원 문서를, 실제 동작 제한은 LG전자·로보락·에코백스·샤오미·유피·스위치봇의 공식 FAQ를 확인해 정리했습니다. 이 글에는 제휴 링크가 없습니다.</em></p>
+<p class="dateline"><em>기준일 2026년 12월 14일. 센서 원리는 SLAMTEC의 거리 측정 방식 설명과 제조사 지원 문서를, 실제 동작 제한은 LG전자·로보락·에코백스·샤오미·티피링크·스위치봇의 공식 FAQ를 확인해 정리했습니다. 이 글에는 제휴 링크가 없습니다.</em></p>
 <p>로봇청소기가 이상하게 구는 장면은 늘 비슷합니다. 거실 전신거울 앞에서 몸을 돌리고, 지도에는 없던 방이 하나 생기고, 검은 러그 앞에서 "낭떠러지가 감지되었습니다"라고 멈춥니다. 방 사이 2cm 문턱은 한쪽 방만 계속 맡습니다.</p>
 <p>이때 고장이 아닌 경우가 많습니다. <strong>센서가 그 물체를 볼 수 없게 설계됐기 때문</strong>입니다. 로봇청소기 광고는 "라이다 탑재", "3D 장애물 인식", "AI 사물인식"을 앞세우지만, 정작 중요한 것은 그 센서가 <strong>무엇을 못 보는지</strong>입니다. 이 글은 센서를 다섯 갈래로 나눠, 각각이 어디서 흔들리는지와 집에서 무엇을 미리 해 둘 수 있는지를 정리합니다.</p>
 <figure><img src="../assets/images/sensor-fig-role.png" alt="센서는 세 가지 일을 나눠 맡습니다 — 주행, 회피, 안전 (도해 = 픽얼리)" loading="lazy"><figcaption>센서는 세 가지 일을 나눠 맡습니다 — 주행, 회피, 안전 (도해 = 픽얼리)</figcaption></figure>
@@ -146,7 +146,7 @@ gtag('config', 'G-CYHNJCFCG5');
 <p>이 방식의 성격은 분명합니다.</p>
 <ul><li><strong>어두운 방에서도 됩니다.</strong> 스스로 빛을 내는 능동 센서라 방 불을 꺼도 거리를 잽니다.</li>
 <li><strong>강한 햇빛에 약합니다.</strong> 햇빛에 적외선이 섞여 있어, 창으로 쏟아지는 빛 앞에서는 돌아온 레이저를 가려내기 어려워집니다.</li>
-<li><strong>먼 곳의 정밀도가 떨어집니다.</strong> 점의 움직임이 작아지기 때문입니다. 가까운 곳은 촘촘하지만 8m 밖은 성깁니다.</li>
+<li><strong>먼 곳의 정밀도가 떨어집니다.</strong> 점의 움직임이 작아지기 때문입니다. 가까운 곳은 촘촘하지만 먼 곳은 듬성듬성해집니다.</li>
 <li><strong>본체가 높아집니다.</strong> 회전부가 위로 솟아 9.5~10.5cm대 본체가 흔합니다. 낮은 소파 밑은 물리적으로 못 들어갑니다.</li></ul>
 <p>레이저 한 줄기는 <strong>로봇의 센서 높이에서 수평으로 한 겹만</strong> 훑습니다. 그래서 바닥에 떨어진 양말·충전선·반려동물 배변은 라이다의 지도에 아예 나타나지 않습니다. 이 지점은 6장의 회피 센서가 메웁니다.</p>
 <h2 id="sec-3">3. dToF — 자리 대신 시간을 잽니다</h2>
@@ -200,10 +200,10 @@ gtag('config', 'G-CYHNJCFCG5');
 <h3>7-3. 검은 바닥·검은 카펫: 낙하 센서가 낭떠러지로 오인합니다</h3>
 <p>이쪽은 제조사들이 거의 같은 말로 인정합니다. 낙하 센서는 바닥을 향해 적외선을 쏘고 <strong>돌아오는 빛</strong>을 봅니다. 검은 표면은 빛을 흡수해 반사가 거의 없고, 센서는 "바닥이 없다"고 판단합니다.</p>
 <ul><li><strong>로보락</strong>: "클리프 센서가 어두운 카펫을 낙하 부위로 인식해 청소하지 못할 수 있다. 대부분의 가정에서 필요하기 때문에 <strong>비활성화할 수 없다</strong>."</li>
-<li><strong>유피(eufy)</strong>: "적외선 낙하 센서는 어두운 바닥·카펫에서 제대로 동작하지 않는다. 이는 IR 센서를 쓰는 <strong>모든 로봇청소기의 공통 현상</strong>이다."</li>
+<li><strong>이유피(eufy)</strong>: "적외선 낙하 센서는 어두운 바닥·카펫에서 제대로 동작하지 않는다. 이는 IR 센서를 쓰는 <strong>모든 로봇청소기의 공통 현상</strong>이다."</li>
 <li><strong>에코백스</strong>: "검은 표면이 적외선을 흡수해 가장자리나 계단으로 인식할 수 있으며, <strong>이 동작을 조정할 수 없다</strong>."</li>
 <li><strong>샤오미</strong>: "검은 바닥 타일은 빛 흡수가 커서 로봇이 절벽으로 오인한다." 6 Max FAQ는 카펫 가장자리·투명 유리·<strong>어두운 반사 표면</strong>이 절벽 센서 오류를 일으킨다고 덧붙입니다.</li>
-<li><strong>유피(TP-Link Tapo)</strong>: "클리프 센서는 검은 바닥을 감지하지 못한다"며, 검은 바닥 구역은 지도에서 금지구역으로 막으라고 안내합니다.</li></ul>
+<li><strong>티피링크(Tapo)</strong>: "클리프 센서는 검은 바닥을 감지하지 못한다"며, 검은 바닥 구역은 지도에서 금지구역으로 막으라고 안내합니다.</li></ul>
 <p>여기서 흔한 꾀가 <strong>낙하 센서를 테이프로 가리는 것</strong>입니다. 하지 마십시오. 계단·다락 입구가 있는 집에서는 추락으로 이어지고, 제조사도 센서를 막지 말라고 경고합니다. 대신 앱의 <strong>금지구역·가상벽</strong>, 또는 모델이 지원하면 <strong>경계 스트립</strong>으로 그 구역만 비켜 가게 하십시오.</p>
 <figure><img src="../assets/images/sensor-fig-blind.png" alt="센서가 못 보는 것 — 거울·유리·검은 바닥과 대처 (도해 = 픽얼리)" loading="lazy"><figcaption>센서가 못 보는 것 — 거울·유리·검은 바닥과 대처 (도해 = 픽얼리)</figcaption></figure>
 <h2 id="sec-8">8. 문턱 — 20mm가 기준선, 숫자의 조건을 읽어야 합니다</h2>
@@ -221,7 +221,7 @@ gtag('config', 'G-CYHNJCFCG5');
 <tr><td>로보락 S10 MaxV Ultra Steam</td><td>이중 문턱 88mm</td><td>첫 턱 4.5cm 이하·간격 12~14cm·둘째 턱 4.3cm 이하 조건</td></tr>
 </tbody></table></div>
 <p>여기서 두 가지를 구분해야 합니다. <strong>단일 문턱과 이중 문턱은 다른 숫자입니다.</strong> 88mm는 턱 두 개를 합친 높이가 아니라, 정해진 조건에서 두 턱을 연속으로 넘는 시험값입니다. 문턱이 하나인 집에서 88mm를 넘는다는 뜻이 아닙니다.</p>
-<p>그리고 20mm는 <strong>최대값</strong>입니다. 에코백스는 20mm 기준이 실험실 측정이며 실제 통과는 문턱 모양·너비·접근 각도에 영향을 받는다고 안내하고, LG전자도 "문턱 등반은 문턱의 형상과 바닥 환경에 따라 다를 수 있다"고 붙입니다. 같은 2cm라도 각진 턱과 완만한 턱은 다릅니다. 물걸레 패드를 붙이면 하부 간격과 마찰이 달라져 등반이 더 어려워질 수 있습니다.</p>
+<p>그리고 20mm는 <strong>최대값</strong>입니다. 에코백스는 20mm 기준이 실험실 측정이며 실제 통과 여부는 문턱의 모양과 너비, 접근 각도에 영향을 받는다고 안내하고, LG전자도 "문턱 등반은 문턱의 형상과 바닥 환경에 따라 다를 수 있다"고 붙입니다. 같은 2cm라도 각진 턱과 완만한 턱은 다릅니다. 물걸레 패드를 붙이면 하부 간격과 마찰이 달라져 등반이 더 어려워질 수 있습니다.</p>
 <p><strong>경사로를 놓을 때의 길이</strong>는 간단한 삼각비로 계산됩니다. 턱 높이를 h, 경사 각도를 θ라 하면 필요한 경사로 길이는 대략 h ÷ tanθ입니다.</p>
 <div class="table-wrap"><table>
 <thead><tr>
@@ -234,7 +234,7 @@ gtag('config', 'G-CYHNJCFCG5');
 <tr><td>30mm</td><td>170mm</td><td>112mm</td><td>82mm</td></tr>
 <tr><td>45mm</td><td>255mm</td><td>168mm</td><td>124mm</td></tr>
 </tbody></table></div>
-<p>각도가 급하면 바퀴가 헛돕니다. 시중 경사로가 10~15°로 나오는 이유이고, 문 앞 여유가 10cm도 안 된다면 경사로보다 <strong>그 방을 따로 돌리는 편</strong>이 낫습니다. 두꺼운 층간소음 매트도 같은 이유로 걸립니다. LG전자는 로니에 대해 "층간소음방지 매트는 재질과 높이에 따라 주행이 원활하지 않을 수 있어 청소 금지 구역 설정을 추천한다"고 안내합니다.</p>
+<p>각도가 급하면 바퀴가 헛돕니다. 문 앞 여유가 10cm도 안 된다면 경사로보다 <strong>그 방을 따로 돌리는 편</strong>이 낫습니다. 두꺼운 층간소음 매트도 같은 이유로 걸립니다. LG전자는 로니에 대해 "층간소음방지 매트는 재질과 높이에 따라 주행이 원활하지 않을 수 있어 청소 금지 구역 설정을 추천한다"고 안내합니다.</p>
 <figure><img src="../assets/images/sensor-fig-threshold.png" alt="문턱 20mm — 제조사 최대값과 경사로 길이 계산 (도해 = 픽얼리)" loading="lazy"><figcaption>문턱 20mm — 제조사 최대값과 경사로 길이 계산 (도해 = 픽얼리)</figcaption></figure>
 <h2 id="sec-9">9. 어두운 방 — 능동 센서는 켜 두고, 카메라는 빛을 찾습니다</h2>
 <p>밤에 돌리는 집이라면 센서의 <strong>빛 의존도</strong>가 중요합니다.</p>
@@ -289,9 +289,10 @@ gtag('config', 'G-CYHNJCFCG5');
 <li>샤오미 지원 「Why can't Mi Robot Vacuum clean pure black floor tile?」 — 적외선 낙하 센서 4개, 검은 타일을 절벽으로 오인 — <a href="https://www.mi.com/global/support/article/KA-07748/" target="_blank" rel="noopener">https://www.mi.com/global/support/article/KA-07748/</a></li>
 <li>샤오미 「Xiaomi 로봇청소기 6 Max 자주 묻는 질문」 — 절벽 센서 오류(카펫 가장자리·투명 유리·어두운 반사 표면), 구조광이 케이블·반사·검은 물체를 인식 못 함, 거울 하단 15cm 가림 — <a href="https://www.mi.com/kr/support/faq/details/KA-729977/" target="_blank" rel="noopener">https://www.mi.com/kr/support/faq/details/KA-729977/</a></li>
 <li>샤오미 「Xiaomi 로봇청소기 6 Pro 자주 묻는 질문」 — 지도 기울어짐 시 거울 하단 15cm 가림, 유리문 임시 가림, 회전식 리프팅 라이다 — <a href="https://www.mi.com/kr/support/faq/details/KA-735637/" target="_blank" rel="noopener">https://www.mi.com/kr/support/faq/details/KA-735637/</a></li>
-<li>유피(TP-Link Tapo) 「로봇 청소기가 계단에서 떨어지는 이유는 무엇입니까?」 — 낙하 센서 3개, 검은 바닥 감지 불가, 금지구역 설정 권장 — <a href="https://www.tapo.com/kr/faqs/why-does-tp-link-robot-vacuum-fall-down-the-stairs/" target="_blank" rel="noopener">https://www.tapo.com/kr/faqs/why-does-tp-link-robot-vacuum-fall-down-the-stairs/</a></li>
+<li>티피링크(Tapo) 「로봇 청소기가 계단에서 떨어지는 이유는 무엇입니까?」 — 낙하 센서 3개, 검은 바닥 감지 불가, 금지구역 설정 권장 — <a href="https://www.tapo.com/kr/faqs/why-does-tp-link-robot-vacuum-fall-down-the-stairs/" target="_blank" rel="noopener">https://www.tapo.com/kr/faqs/why-does-tp-link-robot-vacuum-fall-down-the-stairs/</a></li>
 <li>스위치봇 지원 「K10+가 거울, 철제 가구 등 반사율이 높은 물체와 충돌할 가능성이 있나요?」 — 전장 거울을 방 입구로 인식해 충돌, 가상벽 사용 — <a href="https://support.switch-bot.com/hc/ko-kr/articles/14545099846167" target="_blank" rel="noopener">https://support.switch-bot.com/hc/ko-kr/articles/14545099846167</a></li>
 <li>문턱 수치 정리(삼성·LG·로보락·에코백스 공식 페이지 확인) — 코스트하우스 「로봇청소기 문턱, 몇 mm까지 넘을까」(2026-11-12) — <a href="https://costhaus.com/robot-vacuum-threshold/" target="_blank" rel="noopener">https://costhaus.com/robot-vacuum-threshold/</a></li>
+<li>인사이트 투데이 「로봇청소기 2cm 문턱 못 넘을 때 해결법」(2026-10-28) — 에코백스 20mm는 실험실 측정값이며 문턱 모양·너비·접근 각도에 영향, 로보락 모델별 통과 높이(S6·S5 2cm, S4 1.5cm) — <a href="https://www.insighttoday.co.kr/news/articleView.html?idxno=139" target="_blank" rel="noopener">https://www.insighttoday.co.kr/news/articleView.html?idxno=139</a></li>
 <li>삼성 비스포크 AI 스팀 울트라 단일 문턱 45mm·앱 단차 설정 — 삼성전자 제품 페이지·FAQ(2026-11-12 확인, 위 정리 자료 경유)</li>
 <li>2026년형 삼성 로봇청소기 단일 문턱 최대 45mm — 픽얼리 「비스포크 AI 스팀」 글에서 확인한 삼성전자 발표 기준 — /articles/bespoke-ai-steam-auto</li></ul>
 <p>※ 이 글은 일반 정보이며 제품 보증이나 안전 인증을 대신하지 않습니다. 낙하 센서를 임의로 가리거나 분해하면 추락·고장 위험이 있고 보증이 제한될 수 있습니다. 모델별 센서 구성과 동작 조건은 제조사 설명서와 고객센터에서 확인하십시오.</p>

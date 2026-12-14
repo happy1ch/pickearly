@@ -85,7 +85,7 @@ Apple이 개발자 문서(WWDC17)에서 밝힌 무선 카플레이의 구조는 
 
 ## 4. 원인 ② 5GHz 채널과 간섭 — 차 안은 생각보다 붐빕니다
 
-동글은 자기만의 5GHz 네트워크를 만듭니다. 그런데 차 안과 주차장에는 같은 대역을 쓰는 기기가 많습니다. 차량 자체의 와이파이 핫스폿, 와이파이 블랙박스, 동승자의 폰 핫스폿, 옆 차의 동글까지 겹칩니다.
+동글은 자기만의 5GHz 네트워크를 만듭니다. 그런데 차 안과 주차장에는 같은 대역을 쓰는 기기가 많습니다. 차량 자체의 와이파이 핫스폿, 와이파이 블랙박스, 동승자의 폰 핫스폿, 옆 차의 동글까지 겹칩니다. 간섭을 줄이는 원칙도 같습니다. 같은 대역을 쓰는 기기를 줄이고, 쓸 수 있으면 5GHz를 쓰는 것입니다(Apple 무선 간섭 안내).
 
 - **채널 목록**: FLIXIVI 설명서의 선택지는 UNII-1 **36/40/44/48**(5.180~5.240GHz)과 UNII-3 **149/153/157/161**(5.745~5.805GHz)입니다. 대표 이미지의 "5.8GHz"는 이 UNII-3 구간을 가리킵니다.
 - **카링킷 계열**도 설정 화면에서 **36/40/44/48/149/153/157/161** 중 하나를 고르게 하고, 오디오 끊김·영상 끊김·화면 깨짐·잦은 연결 해제의 해결책으로 **대역 변경**을 먼저 제시합니다.
@@ -103,7 +103,7 @@ Apple이 개발자 문서(WWDC17)에서 밝힌 무선 카플레이의 구조는 
 
 카링킷은 이 문제를 **Startup Delay**로 해결합니다. 기기 부팅 후 **1·3·5·10초**를 기다렸다가 차에 신호를 보내는 설정입니다. "일부 순정 오디오는 부팅이 느려, 신호가 너무 이르면 초기화 전에 연결을 거부한다"고 설명합니다.
 
-**확인법**: 시동을 먼저 걸고 화면이 완전히 뜬 뒤에 동글을 꽂아 보십시오. 그렇게 하면 되고 시동과 동시에 꽂으면 안 된다면, 원인은 전원이 아니라 **타이밍**입니다.
+**확인법**: 시동을 먼저 걸고 화면이 완전히 뜬 뒤에 동글을 꽂아 보십시오. 그렇게 하면 되는데 시동과 동시에 꽂으면 안 된다면, 원인은 전원이 아니라 **타이밍**입니다.
 
 ## 6. 원인 ④ 폰 설정 — '마지막에 쓴 폰'이 이깁니다
 
@@ -162,6 +162,7 @@ Apple이 개발자 문서(WWDC17)에서 밝힌 무선 카플레이의 구조는 
 - Apple Developer, WWDC17 「Developing Wireless CarPlay Systems」 — 블루투스는 검색·재연결, 와이파이는 영상·음성·iAP2 전송, 5GHz·802.11ac 권장, 2.4GHz 사용 시 세션 중 블루투스 비활성화, 통화 음성도 와이파이 — https://developer.apple.com/videos/play/wwdc2017/717/
 - Apple 지원 「Use CarPlay with your iPhone」 — 카플레이 네트워크의 Wi-Fi 자동 연결(Auto-Join) 확인 — https://support.apple.com/en-us/108415
 - Google Android Auto 도움말 「Get started with Android Auto」 — 무선 사용 조건: Android 11 이상·활성 데이터 요금제·**5GHz Wi-Fi 지원** — https://support.google.com/androidauto/answer/6348019
+- Apple 지원 「무선 간섭으로 인한 Wi-Fi 및 Bluetooth 문제 해결하기」 — 같은 주파수 대역 기기를 줄이고 가능하면 5GHz를 쓰라는 일반 원칙 — https://support.apple.com/ko-kr/102319
 - 카링킷 공식 FAQ 「주행중 연결끊김 / 재연결」 — 비정품 케이블의 USB 접촉 문제, 밀폐 공간 발열(1시간 이상 사용 시 끊김이면 대부분 발열), 모드 Compatible·Background Mode — https://carlinkit.co.kr/자주묻는-질문/카링킷-3-0-faq/
 - 카링킷 공식 「CarlinKit audio lag - Solution」 — Media Delay 1500·2000, Wi-Fi band 149 변경, 미니 시리즈 Audio Streaming Mode·Audio Delay·Hotspot Frequency Band — https://www.carlinkit.com/faq_carlinkit_audio_lag.html
 - 카링킷 공식 「192.168.50.100 Option Function Explanation」 — Audio Streaming Mode(잡음·무음), Audio Latency(버퍼), Startup Delay(3·5·10초), Hotspot Band(36/40/44/48/149/153/157/161) — https://www.carlinkit.com/faq_detail/160.html

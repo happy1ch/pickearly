@@ -289,7 +289,7 @@ def sensor_blind():
          "낙하 센서를 테이프로 가리는 방법은 쓰지 마십시오. 계단이 있는 집에서는 추락으로 이어집니다.",
          18, (120, 56, 32), R - M - 40, 1.34, tag="warn")
 
-    brand(d, H, "로보락 · 샤오미 · 유피 · 에코백스")
+    brand(d, H, "로보락 · 샤오미 · 티피링크 · 에코백스")
     out = os.path.join(IMG, "sensor-fig-blind.png")
     img.save(out, optimize=True)
     print(out, img.size)
