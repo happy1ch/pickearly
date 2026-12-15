@@ -8,7 +8,7 @@ short_title: |-
   8종 공기질 측정기
 excerpt: "Tuya WiFi 8-in-1 공기질 측정기는 CO2·PM1.0·PM2.5·PM10·HCHO·TVOC·온도·습도 여덟 가지를 한 화면에 띄우는 4만 4천 원대 측정기입니다. 정가 104,961원에서 60,255원이 빠진 44,706원이고, 공용 할인코드 없이 이 값입니다. 판매 3,000건에 평점 4.9(리뷰 487건), 등유난로를 켜자 CO2가 2,000을 넘고 창문을 열자 500 아래로 떨어졌다는 한국어 후기가 여럿입니다. KC 인증 표기가 없는 점과 2.4GHz 전용·USB-C 상시 전원은 후반부에 정리했습니다."
 date: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-15
 thumb: assets/images/thumb-tuya-8in1-air-quality.png
 thumb_alt: "4만 4천 원 8종 공기질 측정기, Tuya WiFi"
 og: assets/og/og-tuya-8in1-air-quality.png
@@ -242,6 +242,8 @@ draft: false
 조건은 네 가지입니다. **코드는 이미 소진됐고(값은 그대로 적용), KC 표기가 없고, 2.4GHz 전용이며, USB-C 상시 전원으로 쓰는 물건**입니다. 이 네 가지가 괜찮다면 이 가격대에서 망설일 이유가 적습니다.
 
 👉 **[알리에서 실제 가격 보기 — ₩44,706](https://s.click.aliexpress.com/e/_c4NYY2IZ)** · Tuya WiFi 8 in 1 공기질 측정기 · 화이트 · 1인 3개까지
+
+측정값을 보고 공기청정기를 고를 때는 표시값이 PM1.0·PM2.5·PM10 중 무엇인지 확인해야 합니다. 환경부 예보 등급과 표준사용면적·CADR 환산은 [공기청정기 평수와 필터](/articles/air-purifier-size-filter-guide)에 정리했습니다.
 
 ## 참고 자료 (2026년 11월 30일 확인)
 

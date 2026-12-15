@@ -8,7 +8,7 @@ short_title: |-
   보조배터리
 excerpt: "Baseus PicoGo AC22(10,000mAh·45W)가 알리에서 76,867원 → 59,120원입니다. 12월 7일 0시부터는 56,136원. 케이블이 몸에 붙어 있고 172g·72×61×27mm로 주머니에 들어갑니다. 다만 45W는 20V 기준이라 갤럭시 45W 초고속충전(PPS)과는 다르고, KC 표기 없이 CE만 있습니다."
 date: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-15
 thumb: assets/images/thumb-baseus-45w-power-bank.png
 thumb_alt: "45W 보조배터리 5만 9,120원 — Baseus PicoGo AC22 10,000mAh 케이블 내장"
 og: assets/og/og-baseus-45w-power-bank.png
@@ -208,6 +208,8 @@ draft: false
 👉 **[알리에서 실제 가격 보기 — ₩59,120](https://s.click.aliexpress.com/e/_c4PmTH6v)** · Baseus PicoGo AC22 · 45W 블랙 · 무료배송 · 12/14~20 도착
 
 충전기의 출력·케이블 규격이 헷갈리면 [PD·PPS 충전기 65W·100W·140W 차이와 5A 케이블 규격](/articles/usb-pd-pps-gan-charger-cable-guide)에 표로 정리해 두었습니다.
+
+이 제품은 **36Wh**입니다(5,000mAh × 7.2V). 2026년 4월 20일부터 보조배터리는 1인당 2개·1개당 160Wh까지만 기내에 반입할 수 있고 충전과 사용은 금지되므로, 이 배터리는 그 기준 안에 들어갑니다. mAh를 Wh로 바꾸는 법과 3단계 기준, 공항에서 확인하는 순서는 [보조배터리 기내 반입 2026](/articles/power-bank-cabin-rules-2026)에 정리했습니다.
 
 ## 참고 자료 (2026년 12월 5일 확인)
 
