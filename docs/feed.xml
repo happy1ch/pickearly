@@ -6,7 +6,23 @@
     <description>쿠팡·알리에서 진짜 쓸 만한 것만 골라, 사기 전에 알아야 할 것부터 정리하는 얼리어답터 리뷰 연구소.</description>
     <language>ko</language>
     <atom:link href="https://pickearly.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 15 Dec 2026 10:50:13 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 10:15:26 +0900</lastBuildDate>
+    <item>
+      <title>4K 120Hz가 안 될 때 — HDMI 케이블과 포트 확인 순서</title>
+      <link>https://pickearly.com/articles/hdmi-cable-4k120-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/hdmi-cable-4k120-guide</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>화면은 4K 120Hz라고 하는데 신호가 60Hz로 떨어지는 이유는 대개 네 곳 중 하나입니다. HDMI 포트 번호, 케이블 등급(Ultra High Speed 48Gbps), 사운드바·리시버 같은 중간 기기, TV의 입력 신호 설정입니다. 버전별 대역폭과 포맷별 필요 대역폭(4K 120Hz 10bit는 약 40Gbps), 인증 라벨을 확인하는 방법, HDMI 2.2·Ultra96(96Gbps)을 지금 살 필요가 있는지를 HDMI Licensing Administrator 공식 자료와 플레이스테이션 지원 안내로 정리했습니다. 제휴 링크 없는 가이드입니다.</description>
+    </item>
+    <item>
+      <title>전기히터·온풍기 전기요금 — 2kW 8시간이면 480kWh</title>
+      <link>https://pickearly.com/articles/winter-heater-electricity-cost-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/winter-heater-electricity-cost-guide</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>전기히터·온풍기·라디에이터는 방식이 달라도 같은 W면 같은 열, 같은 요금입니다. 2,000W를 하루 8시간 한 달 틀면 480kWh로 400kWh를 넘겨 3단계가 붙고, 평소 300kWh인 집이면 청구액이 8만 원 넘게 늘어납니다. 제품 라벨의 &#x27;월간 에너지비용&#x27;이 실제 고지서보다 낮게 찍히는 이유(3kW 이상은 일반용 단가)와 400kWh·1,000kWh 문턱, 16A 콘센트의 한계를 한국전력 요금표와 효율관리기자재 운용규정으로 정리했습니다. 제휴 링크 없는 가이드입니다.</description>
+    </item>
     <item>
       <title>공기청정기 평수와 필터 — 표준사용면적·CADR·전기요금</title>
       <link>https://pickearly.com/articles/air-purifier-size-filter-guide</link>

@@ -8,7 +8,7 @@ short_title: |-
   휴대용 모니터
 excerpt: "ZEUSLAP P16K(16인치·2560×1600·144Hz)가 알리에서 344,413원 → 140,885원입니다. 같은 모델의 정규 판매 페이지는 186,200원이라 4만 5,315원이 더 비쌉니다. 국내 전파인증(R-R-zhu-P16K)이 있고 4.9점(492건·1점 0건)이지만, 144Hz는 노트북 그래픽카드에 달렸고 500nit는 Type-C 두 개를 꽂아야 나옵니다."
 date: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-16
 thumb: assets/images/thumb-zeuslap-p16k.png
 thumb_alt: "16인치 2.5K 144Hz 휴대용 모니터 14만 885원 — ZEUSLAP P16K"
 og: assets/og/og-zeuslap-p16k.png
@@ -120,7 +120,7 @@ draft: false
 > "144Hz depends on the laptop/pc graphic card model… Normally mobile phone can only support 60hz, unless the phone supported 120hz. Only some of laptops can support 144hz."
 > (144Hz는 노트북·PC 그래픽카드에 달렸습니다. 휴대폰은 보통 60Hz입니다.)
 
-즉 **케이블을 꽂는다고 무조건 144Hz가 나오지 않습니다.** 노트북의 출력 규격과 그래픽카드가 2560×1600 144Hz를 감당해야 합니다. 확인 방법도 설명에 있습니다. Windows 기준 **설정 → 디스플레이 → 고급 디스플레이 설정 → 모니터 속성 → 지원되는 모든 모드 표시**.
+즉 **케이블을 꽂는다고 무조건 144Hz가 나오지 않습니다.** 노트북의 출력 규격과 그래픽카드가 2560×1600 144Hz를 감당해야 합니다. HDMI 쪽에서 같은 일이 생기는 조건(4K 120Hz에 약 40Gbps)은 [HDMI 케이블과 포트 확인 순서](/articles/hdmi-cable-4k120-guide) 글에 정리했습니다. 확인 방법도 설명에 있습니다. Windows 기준 **설정 → 디스플레이 → 고급 디스플레이 설정 → 모니터 속성 → 지원되는 모든 모드 표시**.
 
 **500nit는 Type-C 두 개를 꽂아야 나옵니다.** 후기 한 건이 이렇게 정리했습니다.
 
