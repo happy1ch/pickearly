@@ -6,7 +6,23 @@
     <description>쿠팡·알리에서 진짜 쓸 만한 것만 골라, 사기 전에 알아야 할 것부터 정리하는 얼리어답터 리뷰 연구소.</description>
     <language>ko</language>
     <atom:link href="https://pickearly.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 16 Dec 2026 10:15:26 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 10:13:15 +0900</lastBuildDate>
+    <item>
+      <title>제습기 20L는 27℃ 기준 — 내 방 제습량과 전기요금 계산</title>
+      <link>https://pickearly.com/articles/dehumidifier-capacity-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/dehumidifier-capacity-guide</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>제습기 이름에 붙은 20L는 하루 제습량이지만, 그 값은 27℃·습도 60%에서 잰 것입니다. 겨울 20℃·50% 방에서는 공기 1kg에 든 물이 절반이라 같은 기계도 훨씬 적게 뽑습니다. KS C 9317의 시험 조건, 에너지소비효율 라벨의 제습효율(L/kWh)과 등급 기준(1등급 2.60), 월 171시간·1kWh 160원 환산식, 한국소비자원 2024년 실측 결과(표시 20L → 실측 12.2L 사례), 한국공기청정협회 적용면적 산정(20L → 아파트 86㎡), 전기요금 계산을 정리했습니다. 제휴 링크 없는 가이드입니다.</description>
+    </item>
+    <item>
+      <title>겨울 결로와 곰팡이 — 창 표면온도·노점·환기 시간 계산</title>
+      <link>https://pickearly.com/articles/winter-condensation-mold-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/winter-condensation-mold-guide</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>겨울에 창문에 물방울이 맺히는 이유는 &#x27;추워서&#x27;가 아니라 &#x27;표면온도가 노점보다 낮아서&#x27;입니다. 실내 21℃·습도 50%면 노점은 10.2℃이고, 창짝 표면이 그 아래로 내려가면 결로가 시작됩니다. 습도별 노점표, 창의 단열성능(열관류율)으로 표면온도를 어림하는 식, 국토교통부 결로 방지 설계기준의 온도차이비율(TDR), 곰팡이가 자라는 습도(WHO 75~80%), 이산화탄소 1,000ppm 기준과 1인당 환기량 21.6㎥로 계산한 환기 시간을 정리했습니다. 제휴 링크 없는 가이드입니다.</description>
+    </item>
     <item>
       <title>4K 120Hz가 안 될 때 — HDMI 케이블과 포트 확인 순서</title>
       <link>https://pickearly.com/articles/hdmi-cable-4k120-guide</link>
