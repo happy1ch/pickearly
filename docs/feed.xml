@@ -6,7 +6,23 @@
     <description>쿠팡·알리에서 진짜 쓸 만한 것만 골라, 사기 전에 알아야 할 것부터 정리하는 얼리어답터 리뷰 연구소.</description>
     <language>ko</language>
     <atom:link href="https://pickearly.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 17 Dec 2026 10:20:44 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 10:13:00 +0900</lastBuildDate>
+    <item>
+      <title>블랙박스 주차녹화와 배터리 — 차단 전압·녹화 시간 계산</title>
+      <link>https://pickearly.com/articles/dashcam-parking-battery-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/dashcam-parking-battery-guide</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>블랙박스 저전압 차단을 12.2V로 올리면 배터리에 44%가 남습니다. 배터리 제조사가 겨울에 권하는 70~80%에는 못 미치는 값입니다. 아이나비·파인뷰·블랙뷰·씽크웨어 설명서의 차단 전압과 타이머, 세방전지의 온도별 출력표(영하 18℃ 46%·필요한 힘 250%), Battery University 휴지 전압표(12.24V=50%), 주차 모드 소비전력(모션 4.19W·저전력 0.97W)으로 60Ah 배터리에서 며칠이나 녹화되는지 계산했습니다. 제휴 링크 없는 가이드입니다.</description>
+    </item>
+    <item>
+      <title>와이파이가 끊기는 이유 — 2.4GHz·5GHz 채널과 공유기 자리</title>
+      <link>https://pickearly.com/articles/wifi-channel-router-placement-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/wifi-channel-router-placement-guide</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>5GHz 와이파이가 갑자기 사라졌다 다시 잡히는 것은 고장이 아니라 레이더를 피하는 DFS 동작입니다. 2.4GHz에서 겹치지 않는 채널은 1·6·11 셋뿐이고, 5GHz는 36~48·149~165만 DFS를 피할 수 있습니다. 채널 폭(20/40/80/160MHz)의 맞바꿈, 벽 재질별 감쇠(120mm 벽돌벽 10dB·20dB), 자유공간 손실 6.7dB, 공유기 자리, 확장기가 절반이 되는 이유, 스마트홈 기기의 2.4GHz 조건까지 정리했습니다. 제휴 링크 없는 가이드입니다.</description>
+    </item>
     <item>
       <title>제습기 20L는 27℃ 기준 — 내 방 제습량과 전기요금 계산</title>
       <link>https://pickearly.com/articles/dehumidifier-capacity-guide</link>

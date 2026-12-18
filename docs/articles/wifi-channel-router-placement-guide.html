@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>와이파이가 끊기는 이유 — 2.4GHz·5GHz 채널과 공유기 자리 — 픽얼리 PickEarly</title>
+<meta name="description" content="5GHz 와이파이가 갑자기 사라졌다 다시 잡히는 것은 고장이 아니라 레이더를 피하는 DFS 동작입니다. 2.4GHz에서 겹치지 않는 채널은 1·6·11 셋뿐이고, 5GHz는 36~48·149~165만 DFS를 피할 수 있습니다. 채널 폭(20/40/80/160MHz)의 맞바꿈, 벽 재질별 감쇠(120mm 벽돌벽 10dB·20dB), 자유공간 손실 6.7dB, 공유기 자리, 확장기가 절반이 되는 이유, 스마트홈 기기의 2.4GHz 조건까지 정리했습니다. 제휴 링크 없는 가이드입니다.">
+<meta name="author" content="픽얼리 편집부">
+<meta name="naver-site-verification" content="62c134f9f35274486d6aafe568e36546e251930f">
+<link rel="canonical" href="https://pickearly.com/articles/wifi-channel-router-placement-guide">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6511220223492127" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CYHNJCFCG5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-CYHNJCFCG5');
+</script>
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zlhow5e2j4");
+</script>
+<meta name="theme-color" content="#15171b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="픽얼리 PickEarly">
+<meta property="og:title" content="와이파이가 끊기는 이유 — 2.4GHz·5GHz 채널과 공유기 자리 — 픽얼리 PickEarly">
+<meta property="og:description" content="5GHz 와이파이가 갑자기 사라졌다 다시 잡히는 것은 고장이 아니라 레이더를 피하는 DFS 동작입니다. 2.4GHz에서 겹치지 않는 채널은 1·6·11 셋뿐이고, 5GHz는 36~48·149~165만 DFS를 피할 수 있습니다. 채널 폭(20/40/80/160MHz)의 맞바꿈, 벽 재질별 감쇠(120mm 벽돌벽 10dB·20dB), 자유공간 손실 6.7dB, 공유기 자리, 확장기가 절반이 되는 이유, 스마트홈 기기의 2.4GHz 조건까지 정리했습니다. 제휴 링크 없는 가이드입니다.">
+<meta property="og:url" content="https://pickearly.com/articles/wifi-channel-router-placement-guide">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://pickearly.com/assets/og/og-wifi-channel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PickEarly 픽얼리">
+<meta name="twitter:image" content="https://pickearly.com/assets/og/og-wifi-channel.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="와이파이가 끊기는 이유 — 2.4GHz·5GHz 채널과 공유기 자리 — 픽얼리 PickEarly">
+<meta name="twitter:description" content="5GHz 와이파이가 갑자기 사라졌다 다시 잡히는 것은 고장이 아니라 레이더를 피하는 DFS 동작입니다. 2.4GHz에서 겹치지 않는 채널은 1·6·11 셋뿐이고, 5GHz는 36~48·149~165만 DFS를 피할 수 있습니다. 채널 폭(20/40/80/160MHz)의 맞바꿈, 벽 재질별 감쇠(120mm 벽돌벽 10dB·20dB), 자유공간 손실 6.7dB, 공유기 자리, 확장기가 절반이 되는 이유, 스마트홈 기기의 2.4GHz 조건까지 정리했습니다. 제휴 링크 없는 가이드입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="픽얼리 PickEarly" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css?v=20261211">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "와이파이가 끊기는 이유 — 2.4GHz·5GHz 채널과 공유기 자리", "description": "5GHz 와이파이가 갑자기 사라졌다 다시 잡히는 것은 고장이 아니라 레이더를 피하는 DFS 동작입니다. 2.4GHz에서 겹치지 않는 채널은 1·6·11 셋뿐이고, 5GHz는 36~48·149~165만 DFS를 피할 수 있습니다. 채널 폭(20/40/80/160MHz)의 맞바꿈, 벽 재질별 감쇠(120mm 벽돌벽 10dB·20dB), 자유공간 손실 6.7dB, 공유기 자리, 확장기가 절반이 되는 이유, 스마트홈 기기의 2.4GHz 조건까지 정리했습니다. 제휴 링크 없는 가이드입니다.", "inLanguage": "ko", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "픽얼리 편집부"}, "publisher": {"@type": "Organization", "name": "픽얼리 PickEarly"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://pickearly.com/articles/wifi-channel-router-placement-guide"}, "image": "https://pickearly.com/assets/og/og-wifi-channel.png", "articleSection": "구매 가이드", "keywords": "와이파이 끊김, 5GHz DFS, 2.4GHz 채널 1 6 11, 채널 폭 80MHz, 공유기 위치, 와이파이 벽 감쇠, 무선 확장기 속도, 스마트홈 2.4GHz, 6GHz 와이파이, Wi-Fi 6E, 구매 가이드", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://pickearly.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 기사", "item": "https://pickearly.com/articles"}, {"@type": "ListItem", "position": 3, "name": "와이파이가 끊기는 이유 — 2.4GHz·5GHz 채널과 공유기 자리", "item": "https://pickearly.com/articles/wifi-channel-router-placement-guide"}]}</script>
+</head>
+<body class="page-article">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="픽얼리 홈">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3 23h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 24.2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M7.6 17.6A9.6 9.6 0 0 1 24.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="16" cy="9.4" r="2.5" fill="currentColor"/>
+</svg>
+      <span class="brand-text">
+        <span class="brand-name">Pick<span class="thin">Early</span></span>
+        <span class="brand-sub">얼리어답터 연구소</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../">홈</a><a href="../articles" aria-current="page">전체 기사</a><a href="../about">연구소 소개</a>
+    </nav>
+    <a class="header-cta" href="../#lab">연구소 원칙 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+
+<div class="progress" data-progress></div>
+<article>
+  <header class="article-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="위치">
+        <a href="../">홈</a><span class="sl">/</span>
+        <a href="../articles">구매 가이드</a><span class="sl">/</span>
+        <span>2026.12.18</span>
+      </nav>
+      <span class="badge cat-guide">픽얼리 · 구매 가이드</span>
+      <h1 class="article-title">와이파이가 끊기는 이유 — 2.4GHz·5GHz 채널과 공유기 자리</h1>
+      <p class="article-lede">5GHz 와이파이가 갑자기 사라졌다 다시 잡히는 것은 고장이 아니라 레이더를 피하는 DFS 동작입니다. 2.4GHz에서 겹치지 않는 채널은 1·6·11 셋뿐이고, 5GHz는 36~48·149~165만 DFS를 피할 수 있습니다. 채널 폭(20/40/80/160MHz)의 맞바꿈, 벽 재질별 감쇠(120mm 벽돌벽 10dB·20dB), 자유공간 손실 6.7dB, 공유기 자리, 확장기가 절반이 되는 이유, 스마트홈 기기의 2.4GHz 조건까지 정리했습니다. 제휴 링크 없는 가이드입니다.</p>
+      <div class="article-meta">
+        <span class="author"><span class="author-chip">PE</span>픽얼리 편집부</span>
+        <span class="sep">·</span>
+        <span>2026.12.18 발행</span>
+        <span class="sep">·</span>
+        <span>읽는 시간 17분</span>
+      </div>
+      
+      <div class="notice notice--info">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1" fill="currentColor"/></svg>
+        <span><b>정보 안내</b> · 이 글은 제휴 링크도 구매 버튼도 없는 정보성 가이드입니다. 기준일은 2026년 12월 18일입니다. 채널·DFS·채널 폭은 ipTIME과 TP-Link의 공식 고객지원 문서를, 벽 감쇠는 화웨이 무선랜 설계 가이드의 장애물별 손실표를, 실내 전파 손실식은 ITU-R P.1238을 따랐습니다. 6GHz 대역은 과학기술정보통신부의 2020년 10월 보도자료로 확인했습니다. 자유공간 손실과 거리별 표는 공개된 식으로 픽얼리가 계산한 값이며, 실제 수신 세기는 집 구조·가구·이웃 공유기 환경에 따라 달라집니다.</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <div>
+      <aside class="takeaways" aria-label="이 글에서 먼저 확인할 세 가지">
+        <p class="tk-head">이 글에서 먼저 확인할 세 가지</p>
+        <ol><li>5GHz가 <b>사라졌다 다시 잡히는 것은 고장이 아닙니다.</b> 52~64·100~140번은 <b>DFS</b> 채널이라 레이더를 피해 옮겨 다니고, 그 사이 5GHz가 잠시 보이지 않습니다.</li>
+<li>2.4GHz에서 <b>겹치지 않는 채널은 1·6·11 셋</b>입니다. 5GHz에서 DFS 없이 쓸 수 있는 것은 <b>36~48번과 149~161번</b>입니다. 채널을 '자동'으로 두면 둘 다 피해 갈 수 없습니다.</li>
+<li>같은 벽이라도 <b>5GHz가 1.5~2배 더 잃습니다.</b> 120mm 벽돌벽 하나가 2.4GHz에서 10dB, 5GHz에서 20dB입니다. <b>10dB는 신호 세기가 10분의 1</b>이 된다는 뜻입니다.</li></ol>
+      </aside>
+      <details class="mobile-toc">
+  <summary>목차 · 12개 장 <span aria-hidden="true">▾</span></summary>
+  <ol><li><a href="#sec-1" data-toc-link>1. 한눈에 — 세 대역의 역할</a></li>
+<li><a href="#sec-2" data-toc-link>2. 2.4GHz — 겹치지 않는 채널은 셋뿐입니다</a></li>
+<li><a href="#sec-3" data-toc-link>3. 5GHz — 절반은 레이더를 비켜 줘야 합니다</a></li>
+<li><a href="#sec-4" data-toc-link>4. 채널 폭 — 넓으면 빠르지만 짧아집니다</a></li>
+<li><a href="#sec-5" data-toc-link>5. 벽 — 같은 벽인데 5GHz가 두 배 더 잃습니다</a></li>
+<li><a href="#sec-6" data-toc-link>6. 공유기 자리 — 다섯 가지만 지키면 됩니다</a></li>
+<li><a href="#sec-7" data-toc-link>7. 확장기는 속도를 절반으로 만듭니다</a></li>
+<li><a href="#sec-8" data-toc-link>8. 스마트홈 기기는 2.4GHz만 씁니다</a></li>
+<li><a href="#sec-9" data-toc-link>9. 증상별 확인 순서</a></li>
+<li><a href="#sec-10" data-toc-link>10. 5분 체크리스트</a></li>
+<li><a href="#sec-11" data-toc-link>11. 자주 묻는 질문</a></li>
+<li><a href="#sec-12" data-toc-link>참고 자료 (2026년 12월 18일 확인)</a></li></ol>
+</details>
+      <div class="prose">
+<p class="dateline"><em>기준일 2026년 12월 18일. 채널·DFS는 국내 공유기 제조사의 공식 문서를, 벽 감쇠는 무선랜 설계 가이드를 따랐습니다. 이 글에는 제휴 링크가 없습니다.</em></p>
+<p>거실에서는 잘 터지는데 안방에서만 유튜브가 멈춥니다. 어떤 날은 5GHz가 목록에서 아예 사라졌다가, 1분 뒤 다시 나타납니다. 공유기를 껐다 켜면 잠깐 좋아지고 다시 같은 자리로 돌아옵니다.</p>
+<p>이 글은 그 두 증상을 따로 설명합니다. <strong>끊기는 것</strong>은 대개 전파가 약해서이고, <strong>사라졌다 나타나는 것</strong>은 대개 채널을 옮기는 정상 동작입니다. 둘을 구분하면 무엇을 만져야 하는지가 달라집니다.</p>
+<figure><img src="../assets/images/wf-fig-bands.png" alt="대역마다 잘하는 일이 다릅니다 (도해 = 픽얼리)" loading="lazy"><figcaption>대역마다 잘하는 일이 다릅니다 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-1">1. 한눈에 — 세 대역의 역할</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>대역</th>
+<th>잘하는 일</th>
+<th>약한 곳</th>
+<th>권하는 기기</th>
+</tr></thead><tbody>
+<tr><td>2.4GHz</td><td>멀리 닿고 벽을 잘 통과</td><td>느리고 간섭이 많음</td><td>먼 방, 스마트홈 기기</td></tr>
+<tr><td>5GHz</td><td>빠르고 간섭이 적음</td><td>벽을 지나면 급히 약해짐</td><td>가까운 방의 PC·TV·휴대폰</td></tr>
+<tr><td>6GHz</td><td>가장 빠르고 깨끗함</td><td>도달 거리가 가장 짧음</td><td>공유기와 같은 공간의 최신 기기</td></tr>
+</tbody></table></div>
+<p>한 대의 공유기로 집 전체를 덮으려 하면 셋 중 하나는 포기해야 합니다. 보통은 <strong>5GHz를 기본으로 두고, 닿지 않는 곳만 2.4GHz나 추가 장비로 채우는</strong> 구성이 균형이 좋습니다.</p>
+<h2 id="sec-2">2. 2.4GHz — 겹치지 않는 채널은 셋뿐입니다</h2>
+<p>2.4GHz 대역은 2400~2483.5MHz입니다. 채널은 1번부터 13번까지 있고, <strong>채널 간격은 5MHz</strong>인데 <strong>한 채널이 차지하는 폭은 20MHz</strong>입니다. 그래서 이웃 채널끼리 절반씩 겹칩니다.</p>
+<figure><img src="../assets/images/wf-fig-ch24.png" alt="2.4GHz 채널은 서로 겹칩니다 (도해 = 픽얼리)" loading="lazy"><figcaption>2.4GHz 채널은 서로 겹칩니다 (도해 = 픽얼리)</figcaption></figure>
+<p>겹치지 않고 나란히 쓸 수 있는 조합은 <strong>1·6·11</strong>입니다. 세 칸을 5MHz 간격으로 늘어놓으면 1번은 2412MHz, 6번은 2437MHz, 11번은 2462MHz로 25MHz씩 떨어집니다. 20MHz 폭을 감안하면 딱 붙지 않고 서는 최소 간격입니다.</p>
+<p>집에 공유기가 하나뿐이어도, 이웃집 공유기가 3번을 쓰고 있으면 내 1·6번은 일부를 나눠 씁니다. 그래서 아파트에서는 1·6·11 중 <strong>주변이 가장 한산한 번호로 고정</strong>하는 편이 자동 선택보다 낫습니다. ipTIME도 "2.4GHz 채널을 1·6·11번 중 사용하는 곳이 적은 채널로 변경"하라고 안내합니다.</p>
+<blockquote>
+<p>2.4GHz에는 와이파이 말고도 손님이 많습니다. 블루투스 이어폰, 무선 마우스, 전자레인지가 같은 대역을 나눠 씁니다. 공유기를 전자레인지 옆에 두지 말라는 안내도 같은 이유입니다.</p>
+</blockquote>
+<p><strong>채널 폭은 20MHz로 두십시오.</strong> 2.4GHz에서 40MHz를 쓰면 채널 두 칸을 통째로 먹어서, 이웃과 겹칠 확률만 높아지고 얻는 것이 거의 없습니다.</p>
+<h2 id="sec-3">3. 5GHz — 절반은 레이더를 비켜 줘야 합니다</h2>
+<p>5GHz는 채널이 훨씬 많습니다. 다만 국내에서는 일부 구간이 <strong>군용·기상 레이더</strong>와 겹쳐 <strong>DFS(동적 주파수 선택)</strong> 를 거쳐야 합니다.</p>
+<figure><img src="../assets/images/wf-fig-ch5.png" alt="5GHz 채널 지도 — 음영이 DFS입니다 (도해 = 픽얼리)" loading="lazy"><figcaption>5GHz 채널 지도 — 음영이 DFS입니다 (도해 = 픽얼리)</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>채널</th>
+<th>주파수대</th>
+<th>DFS</th>
+</tr></thead><tbody>
+<tr><td>36·40·44·48</td><td>5170~5250MHz</td><td>없음</td></tr>
+<tr><td>52·56·60·64</td><td>5250~5330MHz</td><td><strong>있음</strong></td></tr>
+<tr><td>100~140</td><td>5490~5720MHz</td><td><strong>있음</strong></td></tr>
+<tr><td>149·153·157·161·165</td><td>5735~5835MHz</td><td>없음</td></tr>
+</tbody></table></div>
+<p>DFS 채널을 쓰는 공유기는 켜질 때 <strong>먼저 레이더가 있는지 확인</strong>합니다. 이 확인 시간이 보통 <strong>60초</strong>, 116~128번은 <strong>약 10분</strong>입니다. 그동안 5GHz 와이파이는 검색되지 않습니다. 사용 중에 레이더가 잡히면 다른 채널로 옮겨 가고, 그 순간 연결된 기기가 잠시 끊겼다가 다시 붙습니다.</p>
+<p><strong>"5GHz가 사라졌다 나타난다"의 정체가 이것입니다.</strong> 고장이 아니라 규정을 지키는 동작입니다. 이 동작이 싫으면 채널을 <strong>36~48번 또는 149~161번으로 직접 고정</strong>하면 됩니다. 자동으로 두면 공유기가 DFS 채널을 골라 잡을 수 있습니다. 차 안에서 쓰는 <a href="/articles/wireless-carplay-dongle-disconnect-guide">무선 카플레이 동글</a>도 같은 이유로 36~48·149~161 중에서 채널을 고릅니다.</p>
+<h3>160MHz는 DFS를 피할 수 없습니다</h3>
+<p>채널 폭을 160MHz로 두면 36~64번 또는 100~128번을 묶습니다. 어느 쪽이든 DFS 구간을 포함하기 때문에, 160MHz를 쓰는 한 DFS 동작을 피할 수 없습니다. ipTIME의 안내도 "DFS 때문에 끊기거나 늦게 검색되면 채널 크기를 80MHz로 낮추고 36~48번 또는 149~161번으로 고정"하라고 적습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>5GHz 채널 폭</th>
+<th>DFS 없이 쓸 수 있는 채널</th>
+</tr></thead><tbody>
+<tr><td>160MHz</td><td>없음 (항상 DFS 포함)</td></tr>
+<tr><td>80MHz·40MHz·20MHz</td><td>36~48번, 149~161번</td></tr>
+</tbody></table></div>
+<p>165번은 특별 채널이라 <strong>채널 폭 20MHz에서만</strong> 쓸 수 있습니다.</p>
+<h2 id="sec-4">4. 채널 폭 — 넓으면 빠르지만 짧아집니다</h2>
+<p>같은 출력을 넓은 대역에 나눠 싣기 때문에, 채널 폭이 넓을수록 <strong>최대 속도는 올라가고 도달 거리는 짧아집니다.</strong> 공유기 제조사도 "도달 거리: 160MHz &lt; 80MHz &lt; 40MHz"로 안내합니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>폭</th>
+<th>속도</th>
+<th>도달 거리</th>
+<th>간섭</th>
+<th>권하는 상황</th>
+</tr></thead><tbody>
+<tr><td>20MHz</td><td>낮음</td><td>김</td><td>적음</td><td>2.4GHz, 기기가 많은 집</td></tr>
+<tr><td>40MHz</td><td>중간</td><td>중간</td><td>중간</td><td>5GHz 기본 대안</td></tr>
+<tr><td>80MHz</td><td>높음</td><td>짧음</td><td>많음</td><td>공유기와 가까운 방</td></tr>
+<tr><td>160MHz</td><td>가장 높음</td><td>가장 짧음</td><td>가장 많음</td><td>같은 방, DFS 감수</td></tr>
+</tbody></table></div>
+<p>집이 넓거나 벽이 많으면 <strong>80MHz가 실용적인 상한</strong>입니다. 160MHz는 가까이서 속도 측정할 때나 의미가 있고, 멀어지면 오히려 끊김이 늘어납니다.</p>
+<h2 id="sec-5">5. 벽 — 같은 벽인데 5GHz가 두 배 더 잃습니다</h2>
+<p>전파는 거리 때문에도 약해지지만, 벽을 지날 때 훨씬 크게 약해집니다. 화웨이의 무선랜 설계 가이드에 정리된 장애물별 손실입니다.</p>
+<figure><img src="../assets/images/wf-fig-wall.png" alt="벽 하나가 신호를 10분의 1로 (도해 = 픽얼리)" loading="lazy"><figcaption>벽 하나가 신호를 10분의 1로 (도해 = 픽얼리)</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>장애물</th>
+<th>두께</th>
+<th>2.4GHz</th>
+<th>5GHz</th>
+</tr></thead><tbody>
+<tr><td>일반 나무문</td><td>40mm</td><td>3dB</td><td>4dB</td></tr>
+<tr><td>일반 유리</td><td>8mm</td><td>4dB</td><td>7dB</td></tr>
+<tr><td>일반 벽돌벽</td><td>120mm</td><td><strong>10dB</strong></td><td><strong>20dB</strong></td></tr>
+<tr><td>두꺼운 벽돌벽</td><td>240mm</td><td>15dB</td><td>25dB</td></tr>
+<tr><td>콘크리트</td><td>240mm</td><td>25dB</td><td>30dB</td></tr>
+<tr><td>내력 기둥</td><td>500mm</td><td>25dB</td><td>30dB</td></tr>
+<tr><td>강판</td><td>80mm</td><td>30dB</td><td>35dB</td></tr>
+</tbody></table></div>
+<p>dB는 <strong>3dB가 절반, 10dB가 10분의 1, 20dB가 100분의 1</strong>입니다. 120mm 벽돌벽 하나를 지나면 2.4GHz는 신호가 10분의 1이 되고, 5GHz는 100분의 1이 됩니다. <strong>같은 자리에서 두 대역의 운명이 갈리는 지점입니다.</strong></p>
+<p>벽이 없어도 주파수가 높으면 더 잃습니다. 자유공간 손실은 거리와 주파수에 비례합니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>거리</th>
+<th>2.4GHz (2,437MHz)</th>
+<th>5GHz (5,240MHz)</th>
+</tr></thead><tbody>
+<tr><td>1m</td><td>40.2dB</td><td>46.8dB</td></tr>
+<tr><td>5m</td><td>54.2dB</td><td>60.8dB</td></tr>
+<tr><td>10m</td><td>60.2dB</td><td>66.8dB</td></tr>
+</tbody></table></div>
+<p>같은 거리에서 <strong>5GHz가 약 6.7dB 더 잃습니다.</strong> ITU-R P.1238의 실내 전파 손실식에도 주파수 항이 들어 있어 같은 결론이 나옵니다. 층이 바뀌면 더 커집니다. 같은 권고는 주거 건물에서 층마다 <strong>4dB</strong>(1.8~2GHz), 사무실 건물 5.2GHz에서는 층마다 <strong>16dB</strong>를 더합니다. 복층집에서 위층 방이 유독 약한 이유입니다.</p>
+<h2 id="sec-6">6. 공유기 자리 — 다섯 가지만 지키면 됩니다</h2>
+<ol><li><strong>집 중앙</strong>에 둡니다. 벽이나 외벽에 붙이면 반대편이 그만큼 손해입니다.</li>
+<li><strong>바닥보다 1~1.5m 높은</strong> 열린 선반 위에 둡니다. ipTIME의 안내 그대로입니다.</li>
+<li><strong>신발장·장식장 안에 넣지 않습니다.</strong> 문 하나가 몇 dB를 더 잃습니다.</li>
+<li><strong>전자레인지·금속 가구·욕실 벽</strong>에서 띄웁니다. 금속은 반사하고, 물은 흡수합니다.</li>
+<li><strong>안테나는 세워 둡니다.</strong> 한 층만 쓴다면 세로, 여러 층을 함께 쓴다면 조금 기울이는 구성이 일반적입니다.</li></ol>
+<p>자리를 옮겼다면 <strong>옮기기 전과 같은 방, 같은 기기로 속도를 다시 재서</strong> 비교하십시오. 체감만으로는 판단이 어렵습니다.</p>
+<h2 id="sec-7">7. 확장기는 속도를 절반으로 만듭니다</h2>
+<p>신호가 닿지 않는 방이 있을 때 확장기(Extender)를 붙입니다. 그런데 확장기는 공유기 신호를 <strong>받아서 다시 내보내는</strong> 장치라, 같은 와이파이를 두 번 거칩니다. 그래서 무선으로 연결한 확장기 뒤쪽 기기는 <strong>속도가 절반 안팎</strong>으로 줄어드는 것이 정상입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>연결 방식</th>
+<th>와이파이를 거치는 횟수</th>
+<th>속도</th>
+</tr></thead><tbody>
+<tr><td>공유기에 바로 연결</td><td>1번</td><td>그대로</td></tr>
+<tr><td>확장기 무선 연결</td><td>2번</td><td>절반 안팎</td></tr>
+<tr><td>확장기를 랜선으로 연결</td><td>1번</td><td>줄지 않음</td></tr>
+</tbody></table></div>
+<p>확장기는 <strong>속도를 높이는 장치가 아니라 범위를 넓히는 장치</strong>입니다. 방에 벽단자가 있거나 랜선을 뺄 수 있다면, 유선으로 연결해 <strong>AP 모드</strong>로 쓰는 편이 훨씬 낫습니다. 여러 방을 하나의 이름으로 묶고 싶다면 메시(Mesh) 구성을 보되, 메시도 무선 백홀이면 같은 제약이 남습니다.</p>
+<h2 id="sec-8">8. 스마트홈 기기는 2.4GHz만 씁니다</h2>
+<p>스마트플러그, 센서, 홈캠, 프린터 같은 기기는 대개 2.4GHz 전용입니다. 이유는 속도가 아니라 <strong>도달 거리와 칩 가격</strong>입니다. 공유기가 2.4GHz와 5GHz를 같은 이름(SSID)으로 묶어 두면, 이런 기기가 5GHz에 붙으려다 실패하는 일이 생깁니다.</p>
+<ul><li><strong>2.4GHz 이름을 따로</strong> 두고, 스마트홈 기기는 그 이름으로 붙입니다.</li>
+<li>채널은 <strong>1·6·11</strong> 중 하나로 고정합니다. 12·13번을 지원하지 않는 기기가 있고, 메시 구성에서는 12·13번을 쓰지 않는 제품도 있습니다.</li>
+<li>해외에서 산 기기라면 <strong>2.4GHz 1~11번, 5GHz 36~64번</strong> 범위만 지원하는 경우가 있습니다. 이때는 공유기 채널을 그 안으로 맞춰야 기기가 보입니다.</li></ul>
+<p>집 안의 공기질 측정기나 재실 센서를 붙일 때도 같은 조건입니다. <a href="/articles/tuya-8in1-air-quality-monitor">Tuya 8-in-1 공기질 측정기</a>처럼 2.4GHz 전용인 기기는 채널을 맞춰 주는 것만으로 연결 실패가 줄어듭니다. 로봇청소기도 마찬가지라, <a href="/articles/lg-codzero-r5-robot-vacuum">LG 코드제로 R5</a>의 ThinQ 연동도 2.4GHz를 함께 열어야 됩니다.</p>
+<h2 id="sec-9">9. 증상별 확인 순서</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>증상</th>
+<th>흔한 원인</th>
+<th>먼저 볼 것</th>
+</tr></thead><tbody>
+<tr><td>5GHz가 사라졌다 나타남</td><td>DFS 채널·160MHz</td><td>채널을 36~48·149~161, 폭 80MHz로</td></tr>
+<tr><td>공유기 근처에서도 느림</td><td>채널 간섭, 같은 이름의 이웃 공유기</td><td>2.4GHz 1·6·11, SSID 변경</td></tr>
+<tr><td>멀어질수록 끊김</td><td>신호 세기 부족</td><td>공유기 위치·벽, 확장기/메시</td></tr>
+<tr><td>특정 기기만 연결 안 됨</td><td>2.4GHz 전용, 12·13번 채널</td><td>2.4GHz SSID 분리, 채널 1~11</td></tr>
+<tr><td>유선도 같이 느림</td><td>회선·IP 문제</td><td>공유기보다 앞단(모뎀·회선) 점검</td></tr>
+<tr><td>펌웨어 이후부터 이상</td><td>펌웨어 차이</td><td>이전 버전과 비교</td></tr>
+</tbody></table></div>
+<p><strong>순서가 중요합니다.</strong> 유선이 정상인지 먼저 확인하고, 그다음 채널 → 위치 → 펌웨어 순으로 봅니다. 유선도 느리면 와이파이 설정을 아무리 바꿔도 해결되지 않습니다.</p>
+<h2 id="sec-10">10. 5분 체크리스트</h2>
+<ol><li>5GHz 채널이 <strong>자동</strong>으로 되어 있지 않은가.</li>
+<li>5GHz 폭이 <strong>160MHz</strong>라 DFS로 끊기고 있지 않은가.</li>
+<li>5GHz 채널이 <strong>36~48 또는 149~161</strong>인가.</li>
+<li>2.4GHz 채널이 <strong>1·6·11</strong> 중 하나인가.</li>
+<li>2.4GHz 폭이 <strong>20MHz</strong>인가.</li>
+<li>공유기가 <strong>집 중앙, 1~1.5m 높이</strong>에 있는가.</li>
+<li>공유기 옆에 <strong>전자레인지·금속장·수조</strong>가 없는가.</li>
+<li>스마트홈 기기용 <strong>2.4GHz 이름이 따로</strong> 있는가.</li>
+<li>확장기를 쓴다면 <strong>유선 연결</strong>이 가능한가.</li>
+<li>옮기기 전과 <strong>같은 자리에서 속도를 다시 쟀는가</strong>.</li></ol>
+<h2 id="sec-11">11. 자주 묻는 질문</h2>
+<p><strong>Q. 6GHz(Wi-Fi 6E·7)로 바꾸면 나아지나요?</strong> 간섭은 확실히 줄어듭니다. 국내 6GHz는 5925~7125MHz 1.2GHz 폭을 실내 250mW 이하로 쓸 수 있습니다. 다만 <strong>도달 거리는 세 대역 중 가장 짧아서</strong>, 공유기와 같은 공간이나 바로 옆방에 유리합니다. <a href="/articles/lg-gram-ai-16-16zb90s">Wi-Fi 6E 노트북</a>처럼 6GHz를 지원하는 기기라도 방을 옮기면 5GHz로 내려앉는 이유입니다. 집 전체를 6GHz로 덮으려는 계획은 현실적이지 않습니다.</p>
+<p><strong>Q. 채널을 자동으로 두는 게 편한데 꼭 고정해야 하나요?</strong> 자동은 주변 상황을 재서 고르므로 대체로 낫습니다. 다만 <strong>DFS 채널을 골라 잡을 수 있고</strong>, 그때마다 5GHz가 잠시 사라집니다. 그 현상이 싫으면 36~48·149~161로 고정하는 편이 낫습니다.</p>
+<p><strong>Q. 공유기 안테나를 여러 개 세우면 더 잘 터지나요?</strong> 안테나 수는 속도(다중 스트림)에 영향을 주고, 방향은 도달 범위에 영향을 줍니다. 무작정 많이 세우기보다 <strong>위치를 먼저</strong> 바꾸는 편이 효과가 큽니다.</p>
+<p><strong>Q. 표기 속도와 실제 속도가 왜 다른가요?</strong> 제품에 적힌 무선 속도는 최상의 환경에서의 이론값입니다. 암호화와 신호 손실 때문에 <strong>실제로는 표기 속도의 절반 정도</strong>가 측정되는 것이 일반적이라고 제조사도 안내합니다.</p>
+<h2 class="sources-h" id="sec-12">참고 자료 (2026년 12월 18일 확인)</h2>
+<div class="sources">
+<ul><li>ipTIME 고객지원 「[ipTIME 공유기] DFS 채널과 채널 크기(160MHz) 설정」 — DFS 채널 52~144, 켤 때 약 1분(116~128번 약 10분) 레이더 확인, 레이더 감지 시 채널 이동과 일시 끊김, 160MHz는 항상 DFS 포함, 80·40·20MHz는 36~48·149~161 사용 가능, 채널 폭이 넓을수록 도달 거리가 짧고 간섭에 취약 — <a href="https://iptime.com/support/faq/28029" target="_blank" rel="noopener">https://iptime.com/support/faq/28029</a></li>
+<li>ipTIME 고객지원 「[ipTIME Extender] 확장기를 설치했는데 속도가 절반으로 줄었을 때」 — 무선 확장은 2번 거쳐 절반 안팎, 유선 연결은 감소 없음, 확장기는 범위 확장 장치 — <a href="https://iptime.com/support/faq/27805" target="_blank" rel="noopener">https://iptime.com/support/faq/27805</a></li>
+<li>ipTIME 고객지원 「[ipTIME 공유기] 와이파이가 느리거나 자주 끊길 때 확인 순서」 — 유선과 비교, 채널 변경, 집 중앙·1~1.5m 높이·전자레인지/금속/욕실벽 회피, DFS 검사로 1~2분 늦게 검색, 표기 속도의 절반 — <a href="https://iptime.com/support/faq/27721" target="_blank" rel="noopener">https://iptime.com/support/faq/27721</a></li>
+<li>ipTIME 고객지원 「[ipTIME 공유기] 무선 수신율(와이파이 신호) 높이는 방법」 — 2.4GHz/5GHz/6GHz 대역별 특징과 추천 용도, 채널 검색 — <a href="https://iptime.com/support/faq/27666" target="_blank" rel="noopener">https://iptime.com/support/faq/27666</a></li>
+<li>ipTIME 고객지원 「Extender/Ring AP 문제 해결」 — 2.4GHz 채널 1·6·11 권장, 12·13번 미지원 기기, Easy Mesh의 12·13번 미사용, DFS 채널에서 일부 확장기 5GHz 연결 불가</li>
+<li>ipTIME 고객지원 「와이파이 이름(SSID)·비밀번호·채널 변경 방법」 — DFS 채널 활성화 60초, 해외 인증 제품은 2.4GHz 1~11·5GHz 36~64 범위 — <a href="https://iptime.com/support/faq/25931" target="_blank" rel="noopener">https://iptime.com/support/faq/25931</a></li>
+<li>TP-Link 「무선 채널, 채널 폭, DFS의 간단한 소개」 — 20MHz 표준 폭, 40/80/160MHz 본딩, U-NII 대역별 채널표, 채널 165는 20MHz에서만 — <a href="https://www.tp-link.com/kr/support/faq/4309/" target="_blank" rel="noopener">https://www.tp-link.com/kr/support/faq/4309/</a></li>
+<li>TP-Link 「Why is my TP-Link Range Extender not getting the same speed as the main router?」 — 무선 홉이 늘수록 느려짐, 유선 연결은 차이 없음 — <a href="https://www.tp-link.com/us/support/faq/3889/" target="_blank" rel="noopener">https://www.tp-link.com/us/support/faq/3889/</a></li>
+<li>Intel 「네트워크 연결 개선을 위한 Wi-Fi 채널 및 채널 폭 구성 가이드」 — DFS 채널 회피, 40MHz에서 안정성 향상 — <a href="https://www.intel.co.kr/content/www/kr/ko/support/articles/000058989/wireless/intel-killer-wi-fi-products.html" target="_blank" rel="noopener">https://www.intel.co.kr/content/www/kr/ko/support/articles/000058989/wireless/intel-killer-wi-fi-products.html</a></li>
+<li>화웨이 「Scenario-based WLAN Design for Enterprise Office (Wi-Fi 6)」 장애물별 투과 손실표 — 나무문 40mm 3/4dB, 유리 8mm 4/7dB, 벽돌 120mm 10/20dB, 벽돌 240mm 15/25dB, 콘크리트 240mm 25/30dB, 내력 기둥 500mm 25/30dB, 강판 80mm 30/35dB</li>
+<li>ITU-R P.1238 「Propagation data and prediction methods for the planning of indoor radiocommunication systems」 — 실내 경로 손실식(20log f + N log d + Lf(n) − 28), 주거 건물 층간 4dB, 사무실 5.2GHz 층간 16dB</li>
+<li>과학기술정보통신부 보도자료(2020-10-15) 「과기정통부, 6기가헤르츠(㎓) 대역을 광대역 비면허 주파수로 공급」 — 5925~7125MHz 1.2GHz 폭, 실내 250mW 이하, 기기 간 연결 5925~6445MHz — <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148878790" target="_blank" rel="noopener">https://www.korea.kr/news/policyNewsView.do?newsId=148878790</a></li>
+<li>계산 — 자유공간 손실은 FSPL = 20log₁₀(d) + 20log₁₀(f) − 27.55(d: m, f: MHz)로 계산했습니다.</li></ul>
+<p>※ 이 글은 일반 정보이며 특정 주택의 수신 환경을 보장하지 않습니다. 공유기 설정 화면의 메뉴 이름은 제조사·펌웨어에 따라 다를 수 있습니다.</p>
+</div>
+      </div>
+      <footer class="article-end">
+        <div class="tags">
+          <span class="tag">#와이파이 끊김</span><span class="tag">#5GHz DFS</span><span class="tag">#2.4GHz 채널 1 6 11</span><span class="tag">#채널 폭 80MHz</span><span class="tag">#공유기 위치</span><span class="tag">#와이파이 벽 감쇠</span><span class="tag">#무선 확장기 속도</span><span class="tag">#스마트홈 2.4GHz</span><span class="tag">#6GHz 와이파이</span><span class="tag">#Wi-Fi 6E</span><span class="tag">#구매 가이드</span>
+        </div>
+        <div class="share-row">
+          <span class="label">공유</span>
+          <button class="btn-ghost" type="button" data-copy-link="https://pickearly.com/articles/wifi-channel-router-placement-guide">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 12.2 12.2 8M8.7 5.3l1.5-1.5a3.2 3.2 0 1 1 4.5 4.5l-1.5 1.5M11.3 14.7l-1.5 1.5a3.2 3.2 0 1 1-4.5-4.5l1.5-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-copy-label>링크 복사</span>
+          </button>
+          <a class="btn-ghost" href="mailto:?subject=%EC%99%80%EC%9D%B4%ED%8C%8C%EC%9D%B4%EA%B0%80%20%EB%81%8A%EA%B8%B0%EB%8A%94%20%EC%9D%B4%EC%9C%A0%20%E2%80%94%202.4GHz%C2%B75GHz%20%EC%B1%84%EB%84%90%EA%B3%BC%20%EA%B3%B5%EC%9C%A0%EA%B8%B0%20%EC%9E%90%EB%A6%AC&body=https%3A//pickearly.com/articles/wifi-channel-router-placement-guide">메일로 보내기</a>
+          <a class="btn-ghost" href="../articles">전체 기사</a>
+        </div>
+      </footer>
+      <section class="related">
+  <h2>이어서 읽기</h2>
+  <a class="related-card" href="dashcam-parking-battery-guide">
+    <span class="rc-thumb"><img src="../assets/images/thumb-dashcam-battery.png" alt="블랙박스 주차녹화와 배터리 — 차단 전압·녹화 시간 계산 (픽얼리 구매 가이드)" loading="lazy"></span>
+    <span class="rc-body">
+      <span class="badge cat-guide">픽얼리 · 구매 가이드</span>
+      <h3>블랙박스 주차녹화와 배터리 — 차단 전압·녹화 시간 계산</h3>
+    </span>
+  </a>
+</section>
+    </div>
+    <aside class="toc" aria-label="목차">
+  <div class="toc-title">In this article</div>
+  <ol><li><a href="#sec-1" data-toc-link>1. 한눈에 — 세 대역의 역할</a></li>
+<li><a href="#sec-2" data-toc-link>2. 2.4GHz — 겹치지 않는 채널은 셋뿐입니다</a></li>
+<li><a href="#sec-3" data-toc-link>3. 5GHz — 절반은 레이더를 비켜 줘야 합니다</a></li>
+<li><a href="#sec-4" data-toc-link>4. 채널 폭 — 넓으면 빠르지만 짧아집니다</a></li>
+<li><a href="#sec-5" data-toc-link>5. 벽 — 같은 벽인데 5GHz가 두 배 더 잃습니다</a></li>
+<li><a href="#sec-6" data-toc-link>6. 공유기 자리 — 다섯 가지만 지키면 됩니다</a></li>
+<li><a href="#sec-7" data-toc-link>7. 확장기는 속도를 절반으로 만듭니다</a></li>
+<li><a href="#sec-8" data-toc-link>8. 스마트홈 기기는 2.4GHz만 씁니다</a></li>
+<li><a href="#sec-9" data-toc-link>9. 증상별 확인 순서</a></li>
+<li><a href="#sec-10" data-toc-link>10. 5분 체크리스트</a></li>
+<li><a href="#sec-11" data-toc-link>11. 자주 묻는 질문</a></li>
+<li><a href="#sec-12" data-toc-link>참고 자료 (2026년 12월 18일 확인)</a></li></ol>
+</aside>
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="../">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3 23h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 24.2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M7.6 17.6A9.6 9.6 0 0 1 24.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="16" cy="9.4" r="2.5" fill="currentColor"/>
+</svg>
+          <span class="brand-text">
+            <span class="brand-name">Pick<span class="thin">Early</span></span>
+            <span class="brand-sub">얼리어답터 연구소</span>
+          </span>
+        </a>
+        <p>사기 전에 알아야 할 것부터 정리합니다. 쿠팡·알리에서 직접 확인한 값과 후기만으로 쓰는 리뷰 연구소.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Articles</h4>
+        <ul>
+          <li><a href="../articles">전체 기사</a></li>
+          <li><a href="../articles?c=coupang">AI 스마트 가전</a></li>
+          <li><a href="../articles?c=ali">AI 아이디어 기기</a></li>
+          <li><a href="../articles?c=guide">구매 가이드</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="../about">연구소 소개</a></li>
+          <li><a href="../about#disclosure">제휴 고지</a></li>
+          <li><a href="../privacy">개인정보처리방침</a></li>
+          <li><a href="../feed.xml">RSS 구독</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclosure">
+      <b>제휴 고지</b> · 픽얼리는 쿠팡 파트너스와 알리익스프레스 어필리에이트 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 수수료는 글의 결론에 영향을 주지 않으며, 구매 가격은 동일합니다.<br>
+      <b>정보 고지</b> · 본 사이트의 가격·재고·사양은 각 글에 적힌 확인 시점의 값이며, 판매처 사정에 따라 달라질 수 있습니다. 중요한 결정 전에는 판매 페이지의 최종 조건을 확인하세요.<br>
+      © 2026 PickEarly · 픽얼리 얼리어답터 연구소 · <a href="../privacy">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=20261211" defer></script>
+</body>
+</html>

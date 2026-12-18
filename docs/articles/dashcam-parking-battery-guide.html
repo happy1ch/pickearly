@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블랙박스 주차녹화와 배터리 — 차단 전압·녹화 시간 계산 — 픽얼리 PickEarly</title>
+<meta name="description" content="블랙박스 저전압 차단을 12.2V로 올리면 배터리에 44%가 남습니다. 배터리 제조사가 겨울에 권하는 70~80%에는 못 미치는 값입니다. 아이나비·파인뷰·블랙뷰·씽크웨어 설명서의 차단 전압과 타이머, 세방전지의 온도별 출력표(영하 18℃ 46%·필요한 힘 250%), Battery University 휴지 전압표(12.24V=50%), 주차 모드 소비전력(모션 4.19W·저전력 0.97W)으로 60Ah 배터리에서 며칠이나 녹화되는지 계산했습니다. 제휴 링크 없는 가이드입니다.">
+<meta name="author" content="픽얼리 편집부">
+<meta name="naver-site-verification" content="62c134f9f35274486d6aafe568e36546e251930f">
+<link rel="canonical" href="https://pickearly.com/articles/dashcam-parking-battery-guide">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6511220223492127" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CYHNJCFCG5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-CYHNJCFCG5');
+</script>
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zlhow5e2j4");
+</script>
+<meta name="theme-color" content="#15171b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="픽얼리 PickEarly">
+<meta property="og:title" content="블랙박스 주차녹화와 배터리 — 차단 전압·녹화 시간 계산 — 픽얼리 PickEarly">
+<meta property="og:description" content="블랙박스 저전압 차단을 12.2V로 올리면 배터리에 44%가 남습니다. 배터리 제조사가 겨울에 권하는 70~80%에는 못 미치는 값입니다. 아이나비·파인뷰·블랙뷰·씽크웨어 설명서의 차단 전압과 타이머, 세방전지의 온도별 출력표(영하 18℃ 46%·필요한 힘 250%), Battery University 휴지 전압표(12.24V=50%), 주차 모드 소비전력(모션 4.19W·저전력 0.97W)으로 60Ah 배터리에서 며칠이나 녹화되는지 계산했습니다. 제휴 링크 없는 가이드입니다.">
+<meta property="og:url" content="https://pickearly.com/articles/dashcam-parking-battery-guide">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://pickearly.com/assets/og/og-dashcam-battery.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PickEarly 픽얼리">
+<meta name="twitter:image" content="https://pickearly.com/assets/og/og-dashcam-battery.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="블랙박스 주차녹화와 배터리 — 차단 전압·녹화 시간 계산 — 픽얼리 PickEarly">
+<meta name="twitter:description" content="블랙박스 저전압 차단을 12.2V로 올리면 배터리에 44%가 남습니다. 배터리 제조사가 겨울에 권하는 70~80%에는 못 미치는 값입니다. 아이나비·파인뷰·블랙뷰·씽크웨어 설명서의 차단 전압과 타이머, 세방전지의 온도별 출력표(영하 18℃ 46%·필요한 힘 250%), Battery University 휴지 전압표(12.24V=50%), 주차 모드 소비전력(모션 4.19W·저전력 0.97W)으로 60Ah 배터리에서 며칠이나 녹화되는지 계산했습니다. 제휴 링크 없는 가이드입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="픽얼리 PickEarly" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css?v=20261211">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "블랙박스 주차녹화와 배터리 — 차단 전압·녹화 시간 계산", "description": "블랙박스 저전압 차단을 12.2V로 올리면 배터리에 44%가 남습니다. 배터리 제조사가 겨울에 권하는 70~80%에는 못 미치는 값입니다. 아이나비·파인뷰·블랙뷰·씽크웨어 설명서의 차단 전압과 타이머, 세방전지의 온도별 출력표(영하 18℃ 46%·필요한 힘 250%), Battery University 휴지 전압표(12.24V=50%), 주차 모드 소비전력(모션 4.19W·저전력 0.97W)으로 60Ah 배터리에서 며칠이나 녹화되는지 계산했습니다. 제휴 링크 없는 가이드입니다.", "inLanguage": "ko", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "픽얼리 편집부"}, "publisher": {"@type": "Organization", "name": "픽얼리 PickEarly"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://pickearly.com/articles/dashcam-parking-battery-guide"}, "image": "https://pickearly.com/assets/og/og-dashcam-battery.png", "articleSection": "구매 가이드", "keywords": "블랙박스 주차녹화, 저전압 차단 12.2V, 녹화 종료 전압, 블랙박스 배터리 방전, 겨울 배터리, 주차 모드 소비전력, 보조배터리 파워팩, 세방전지 온도별 출력, Battery University BU-903, 60Ah 배터리, 구매 가이드", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://pickearly.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 기사", "item": "https://pickearly.com/articles"}, {"@type": "ListItem", "position": 3, "name": "블랙박스 주차녹화와 배터리 — 차단 전압·녹화 시간 계산", "item": "https://pickearly.com/articles/dashcam-parking-battery-guide"}]}</script>
+</head>
+<body class="page-article">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="픽얼리 홈">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3 23h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 24.2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M7.6 17.6A9.6 9.6 0 0 1 24.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="16" cy="9.4" r="2.5" fill="currentColor"/>
+</svg>
+      <span class="brand-text">
+        <span class="brand-name">Pick<span class="thin">Early</span></span>
+        <span class="brand-sub">얼리어답터 연구소</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../">홈</a><a href="../articles" aria-current="page">전체 기사</a><a href="../about">연구소 소개</a>
+    </nav>
+    <a class="header-cta" href="../#lab">연구소 원칙 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+
+<div class="progress" data-progress></div>
+<article>
+  <header class="article-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="위치">
+        <a href="../">홈</a><span class="sl">/</span>
+        <a href="../articles">구매 가이드</a><span class="sl">/</span>
+        <span>2026.12.18</span>
+      </nav>
+      <span class="badge cat-guide">픽얼리 · 구매 가이드</span>
+      <h1 class="article-title">블랙박스 주차녹화와 배터리 — 차단 전압·녹화 시간 계산</h1>
+      <p class="article-lede">블랙박스 저전압 차단을 12.2V로 올리면 배터리에 44%가 남습니다. 배터리 제조사가 겨울에 권하는 70~80%에는 못 미치는 값입니다. 아이나비·파인뷰·블랙뷰·씽크웨어 설명서의 차단 전압과 타이머, 세방전지의 온도별 출력표(영하 18℃ 46%·필요한 힘 250%), Battery University 휴지 전압표(12.24V=50%), 주차 모드 소비전력(모션 4.19W·저전력 0.97W)으로 60Ah 배터리에서 며칠이나 녹화되는지 계산했습니다. 제휴 링크 없는 가이드입니다.</p>
+      <div class="article-meta">
+        <span class="author"><span class="author-chip">PE</span>픽얼리 편집부</span>
+        <span class="sep">·</span>
+        <span>2026.12.18 발행</span>
+        <span class="sep">·</span>
+        <span>읽는 시간 18분</span>
+      </div>
+      
+      <div class="notice notice--info">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1" fill="currentColor"/></svg>
+        <span><b>정보 안내</b> · 이 글은 제휴 링크도 구매 버튼도 없는 정보성 가이드입니다. 기준일은 2026년 12월 18일입니다. 차단 전압과 타이머 값은 아이나비 QX100K 사용설명서(2025.11), 파인뷰·블랙뷰·씽크웨어 공식 안내를, 배터리 전압과 충전량은 Battery University BU-903과 현대성우솔라이트(세방전지) 자료를, 온도별 출력은 세방전지 「차량용 축전지의 취급방법」을 확인했습니다. 녹화 시간과 전류는 공개된 소비전력으로 픽얼리가 계산한 값이며, 실제 방전 속도는 차량의 암전류·배선 손실·배터리 상태에 따라 달라집니다. 전기차·하이브리드차는 12V 보조 배터리 사양이 다르므로 차량 설명서를 먼저 보십시오.</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <div>
+      <aside class="takeaways" aria-label="이 글에서 먼저 확인할 세 가지">
+        <p class="tk-head">이 글에서 먼저 확인할 세 가지</p>
+        <ol><li>차단 전압 <b>12.2V</b>는 배터리에 <b>약 44%</b>를 남깁니다. 세방전지가 겨울철에 권하는 <b>70~80%</b>보다 낮아, 전압 설정만으로는 한파 시동을 보장하지 못합니다.</li>
+<li>전압보다 효과가 큰 것은 <b>주차 모드</b>입니다. 같은 48시간이라도 모션(4.19W)은 60Ah의 <b>28%</b>를, 저전력(0.97W)은 <b>6.5%</b>를 씁니다. <b>4.3배</b> 차이입니다.</li>
+<li>영하 18℃에서 배터리 출력은 25℃의 <b>46%</b>로 줄고, 엔진을 돌리는 데 필요한 힘은 <b>250%</b>로 늘어납니다. 그래서 겨울에는 녹화 시간을 줄이는 쪽이 먼저입니다.</li></ol>
+      </aside>
+      <details class="mobile-toc">
+  <summary>목차 · 11개 장 <span aria-hidden="true">▾</span></summary>
+  <ol><li><a href="#sec-1" data-toc-link>1. 한눈에 — 손잡이는 세 개입니다</a></li>
+<li><a href="#sec-2" data-toc-link>2. 주차 중에는 충전되지 않습니다</a></li>
+<li><a href="#sec-3" data-toc-link>3. 휴지 전압표 — 12.2V는 50%보다 낮습니다</a></li>
+<li><a href="#sec-4" data-toc-link>4. 겨울 — 힘은 절반, 필요한 힘은 두 배 반</a></li>
+<li><a href="#sec-5" data-toc-link>5. 계산 — 60Ah 배터리로 며칠?</a></li>
+<li><a href="#sec-6" data-toc-link>6. 제조사별로 값이 다릅니다</a></li>
+<li><a href="#sec-7" data-toc-link>7. 보조배터리(파워팩)를 붙이면</a></li>
+<li><a href="#sec-8" data-toc-link>8. 방전을 막는 주간 루틴</a></li>
+<li><a href="#sec-9" data-toc-link>9. 5분 체크리스트</a></li>
+<li><a href="#sec-10" data-toc-link>10. 자주 묻는 질문</a></li>
+<li><a href="#sec-11" data-toc-link>참고 자료 (2026년 12월 18일 확인)</a></li></ol>
+</details>
+      <div class="prose">
+<p class="dateline"><em>기준일 2026년 12월 18일. 차단 전압·타이머는 제조사 사용설명서와 공식 안내를, 배터리 전압·온도 특성은 배터리 제조사 자료를 따랐습니다. 이 글에는 제휴 링크가 없습니다.</em></p>
+<p>겨울 아침, 시동이 한 번에 걸리지 않습니다. "블랙박스 때문에 배터리가 나갔다"는 말을 듣고 설정을 열어 봅니다. 저전압 차단이 <strong>12.2V</strong>로 되어 있습니다. 설명서에도 겨울에는 12.2V 이상으로 두라고 적혀 있습니다. 그런데 그 12.2V에서 블랙박스가 꺼질 때, 배터리에는 <strong>44%밖에 남지 않습니다.</strong></p>
+<p>배터리 제조사가 겨울철에 권하는 충전 상태는 <strong>70~80% 이상</strong>입니다. 즉 <strong>설명서대로 12.2V를 맞춰도, 그 권장선에는 닿지 않습니다.</strong> 차단 전압만 올려서는 부족하고, 녹화 시간 자체를 줄여야 하는 이유입니다. 이 글은 그 숫자들이 어디서 나오는지, 내 차에서 며칠이나 버티는지를 계산해 정리했습니다.</p>
+<figure><img src="../assets/images/dc-fig-three.png" alt="주차녹화는 배터리에서 꺼내 쓰기만 합니다 (도해 = 픽얼리)" loading="lazy"><figcaption>주차녹화는 배터리에서 꺼내 쓰기만 합니다 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-1">1. 한눈에 — 손잡이는 세 개입니다</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>설정</th>
+<th>무엇을 정하나</th>
+<th>겨울 권장</th>
+<th>설명서에 적힌 범위</th>
+</tr></thead><tbody>
+<tr><td>주차 모드</td><td>모션 인식 / 타임랩스 / 저전력</td><td><strong>저전력 또는 타임랩스</strong></td><td>아이나비 3종+사용안함</td></tr>
+<tr><td>녹화 종료 타이머</td><td>전압과 상관없이 몇 시간 뒤 끌지</td><td><strong>24시간 이하</strong></td><td>6·12·24·48시간·사용안함</td></tr>
+<tr><td>녹화 종료 전압</td><td>배터리 전압이 몇 V로 내려가면 끌지</td><td><strong>12.2V 이상</strong></td><td>11.6~12.5V (기기별)</td></tr>
+</tbody></table></div>
+<p>세 손잡이 중 <strong>하나만 돌려도 방전은 늦출 수 있습니다.</strong> 문제는 순서입니다. 대부분은 3번(전압)만 만지는데, 실제로 배터리를 가장 많이 아끼는 것은 1번(모드)입니다. 아래 계산에서 그 차이가 4배로 나옵니다.</p>
+<h2 id="sec-2">2. 주차 중에는 충전되지 않습니다</h2>
+<p>블랙박스 주차 모드는 <strong>상시 전원 케이블</strong>(ACC·BATTERY·GND 3선)을 연결해야 동작합니다. 시동을 끄면 차의 발전기가 멈추므로, 그때부터 블랙박스는 배터리에서 <strong>꺼내 쓰기만</strong> 합니다. 아이나비 QX100K 사용설명서도 이렇게 적습니다.</p>
+<blockquote>
+<p>"차량이 주차되어 있는 동안에는 차량의 배터리가 충전되지 않습니다. 오랜 시간 동안 주차 영상 녹화를 계속하면 차량 배터리가 방전되어 차량의 시동 및 운행이 어려워질 수 있습니다." — 아이나비 QX100K 사용설명서(2025.11), 환경 설정 안내</p>
+</blockquote>
+<p>여기에 차량 자체의 <strong>암전류</strong>(시동을 꺼도 시계·도난장치·커넥티드 모듈이 쓰는 전기)가 더해집니다. Battery University는 현대 차량이 이 암전류 때문에 배터리를 부하가 걸린 상태에 가깝게 만든다고 설명합니다. 그래서 아래 계산값보다 <strong>실제로는 더 빨리</strong> 떨어집니다.</p>
+<p>반대로 시거잭 전원을 쓰는 기기는 시동과 함께 꺼지므로 이 계산이 필요 없습니다. <a href="/articles/flixivi-wireless-carplay-adapter">무선 카플레이·안드로이드오토 동글</a>처럼 주행 중에만 도는 기기가 그렇습니다.</p>
+<h2 id="sec-3">3. 휴지 전압표 — 12.2V는 50%보다 낮습니다</h2>
+<p>배터리 충전량은 시동을 끄고 24시간 둔 뒤의 <strong>개방전압(OCV)</strong> 으로 어림합니다. Battery University BU-903의 12V 납축 시동 배터리 표준값입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>휴지 전압</th>
+<th>충전량</th>
+<th>상태</th>
+</tr></thead><tbody>
+<tr><td>12.65V</td><td>100%</td><td>완충</td></tr>
+<tr><td>12.45V</td><td>75%</td><td>양호</td></tr>
+<tr><td><strong>12.24V</strong></td><td><strong>50%</strong></td><td>절반</td></tr>
+<tr><td>12.06V</td><td>25%</td><td>위험</td></tr>
+<tr><td>11.89V</td><td>0%</td><td>방전</td></tr>
+</tbody></table></div>
+<p>현대성우솔라이트(세방전지)의 점검표는 조금 다릅니다. 비중 1.280에서 <strong>12.7~12.8V가 100%</strong>, 12.4V가 70%, <strong>12.1~12.2V가 50%</strong>, 11.5~11.6V가 0%입니다. 회사마다 곡선이 조금씩 달라서, 정확한 값은 <strong>내 배터리 모델의 표</strong>로 봐야 합니다.</p>
+<p>두 표를 겹쳐 보면, 블랙박스 차단 전압이 실제로 얼마를 남기는지가 나옵니다.</p>
+<figure><img src="../assets/images/dc-fig-voltage.png" alt="차단 전압이 남기는 충전량 (도해 = 픽얼리)" loading="lazy"><figcaption>차단 전압이 남기는 충전량 (도해 = 픽얼리)</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>차단 전압</th>
+<th>꺼질 때 남는 충전량</th>
+<th>겨울 권장(70~80%)에</th>
+</tr></thead><tbody>
+<tr><td>11.8V</td><td>약 0%</td><td>크게 미달</td></tr>
+<tr><td>12.0V</td><td>약 16%</td><td>크게 미달</td></tr>
+<tr><td><strong>12.2V</strong></td><td><strong>약 44%</strong></td><td><strong>미달</strong></td></tr>
+<tr><td>12.4V</td><td>약 69~70%</td><td>경계</td></tr>
+</tbody></table></div>
+<p>(남는 충전량은 BU-903 표를 직선으로 잇고, 세방전지 표로 교차 확인한 값입니다.)</p>
+<p><strong>여기서 결론이 하나 나옵니다.</strong> 겨울 권장값인 12.2V는 "안전선"이 아니라 "이 선까지만 써도 상온에서는 시동이 걸린다"는 선입니다. 한파에는 부족합니다. 그래서 제조사들도 전압과 함께 <strong>타이머</strong>를 두라고 안내합니다.</p>
+<h2 id="sec-4">4. 겨울 — 힘은 절반, 필요한 힘은 두 배 반</h2>
+<p>세방전지의 「차량용 축전지의 취급방법」에 실린 표입니다. 25℃를 100으로 둔 <strong>상대값</strong>입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>외기 온도</th>
+<th>배터리가 낼 수 있는 힘</th>
+<th>엔진을 돌리는 데 필요한 힘</th>
+</tr></thead><tbody>
+<tr><td>25℃</td><td>100%</td><td>100%</td></tr>
+<tr><td>0℃</td><td>63%</td><td>165%</td></tr>
+<tr><td><strong>−18℃</strong></td><td><strong>46%</strong></td><td><strong>250%</strong></td></tr>
+<tr><td>−30℃</td><td>30%</td><td>350%</td></tr>
+</tbody></table></div>
+<p>같은 표에 이런 문장이 붙습니다.</p>
+<blockquote>
+<p>"−10℃ 이하에서 축전지가 50% 이하로 방전이 되었다면 엔진의 시동은 어려우므로 축전지는 항상 70∼80% 이상 충전 상태를 유지할 수 있도록 하여야 한다." — 세방전지 「차량용 축전지의 취급방법」, 온도와 엔진시동</p>
+</blockquote>
+<figure><img src="../assets/images/dc-fig-cold.png" alt="영하에서 배터리 힘은 줄고 필요한 힘은 늘어납니다 (도해 = 픽얼리)" loading="lazy"><figcaption>영하에서 배터리 힘은 줄고 필요한 힘은 늘어납니다 (도해 = 픽얼리)</figcaption></figure>
+<p>Battery University도 같은 방향입니다. 27℃에서 100%인 배터리가 −18℃에서 <strong>약 50%</strong> 를 낸다고 적습니다(BU-502). 그리고 저온에서는 전해액이 얼 위험이 커지는데, <strong>충전량이 낮을수록 더 빨리 언다</strong>고 경고합니다. 방전된 배터리를 한파에 두는 것이 특히 나쁜 이유입니다.</p>
+<blockquote>
+<p>이 표는 상대값입니다. 실제 시동 가능 여부는 배터리의 <strong>CCA</strong>(저온 시동 전류) 규격과 차량이 요구하는 전류로 정해집니다. 표만으로 "걸린다/안 걸린다"를 판정할 수는 없습니다.</p>
+</blockquote>
+<h2 id="sec-5">5. 계산 — 60Ah 배터리로 며칠?</h2>
+<p>주차 모드 소비전력은 기기와 모드에 따라 크게 다릅니다. 제조사 사양표에 적힌 값입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>기기</th>
+<th>주차 모션 모드</th>
+<th>주차 저전력 모드</th>
+</tr></thead><tbody>
+<tr><td>아이나비 QX100K (2CH)</td><td>4.19W</td><td><strong>0.97W</strong></td></tr>
+<tr><td>씽크웨어 일반 안내</td><td>약 3~4W</td><td>모델별</td></tr>
+<tr><td>블랙뷰</td><td>모델별 (3선 상시전원 기준)</td><td>모델별</td></tr>
+</tbody></table></div>
+<p>계산은 간단합니다. <strong>전류(A) = 소비전력(W) ÷ 12V</strong>입니다.</p>
+<ul><li>4.19W → <strong>약 349mA</strong></li>
+<li>0.97W → <strong>약 81mA</strong></li></ul>
+<p>60Ah 배터리에서 48시간을 돌리면 이렇게 됩니다.</p>
+<figure><img src="../assets/images/dc-fig-hours.png" alt="같은 48시간, 모드에 따라 4배 차이 (도해 = 픽얼리)" loading="lazy"><figcaption>같은 48시간, 모드에 따라 4배 차이 (도해 = 픽얼리)</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>주차 시간</th>
+<th>모션 4.19W</th>
+<th>저전력 0.97W</th>
+</tr></thead><tbody>
+<tr><td>6시간</td><td>2.1Ah (3.5%)</td><td>0.48Ah (0.8%)</td></tr>
+<tr><td>12시간</td><td>4.2Ah (7.0%)</td><td>0.97Ah (1.6%)</td></tr>
+<tr><td>24시간</td><td>8.4Ah (14.0%)</td><td>1.9Ah (3.2%)</td></tr>
+<tr><td><strong>48시간</strong></td><td><strong>16.8Ah (28.0%)</strong></td><td><strong>3.9Ah (6.5%)</strong></td></tr>
+</tbody></table></div>
+<p>60Ah 기준으로 48시간을 모션 모드로 돌리면 <strong>72%가 남습니다.</strong> 세방전지의 70~80% 선에 겨우 걸치는 값입니다. 저전력 모드라면 <strong>93.5%가 남습니다.</strong> 70Ah·80Ah 배터리라면 48시간 모션에서 각각 76%, 79%가 남습니다.</p>
+<h3>전압 차단은 언제 닿나</h3>
+<p>100%에서 시작해 차단 전압까지 내려가는 시간을 같은 조건으로 계산하면 이렇습니다(이론값).</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>차단 전압</th>
+<th>모션 4.19W</th>
+<th>저전력 0.97W</th>
+</tr></thead><tbody>
+<tr><td>12.4V (69% 잔존)</td><td>약 53시간</td><td>약 230시간</td></tr>
+<tr><td>12.2V (44% 잔존)</td><td>약 96시간</td><td>약 416시간</td></tr>
+<tr><td>12.0V (16% 잔존)</td><td>약 144시간</td><td>약 624시간</td></tr>
+</tbody></table></div>
+<p><strong>저전력 모드에서는 전압 차단이 거의 닿지 않습니다.</strong> 48시간을 켜 두어도 6.5%만 쓰니, 전압은 아직 12.4V 근처입니다. 이때 배터리를 지키는 것은 전압이 아니라 <strong>타이머</strong>입니다. 반대로 모션 모드로 48시간을 넘기면 타이머보다 전압이 먼저 닿기 시작합니다.</p>
+<p>그래서 순서가 이렇게 됩니다.</p>
+<ol><li><strong>모드를 저전력 또는 타임랩스로</strong> 바꿉니다. (가장 큰 효과)</li>
+<li><strong>타이머를 24시간 이하</strong>로 겁니다. 주말에만 타는 차라면 12시간도 충분합니다.</li>
+<li><strong>차단 전압을 12.2V 이상</strong>으로 올립니다. 기기가 12.4V까지 허용하면 그쪽이 더 안전합니다.</li>
+<li><strong>겨울철 저전압 보호</strong> 기능이 있으면 켭니다. 다만 아이나비 설명서에는 이 기능이 몇 V로 바꾸는지 적혀 있지 않으므로, 종료 전압 숫자를 따로 확인해야 합니다.</li></ol>
+<h2 id="sec-6">6. 제조사별로 값이 다릅니다</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>항목</th>
+<th>아이나비</th>
+<th>파인뷰</th>
+<th>블랙뷰</th>
+<th>씽크웨어</th>
+</tr></thead><tbody>
+<tr><td>12V 차단 범위</td><td>12V 항목에서 선택(목록 미기재)</td><td>11.6·11.8·12.0·12.2V</td><td>11.8~12.5V</td><td>11.6~12.3V (기본 12.0V)</td></tr>
+<tr><td>겨울 권장</td><td><strong>약 12.2V 이상</strong></td><td>12.0V를 12.2V로 올리는 예</td><td><strong>12.2~12.5V</strong></td><td>12.0V 기본</td></tr>
+<tr><td>24V 차종</td><td>24V 항목 별도</td><td>23.2·23.6·24.0·24.4V</td><td>22.8~24.0V</td><td>23.2~24.6V (기본 24.0V)</td></tr>
+<tr><td>ISG·하이브리드</td><td>일반차·하이브리드·전기차 선택(QUANTUM4)</td><td><strong>13.0V 이상 권장</strong></td><td>12V와 같은 설정</td><td>HEV 12.0V·PHEV 11.8~12.0V</td></tr>
+<tr><td>타이머</td><td>6·12·24·48시간·사용안함</td><td>OFF·3·6·9·12·24·48시간</td><td>1~48시간</td><td>모델별</td></tr>
+<tr><td>차단 방식</td><td>전압·시간 중 먼저 닿는 쪽</td><td>전압·시간 별도</td><td><strong>둘 중 먼저 닿는 조건</strong></td><td>전압이 5분간 아래로 유지되면</td></tr>
+</tbody></table></div>
+<p>출처는 각 사 사용설명서와 공식 고객지원 문서입니다. <strong>같은 12V 차라도 기기마다 고를 수 있는 값이 다르고, ISG·하이브리드차는 일반차 숫자를 그대로 쓰면 안 된다는 안내가 있습니다.</strong> 파인뷰는 13.0V 이상을 권하고, 씽크웨어는 HEV와 PHEV를 나눠 안내합니다. 내 차가 ISG·하이브리드라면 블랙박스 설명서와 차량 취급설명서를 함께 보십시오.</p>
+<h2 id="sec-7">7. 보조배터리(파워팩)를 붙이면</h2>
+<p>블랙박스용 보조배터리는 차의 배터리와 분리된 별도 팩입니다. 용량은 <strong>Wh</strong>(와트시)로 비교합니다. 12V 6,000mAh라면 12 × 6 = <strong>72Wh</strong>입니다.</p>
+<p><strong>녹화 시간 ≈ 팩 용량(Wh) × 0.85 ÷ 소비전력(W)</strong></p>
+<p>0.85는 전압 변환 손실을 넣은 여유값입니다(제품마다 다릅니다).</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>팩 용량</th>
+<th>모션 4.19W</th>
+<th>저전력 0.97W</th>
+</tr></thead><tbody>
+<tr><td>72Wh (12V 6,000mAh)</td><td>약 15시간</td><td>약 63시간</td></tr>
+<tr><td>120Wh (12V 10,000mAh)</td><td>약 24시간</td><td>약 105시간</td></tr>
+<tr><td>144Wh (12V 12,000mAh)</td><td>약 29시간</td><td>약 126시간</td></tr>
+</tbody></table></div>
+<p>보조배터리는 차 배터리를 쓰지 않으므로 시동 위험이 줄어듭니다. 다만 <strong>주행 중 충전 시간</strong>이 필요하고, 여름 고온에서 성능이 떨어지며, 팩 자체의 수명(보통 2~3년)이 있습니다. 값이 싼 제품은 표기 용량과 실제 용량이 다른 경우가 있으니 <strong>Wh 표기와 인증 정보</strong>를 확인하십시오. Wh로 용량을 비교하는 방식과 기내 반입 기준(100Wh·160Wh)은 <a href="/articles/power-bank-cabin-rules-2026">보조배터리 기내 반입 가이드</a>에, 직구 제품의 인증 확인은 <a href="/articles/kc-cert-check-overseas-electronics">알리 전자제품 KC 인증 가이드</a>에 정리했습니다.</p>
+<h2 id="sec-8">8. 방전을 막는 주간 루틴</h2>
+<ul><li><strong>일주일에 한 번은 시동을 겁니다.</strong> 세방전지는 장기간 운행하지 않을 때 주 1회 시동해 충전하라고 안내합니다.</li>
+<li><strong>짧은 거리만 반복하면 충전이 모자랍니다.</strong> 시동에 쓴 전기를 다 채우지 못한 채 다시 주차하게 됩니다.</li>
+<li><strong>충전 상태가 70% 이하(12.40V 이하)면 보충전 대상입니다.</strong> 세방전지의 보충전 시기 기준입니다.</li>
+<li><strong>단자에 흰 가루가 끼면 청소합니다.</strong> 접촉 저항이 커지면 충전이 잘 안 됩니다.</li>
+<li><strong>얼었을 수 있는 배터리는 충전하거나 점프하지 않습니다.</strong> 이스트펜(East Penn)의 배터리 관리 안내는 동결 가능성이 있는 배터리의 충전·점프를 금지합니다. 실내로 옮겨 녹인 뒤 점검하십시오.</li>
+<li><strong>3일 이상 세워 둘 차라면 주차 녹화를 끄는 것</strong>이 설정을 만지는 것보다 확실합니다.</li>
+<li><strong>시거잭 기기를 시동을 끈 채 오래 쓰지 않습니다.</strong> <a href="/articles/baseus-a5-air-car-vacuum">차량용 무선 청소기</a>처럼 자체 배터리로 도는 기기는 괜찮지만, 시거잭으로 충전하며 오래 두면 같은 배터리를 나눠 씁니다.</li></ul>
+<h2 id="sec-9">9. 5분 체크리스트</h2>
+<ol><li>주차 모드가 <strong>모션 인식</strong>으로 되어 있지 않은가. (저전력·타임랩스로)</li>
+<li>녹화 종료 타이머가 <strong>24시간 이하</strong>인가.</li>
+<li>녹화 종료 전압이 <strong>12.2V 이상</strong>인가.</li>
+<li><strong>저전압 종료 기능</strong>이 '사용함'으로 켜져 있는가. (꺼져 있으면 전압 설정은 작동하지 않습니다)</li>
+<li>12V 차종인데 <strong>24V 항목</strong>을 보고 있지 않은가.</li>
+<li>ISG·하이브리드 차라면 <strong>별도 기준</strong>(13.0V 등)을 적용했는가.</li>
+<li>배터리 휴지 전압이 <strong>12.4V 이상</strong>인가. (시동 끄고 몇 시간 뒤 측정)</li>
+<li>배터리 교체한 지 <strong>3년</strong>이 넘지 않았는가.</li>
+<li>이번 겨울에 <strong>한 번이라도 시동이 힘겹지</strong> 않았는가.</li>
+<li>3일 이상 주차할 계획이면 <strong>녹화를 끌</strong> 준비가 됐는가.</li></ol>
+<h2 id="sec-10">10. 자주 묻는 질문</h2>
+<p><strong>Q. 12.2V로 맞췄는데 아침마다 시동이 약합니다.</strong> 차단 전압은 "그 선에서 끈다"는 뜻이고, 그 선이 44%입니다. 배터리 자체가 노후라면 44%로도 부족합니다. 전압을 12.4V로 올리고, 타이머를 12시간으로 줄이고, 배터리 점검(부하 시험)을 받는 순서가 맞습니다.</p>
+<p><strong>Q. 차단 전압을 높이면 녹화가 너무 짧아지지 않나요?</strong> 모션 모드 48시간이 28%를 쓰므로, 12.2V(44% 잔존)에 닿기까지는 96시간이 걸립니다. 전압을 올려서 짧아지는 것보다 <strong>모드를 바꿔서 줄어드는 쪽이 훨씬 큽니다.</strong> 먼저 모드를 보십시오.</p>
+<p><strong>Q. 보조배터리를 사면 설정은 그대로 둬도 되나요?</strong> 팩이 차 배터리를 쓰지 않으므로 방전 위험은 줄어듭니다. 다만 팩이 바닥나면 결국 차 배터리로 넘어가는 제품이 있고, 주행 충전이 필요합니다. 팩 용량(Wh)과 충전 방식(주행 충전·시거잭)을 확인하십시오.</p>
+<p><strong>Q. 여름에도 같은 값인가요?</strong> 상온에서는 50% 이하로 내려가도 시동이 걸리는 경우가 많다고 세방전지 자료는 적습니다. 그래서 여름에는 12.0V 기본값으로도 운용이 가능합니다. 다만 배터리 수명에는 깊은 방전이 나쁘므로, 상시로 12.0V 이하를 쓰는 습관은 권하지 않습니다.</p>
+<h2 class="sources-h" id="sec-11">참고 자료 (2026년 12월 18일 확인)</h2>
+<div class="sources">
+<ul><li>아이나비 「QX100K 사용설명서」 Ver.1.0(2025.11) — 상시 전원 연결과 주차 모드, "차량이 주차되어 있는 동안에는 차량의 배터리가 충전되지 않습니다", 녹화 종료 타이머 6·12·24·48시간, 저전압 종료 기능, 녹화 종료 전압(12V/24V), 겨울철 저전압 보호(11~3월), 겨울·노후 배터리 12.2V 이상 안내, 소비전력 약 4.19W(2CH 주차 모션)·약 0.97W(2CH 주차 저전력) — <a href="https://download2.inavi.com/dashcam/QX100K/manual/qx100k_manual_korean_20251107.pdf" target="_blank" rel="noopener">https://download2.inavi.com/dashcam/QX100K/manual/qx100k_manual_korean_20251107.pdf</a></li>
+<li>파인뷰 사용설명서·고객지원 안내 — 12V 저전압 설정 11.6·11.8·12.0·12.2V, 24V 23.2·23.6·24.0·24.4V, 하이브리드 12.8~13.4V, ISG·하이브리드 차량 저전압 차단 13.0V 이상 권장, 차단시간 OFF·3·6·9·12·24·48시간</li>
+<li>블랙뷰 고객지원 「Battery Management &amp; Protection」 — 12V 11.8~12.5V, 24V 22.8~24.0V, 기본 12.0V, 겨울 12.2V 이상, 타이머 1~48시간, 전압·시간 중 먼저 닿는 조건에서 종료, 3선 상시전원·OBD 케이블 전용 — <a href="https://forum.blackvue.com/hc/en-us/articles/49099764910105-Battery-Management-Protection" target="_blank" rel="noopener">https://forum.blackvue.com/hc/en-us/articles/49099764910105-Battery-Management-Protection</a></li>
+<li>씽크웨어 고객지원 「My dash cam powers down too quickly in parking mode」 — 12V 11.6~12.3V(기본 12.0V), 24V 23.2~24.6V, 기준 전압 아래로 5분 유지 시 차단, 모션 감지 모드 소비전력 약 3~4W — <a href="https://support.thinkware.com/hc/en-us/articles/56427768989715" target="_blank" rel="noopener">https://support.thinkware.com/hc/en-us/articles/56427768989715</a></li>
+<li>Battery University 「BU-903: How to Measure State-of-charge」 Table 3 — 12V 납축 시동 배터리 개방전압·충전량(12.65V 100% / 12.45V 75% / 12.24V 50% / 12.06V 25% / 11.89V 0%, 26℃·24시간 휴지), 암전류로 인한 준폐회로 상태 설명 — <a href="https://www.batteryuniversity.com/article/bu-903-how-to-measure-state-of-charge" target="_blank" rel="noopener">https://www.batteryuniversity.com/article/bu-903-how-to-measure-state-of-charge</a></li>
+<li>Battery University 「BU-502: Discharging at High and Low Temperatures」 — 27℃ 100% 배터리가 −18℃에서 약 50%, 충전량이 낮을수록 전해액이 빨리 언다 — <a href="https://www.batteryuniversity.com/article/bu-502-discharging-at-high-and-low-temperatures" target="_blank" rel="noopener">https://www.batteryuniversity.com/article/bu-502-discharging-at-high-and-low-temperatures</a></li>
+<li>현대성우솔라이트(세방전지) 「차량용 배터리 관리」 — OCV·비중별 전기량(12.7~12.8V 100%, 12.4V 70%, 12.1~12.2V 50%, 11.5~11.6V 0%), 과방전 방지, 장기 주차 시 주 1회 시동 — <a href="https://www.solite.co.kr/batterymanagement.html" target="_blank" rel="noopener">https://www.solite.co.kr/batterymanagement.html</a></li>
+<li>세방전지 「차량용 축전지의 취급방법」 — 온도별 축전지 출력·엔진 요구 출력 표(25℃ 100/100, 0℃ 63/165, −18℃ 46/250, −30℃ 30/350), "−10℃ 이하 50% 이하 방전 시 시동 곤란, 항상 70~80% 이상 유지", 보충전 시기 70% 이하(12.40V 이하)</li>
+<li>이스트펜(East Penn) 배터리 관리 안내(Form 0004) — 얼었을 수 있는 배터리의 충전·점프 금지</li>
+<li>계산 — 전류는 소비전력 ÷ 12V, 사용량(Ah)은 전류 × 시간, 잔존 충전량은 BU-903 표의 직선 보간, 보조배터리 시간은 용량(Wh) × 0.85 ÷ 소비전력으로 계산했습니다.</li></ul>
+<p>※ 이 글은 일반 정보이며 특정 차량의 시동을 보장하지 않습니다. 배터리 상태가 의심되면 부하 시험(Load Test)과 충전 계통 점검을 받으십시오.</p>
+</div>
+      </div>
+      <footer class="article-end">
+        <div class="tags">
+          <span class="tag">#블랙박스 주차녹화</span><span class="tag">#저전압 차단 12.2V</span><span class="tag">#녹화 종료 전압</span><span class="tag">#블랙박스 배터리 방전</span><span class="tag">#겨울 배터리</span><span class="tag">#주차 모드 소비전력</span><span class="tag">#보조배터리 파워팩</span><span class="tag">#세방전지 온도별 출력</span><span class="tag">#Battery University BU-903</span><span class="tag">#60Ah 배터리</span><span class="tag">#구매 가이드</span>
+        </div>
+        <div class="share-row">
+          <span class="label">공유</span>
+          <button class="btn-ghost" type="button" data-copy-link="https://pickearly.com/articles/dashcam-parking-battery-guide">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 12.2 12.2 8M8.7 5.3l1.5-1.5a3.2 3.2 0 1 1 4.5 4.5l-1.5 1.5M11.3 14.7l-1.5 1.5a3.2 3.2 0 1 1-4.5-4.5l1.5-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-copy-label>링크 복사</span>
+          </button>
+          <a class="btn-ghost" href="mailto:?subject=%EB%B8%94%EB%9E%99%EB%B0%95%EC%8A%A4%20%EC%A3%BC%EC%B0%A8%EB%85%B9%ED%99%94%EC%99%80%20%EB%B0%B0%ED%84%B0%EB%A6%AC%20%E2%80%94%20%EC%B0%A8%EB%8B%A8%20%EC%A0%84%EC%95%95%C2%B7%EB%85%B9%ED%99%94%20%EC%8B%9C%EA%B0%84%20%EA%B3%84%EC%82%B0&body=https%3A//pickearly.com/articles/dashcam-parking-battery-guide">메일로 보내기</a>
+          <a class="btn-ghost" href="../articles">전체 기사</a>
+        </div>
+      </footer>
+      <section class="related">
+  <h2>이어서 읽기</h2>
+  <a class="related-card" href="wifi-channel-router-placement-guide">
+    <span class="rc-thumb"><img src="../assets/images/thumb-wifi-channel.png" alt="와이파이가 끊기는 이유 — 2.4GHz·5GHz 채널과 공유기 자리 (픽얼리 구매 가이드)" loading="lazy"></span>
+    <span class="rc-body">
+      <span class="badge cat-guide">픽얼리 · 구매 가이드</span>
+      <h3>와이파이가 끊기는 이유 — 2.4GHz·5GHz 채널과 공유기 자리</h3>
+    </span>
+  </a>
+</section>
+    </div>
+    <aside class="toc" aria-label="목차">
+  <div class="toc-title">In this article</div>
+  <ol><li><a href="#sec-1" data-toc-link>1. 한눈에 — 손잡이는 세 개입니다</a></li>
+<li><a href="#sec-2" data-toc-link>2. 주차 중에는 충전되지 않습니다</a></li>
+<li><a href="#sec-3" data-toc-link>3. 휴지 전압표 — 12.2V는 50%보다 낮습니다</a></li>
+<li><a href="#sec-4" data-toc-link>4. 겨울 — 힘은 절반, 필요한 힘은 두 배 반</a></li>
+<li><a href="#sec-5" data-toc-link>5. 계산 — 60Ah 배터리로 며칠?</a></li>
+<li><a href="#sec-6" data-toc-link>6. 제조사별로 값이 다릅니다</a></li>
+<li><a href="#sec-7" data-toc-link>7. 보조배터리(파워팩)를 붙이면</a></li>
+<li><a href="#sec-8" data-toc-link>8. 방전을 막는 주간 루틴</a></li>
+<li><a href="#sec-9" data-toc-link>9. 5분 체크리스트</a></li>
+<li><a href="#sec-10" data-toc-link>10. 자주 묻는 질문</a></li>
+<li><a href="#sec-11" data-toc-link>참고 자료 (2026년 12월 18일 확인)</a></li></ol>
+</aside>
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="../">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3 23h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 24.2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M7.6 17.6A9.6 9.6 0 0 1 24.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="16" cy="9.4" r="2.5" fill="currentColor"/>
+</svg>
+          <span class="brand-text">
+            <span class="brand-name">Pick<span class="thin">Early</span></span>
+            <span class="brand-sub">얼리어답터 연구소</span>
+          </span>
+        </a>
+        <p>사기 전에 알아야 할 것부터 정리합니다. 쿠팡·알리에서 직접 확인한 값과 후기만으로 쓰는 리뷰 연구소.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Articles</h4>
+        <ul>
+          <li><a href="../articles">전체 기사</a></li>
+          <li><a href="../articles?c=coupang">AI 스마트 가전</a></li>
+          <li><a href="../articles?c=ali">AI 아이디어 기기</a></li>
+          <li><a href="../articles?c=guide">구매 가이드</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="../about">연구소 소개</a></li>
+          <li><a href="../about#disclosure">제휴 고지</a></li>
+          <li><a href="../privacy">개인정보처리방침</a></li>
+          <li><a href="../feed.xml">RSS 구독</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclosure">
+      <b>제휴 고지</b> · 픽얼리는 쿠팡 파트너스와 알리익스프레스 어필리에이트 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 수수료는 글의 결론에 영향을 주지 않으며, 구매 가격은 동일합니다.<br>
+      <b>정보 고지</b> · 본 사이트의 가격·재고·사양은 각 글에 적힌 확인 시점의 값이며, 판매처 사정에 따라 달라질 수 있습니다. 중요한 결정 전에는 판매 페이지의 최종 조건을 확인하세요.<br>
+      © 2026 PickEarly · 픽얼리 얼리어답터 연구소 · <a href="../privacy">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=20261211" defer></script>
+</body>
+</html>
