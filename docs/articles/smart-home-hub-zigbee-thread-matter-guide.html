@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스마트홈 허브와 Zigbee·Thread·Matter — 센서가 허브를 요구하는 이유 — 픽얼리 PickEarly</title>
+<meta name="description" content="5,940원짜리 투야 재실감지 센서를 사고 앱에 기기가 뜨지 않으면, 대개 허브가 없기 때문입니다. Zigbee와 Thread는 2.4GHz IEEE 802.15.4의 무선 네트워크이고 Matter는 그 위에서 쓰는 앱 언어입니다. 투야 Zigbee 게이트웨이의 2.4GHz Wi-Fi 조건, Zigbee 코디네이터·라우터·엔드 디바이스 구조, Thread 보더 라우터가 필요한 이유, Matter 1.5(카메라)·1.6(NFC·Joint Fabric), 스마트싱스·애플 홈·구글 홈·홈어시스턴트가 요구하는 허브, Zigbee 채널 11~26과 Wi-Fi 1·6·11이 겹치는 표를 정리했습니다. 제휴 링크 없는 가이드입니다.">
+<meta name="author" content="픽얼리 편집부">
+<meta name="naver-site-verification" content="62c134f9f35274486d6aafe568e36546e251930f">
+<link rel="canonical" href="https://pickearly.com/articles/smart-home-hub-zigbee-thread-matter-guide">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6511220223492127" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CYHNJCFCG5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-CYHNJCFCG5');
+</script>
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zlhow5e2j4");
+</script>
+<meta name="theme-color" content="#15171b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="픽얼리 PickEarly">
+<meta property="og:title" content="스마트홈 허브와 Zigbee·Thread·Matter — 센서가 허브를 요구하는 이유 — 픽얼리 PickEarly">
+<meta property="og:description" content="5,940원짜리 투야 재실감지 센서를 사고 앱에 기기가 뜨지 않으면, 대개 허브가 없기 때문입니다. Zigbee와 Thread는 2.4GHz IEEE 802.15.4의 무선 네트워크이고 Matter는 그 위에서 쓰는 앱 언어입니다. 투야 Zigbee 게이트웨이의 2.4GHz Wi-Fi 조건, Zigbee 코디네이터·라우터·엔드 디바이스 구조, Thread 보더 라우터가 필요한 이유, Matter 1.5(카메라)·1.6(NFC·Joint Fabric), 스마트싱스·애플 홈·구글 홈·홈어시스턴트가 요구하는 허브, Zigbee 채널 11~26과 Wi-Fi 1·6·11이 겹치는 표를 정리했습니다. 제휴 링크 없는 가이드입니다.">
+<meta property="og:url" content="https://pickearly.com/articles/smart-home-hub-zigbee-thread-matter-guide">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://pickearly.com/assets/og/og-smart-home-hub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PickEarly 픽얼리">
+<meta name="twitter:image" content="https://pickearly.com/assets/og/og-smart-home-hub.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="스마트홈 허브와 Zigbee·Thread·Matter — 센서가 허브를 요구하는 이유 — 픽얼리 PickEarly">
+<meta name="twitter:description" content="5,940원짜리 투야 재실감지 센서를 사고 앱에 기기가 뜨지 않으면, 대개 허브가 없기 때문입니다. Zigbee와 Thread는 2.4GHz IEEE 802.15.4의 무선 네트워크이고 Matter는 그 위에서 쓰는 앱 언어입니다. 투야 Zigbee 게이트웨이의 2.4GHz Wi-Fi 조건, Zigbee 코디네이터·라우터·엔드 디바이스 구조, Thread 보더 라우터가 필요한 이유, Matter 1.5(카메라)·1.6(NFC·Joint Fabric), 스마트싱스·애플 홈·구글 홈·홈어시스턴트가 요구하는 허브, Zigbee 채널 11~26과 Wi-Fi 1·6·11이 겹치는 표를 정리했습니다. 제휴 링크 없는 가이드입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="픽얼리 PickEarly" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css?v=20261211">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "스마트홈 허브와 Zigbee·Thread·Matter — 센서가 허브를 요구하는 이유", "description": "5,940원짜리 투야 재실감지 센서를 사고 앱에 기기가 뜨지 않으면, 대개 허브가 없기 때문입니다. Zigbee와 Thread는 2.4GHz IEEE 802.15.4의 무선 네트워크이고 Matter는 그 위에서 쓰는 앱 언어입니다. 투야 Zigbee 게이트웨이의 2.4GHz Wi-Fi 조건, Zigbee 코디네이터·라우터·엔드 디바이스 구조, Thread 보더 라우터가 필요한 이유, Matter 1.5(카메라)·1.6(NFC·Joint Fabric), 스마트싱스·애플 홈·구글 홈·홈어시스턴트가 요구하는 허브, Zigbee 채널 11~26과 Wi-Fi 1·6·11이 겹치는 표를 정리했습니다. 제휴 링크 없는 가이드입니다.", "inLanguage": "ko", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "픽얼리 편집부"}, "publisher": {"@type": "Organization", "name": "픽얼리 PickEarly"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://pickearly.com/articles/smart-home-hub-zigbee-thread-matter-guide"}, "image": "https://pickearly.com/assets/og/og-smart-home-hub.png", "articleSection": "구매 가이드", "keywords": "스마트홈 허브, Zigbee 허브, Thread 보더 라우터, Matter, 투야 Zigbee 게이트웨이, 스마트싱스 스테이션, 애플 홈 허브, 구글 홈 허브, Zigbee 채널 15 20 25, IEEE 802.15.4, 구매 가이드", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://pickearly.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 기사", "item": "https://pickearly.com/articles"}, {"@type": "ListItem", "position": 3, "name": "스마트홈 허브와 Zigbee·Thread·Matter — 센서가 허브를 요구하는 이유", "item": "https://pickearly.com/articles/smart-home-hub-zigbee-thread-matter-guide"}]}</script>
+</head>
+<body class="page-article">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="픽얼리 홈">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3 23h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 24.2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M7.6 17.6A9.6 9.6 0 0 1 24.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="16" cy="9.4" r="2.5" fill="currentColor"/>
+</svg>
+      <span class="brand-text">
+        <span class="brand-name">Pick<span class="thin">Early</span></span>
+        <span class="brand-sub">얼리어답터 연구소</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../">홈</a><a href="../articles" aria-current="page">전체 기사</a><a href="../about">연구소 소개</a>
+    </nav>
+    <a class="header-cta" href="../#lab">연구소 원칙 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+
+<div class="progress" data-progress></div>
+<article>
+  <header class="article-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="위치">
+        <a href="../">홈</a><span class="sl">/</span>
+        <a href="../articles">구매 가이드</a><span class="sl">/</span>
+        <span>2026.12.19</span>
+      </nav>
+      <span class="badge cat-guide">픽얼리 · 구매 가이드</span>
+      <h1 class="article-title">스마트홈 허브와 Zigbee·Thread·Matter — 센서가 허브를 요구하는 이유</h1>
+      <p class="article-lede">5,940원짜리 투야 재실감지 센서를 사고 앱에 기기가 뜨지 않으면, 대개 허브가 없기 때문입니다. Zigbee와 Thread는 2.4GHz IEEE 802.15.4의 무선 네트워크이고 Matter는 그 위에서 쓰는 앱 언어입니다. 투야 Zigbee 게이트웨이의 2.4GHz Wi-Fi 조건, Zigbee 코디네이터·라우터·엔드 디바이스 구조, Thread 보더 라우터가 필요한 이유, Matter 1.5(카메라)·1.6(NFC·Joint Fabric), 스마트싱스·애플 홈·구글 홈·홈어시스턴트가 요구하는 허브, Zigbee 채널 11~26과 Wi-Fi 1·6·11이 겹치는 표를 정리했습니다. 제휴 링크 없는 가이드입니다.</p>
+      <div class="article-meta">
+        <span class="author"><span class="author-chip">PE</span>픽얼리 편집부</span>
+        <span class="sep">·</span>
+        <span>2026.12.19 발행</span>
+        <span class="sep">·</span>
+        <span>읽는 시간 34분</span>
+      </div>
+      
+      <div class="notice notice--info">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1" fill="currentColor"/></svg>
+        <span><b>정보 안내</b> · 이 글은 제휴 링크도 구매 버튼도 없는 정보성 가이드입니다. 기준일은 2026년 12월 19일입니다. Zigbee 규격은 Connectivity Standards Alliance의 Zigbee FAQ·Zigbee 사양과 Silicon Labs 문서를, Thread는 Thread Group의 공식 FAQ·백서를, Matter는 CSA 발표문(1.5·1.5.1·1.6)과 Matter 사양을, 플랫폼별 허브 조건은 삼성 스마트싱스·애플·구글·홈어시스턴트의 공식 지원 문서를 확인했습니다. 투야 게이트웨이 조건은 Tuya Smart 게이트웨이 문서와 픽얼리가 12월 10일 확인한 알리 판매 페이지를 따랐습니다. 플랫폼의 지원 기기와 기능은 펌웨어 업데이트로 바뀌므로 구매 전에 각 플랫폼의 지원 목록을 다시 확인하십시오.</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <div>
+      <aside class="takeaways" aria-label="이 글에서 먼저 확인할 세 가지">
+        <p class="tk-head">이 글에서 먼저 확인할 세 가지</p>
+        <ol><li>Zigbee 센서는 <b>허브(코디네이터) 없이는 네트워크에 참여하지 못합니다.</b> 투야 게이트웨이도 2.4GHz Wi-Fi에 연결한 뒤에야 Zigbee 기기를 받습니다.</li>
+<li>Thread는 <b>보더 라우터</b>가 필요하고, Matter는 무선 규격이 아니라 <b>Wi-Fi·이더넷·Thread 위에서 도는 앱 언어</b>입니다. 세 이름은 같은 층이 아닙니다.</li>
+<li>Zigbee 채널 11~26은 Wi-Fi 1·6·11과 겹칩니다. Home Assistant가 권하는 Zigbee 채널은 <b>15·20·25</b> 셋이고, 2.4GHz Wi-Fi는 <b>20MHz 폭으로 1·6·11에 고정</b>하는 편이 낫습니다.</li></ol>
+      </aside>
+      <details class="mobile-toc">
+  <summary>목차 · 10개 장 <span aria-hidden="true">▾</span></summary>
+  <ol><li><a href="#sec-1" data-toc-link>1. 한눈에 — 세 이름은 같은 층이 아닙니다</a></li>
+<li><a href="#sec-2" data-toc-link>2. 투야 센서는 왜 허브를 요구하나</a></li>
+<li><a href="#sec-3" data-toc-link>3. Zigbee — 코디네이터 1대, 라우터가 범위를 넓힌다</a></li>
+<li><a href="#sec-4" data-toc-link>4. Thread — 보더 라우터가 Wi-Fi와 다리를 놓는다</a></li>
+<li><a href="#sec-5" data-toc-link>5. Matter — 앱 언어이지 무선이 아니다</a></li>
+<li><a href="#sec-6" data-toc-link>6. 플랫폼별 — 무엇을 사야 하나</a></li>
+<li><a href="#sec-7" data-toc-link>7. Zigbee 채널 11~26과 Wi-Fi 1·6·11</a></li>
+<li><a href="#sec-8" data-toc-link>8. 사기 전 10분 체크리스트</a></li>
+<li><a href="#sec-9" data-toc-link>9. 자주 묻는 질문</a></li>
+<li><a href="#sec-10" data-toc-link>참고 자료 (2026년 12월 19일 확인)</a></li></ol>
+</details>
+      <div class="prose">
+<p class="dateline"><em>기준일 2026년 12월 19일. Zigbee·Thread·Matter 규격은 각 표준화 기구의 공식 문서를, 허브 조건은 플랫폼 사업자의 지원 문서를 확인해 정리했습니다. 이 글에는 제휴 링크가 없습니다.</em></p>
+<p>알리에서 5,940원짜리 투야 재실감지 센서를 샀습니다. 앱에서 '기기 추가'를 눌러도 아무 일도 일어나지 않습니다. 설명서에는 "Zigbee 게이트웨이 별매"라고 적혀 있었습니다. 이 제품은 <a href="/articles/tuya-mmwave-presence-sensor">투야 24GHz 재실감지 센서</a>인데, 같은 페이지에 있던 TYPE1~6 여섯 옵션이 모두 Zigbee 게이트웨이를 요구했습니다.</p>
+<p>이유는 간단합니다. <strong>Zigbee 센서는 공유기에 바로 붙지 않습니다.</strong> Wi-Fi가 아니라 Zigbee라는 별도의 무선 네트워크에 참여하고, 그 네트워크를 만드는 장치가 허브입니다. 문제는 여기에 Thread와 Matter라는 이름이 함께 따라다녀서, "허브가 있는 줄 알았는데 Matter라며 허브가 필요 없다고 했다"는 혼란이 생긴다는 점입니다.</p>
+<p>그래서 이 글은 세 이름을 한 층씩 나눠 놓습니다. ① Zigbee·Thread·Matter가 각각 무엇인지, ② 투야 센서가 허브를 요구하는 이유, ③ 내 플랫폼에는 어떤 허브가 필요한지, ④ Zigbee가 Wi-Fi와 겹치지 않게 채널을 고르는 법.</p>
+<figure><img src="../assets/images/hub-fig-layers.png" alt="세 이름은 같은 층이 아닙니다 (도해 = 픽얼리)" loading="lazy"><figcaption>세 이름은 같은 층이 아닙니다 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-1">1. 한눈에 — 세 이름은 같은 층이 아닙니다</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>이름</th>
+<th>정체</th>
+<th>무선</th>
+<th>속도</th>
+<th>갖춰야 하는 것</th>
+</tr></thead><tbody>
+<tr><td><strong>Zigbee</strong></td><td>무선 네트워크 규격 (IEEE 802.15.4 기반)</td><td>2.4GHz · 16채널</td><td>250 kbps</td><td>코디네이터(허브) 1대</td></tr>
+<tr><td><strong>Thread</strong></td><td>무선 네트워크 규격 (IEEE 802.15.4 + IPv6)</td><td>2.4GHz</td><td>250 kbps</td><td>보더 라우터(외부 연결)</td></tr>
+<tr><td><strong>Matter</strong></td><td>응용 계층 표준 (기기와 앱의 대화 규칙)</td><td>Wi-Fi · 이더넷 · Thread 위</td><td>매체에 따름</td><td>Matter 컨트롤러(허브·스피커·TV·앱)</td></tr>
+</tbody></table></div>
+<p>Zigbee와 Thread는 <strong>라디오(무선)</strong> 이고, Matter는 그 위에서 쓰는 <strong>언어</strong>입니다. Matter 사양은 스스로를 "인터넷 프로토콜(IP) 위에서 스마트홈 기기를 상호 운용하는 응용 계층 솔루션"이라고 정의합니다. 그래서 "Matter 지원"이라고 쓰인 제품도 <strong>Wi-Fi로 도는지 Thread로 도는지</strong>에 따라 필요한 장치가 달라지고, <strong>Zigbee 센서는 Matter 제품 옆에 두어도 저절로 Matter가 되지 않습니다.</strong></p>
+<p>세 이름을 이렇게 구분하면 대부분의 혼란이 풀립니다. 아래에서는 하나씩 봅니다.</p>
+<h2 id="sec-2">2. 투야 센서는 왜 허브를 요구하나</h2>
+<p>Tuya Smart 앱의 게이트웨이 사용 설명서는 Zigbee 기기를 추가하기 전에 게이트웨이부터 연결하라고 적습니다. 순서는 이렇습니다.</p>
+<ol><li>게이트웨이에 전원을 넣고 공유기에 연결합니다.</li>
+<li>스마트폰과 게이트웨이를 <strong>같은 LAN</strong>에 둡니다. 이때 Wi-Fi는 <strong>2.4GHz</strong>여야 합니다.</li>
+<li>앱에서 게이트웨이를 먼저 등록합니다.</li>
+<li>그다음에야 Zigbee 기기를 게이트웨이에 붙입니다.</li></ol>
+<p>Tuya 공식 게이트웨이 문서도 "페어링은 2.4GHz Wi-Fi 네트워크에서만 가능하고 5GHz에서는 안 된다"고 적습니다. 같은 문서는 게이트웨이가 Zigbee 하위 기기를 묶어 장면·자동화를 <strong>인터넷이 끊겨도 로컬에서</strong> 실행할 수 있다고 안내합니다. 허브는 단순한 변환기가 아니라 작은 관제실인 셈입니다.</p>
+<p>반대로 <strong>Wi-Fi 제품은 허브가 필요 없습니다.</strong> <a href="/articles/tuya-8in1-air-quality-monitor">투야 8-in-1 공기질 측정기</a>처럼 기기 자체가 2.4GHz Wi-Fi에 붙는 제품은 공유기에 직접 연결됩니다. Smart Life 앱 안내도 "Wi-Fi 소켓·전구·카메라는 허브 없이 연결되고, 저전력 Zigbee·블루투스 센서는 게이트웨이가 필요하다"고 구분합니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>기기</th>
+<th>무선</th>
+<th>허브</th>
+<th>쓰는 앱</th>
+</tr></thead><tbody>
+<tr><td>투야 mmWave 센서 (TYPE4)</td><td>Zigbee</td><td><strong>필요</strong> (Zigbee 게이트웨이, 미포함)</td><td>Tuya / Smart Life</td></tr>
+<tr><td>투야 mmWave 센서 (TYPE3·5)</td><td>Zigbee</td><td><strong>필요</strong> (ZHA·Zigbee2MQTT용 코디네이터)</td><td>Zigbee2MQTT</td></tr>
+<tr><td>투야 8-in-1 공기질 측정기</td><td>Wi-Fi 2.4GHz</td><td>불필요</td><td>Tuya / Smart Life</td></tr>
+</tbody></table></div>
+<p><a href="/articles/tuya-mmwave-presence-sensor">투야 mmWave 센서 글</a>에서 확인했듯 <strong>같은 상품인데 쓰는 앱이 Z2M과 Tuya 두 갈래</strong>입니다. 허브를 고를 때 "Zigbee 허브면 다 된다"가 아니라 <strong>내 허브가 어느 쪽인지</strong>를 먼저 봐야 하는 이유입니다.</p>
+<h2 id="sec-3">3. Zigbee — 코디네이터 1대, 라우터가 범위를 넓힌다</h2>
+<p>Zigbee의 2.4GHz 무선은 IEEE 802.15.4를 기반으로 하고, 초당 250kbps, 16채널(11~26번)을 씁니다. CSA는 "수백 개 노드를 지원하고, 여러 네트워크를 이어 극단적으로 큰 네트워크도 만들 수 있다"고 설명합니다. 통신은 AES-128로 암호화됩니다.</p>
+<p>Zigbee 네트워크에는 역할이 셋 있습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>역할</th>
+<th>누가</th>
+<th>하는 일</th>
+</tr></thead><tbody>
+<tr><td><strong>코디네이터</strong></td><td>허브 · USB 동글</td><td>네트워크를 만들고 채널을 정합니다. <strong>네트워크당 1대</strong></td></tr>
+<tr><td><strong>라우터</strong></td><td>상시 전원 플러그 · 전구 · 스위치</td><td>다른 기기의 메시지를 중계하고 범위를 넓힙니다</td></tr>
+<tr><td><strong>엔드 디바이스</strong></td><td>배터리 센서 · 리모컨</td><td>부모(라우터 또는 코디네이터)와만 통신합니다. 중계하지 않습니다</td></tr>
+</tbody></table></div>
+<p>Home Assistant의 Zigbee 안내는 더 구체적입니다. "Zigbee 네트워크에는 코디네이터가 <strong>하나만</strong> 있을 수 있고", "전원이 항상 들어오는 플러그·전구 대부분은 자동으로 라우터 역할을 한다", "배터리로 도는 센서·리모컨은 엔드 디바이스"입니다. 그리고 이런 문장이 있습니다. <strong>"Zigpy 라이브러리는 코디네이터에 직접 붙는 자식 기기를 32개로 제한하지만, 라우터를 거치면 전체 수백 개의 Zigbee 기기를 연결할 수 있다."</strong></p>
+<p>그래서 실제로 자주 생기는 문제가 이렇습니다. 허브는 거실에 있고, 현관 센서가 자꾸 끊깁니다. <strong>배터리 센서는 중계를 하지 않으므로</strong> 센서를 하나 더 사도 해결되지 않습니다. 그 사이에 <strong>상시 전원 Zigbee 플러그나 전구</strong>를 하나 두면 그 기기가 라우터가 되어 범위를 이어 줍니다. Home Assistant는 "라우터 역할 기기는 꺼 두지 말고 항상 켜 둬야 한다"고도 적습니다.</p>
+<figure><img src="../assets/images/hub-fig-mesh.png" alt="Zigbee는 코디네이터 1대와 라우터로 범위를 넓힙니다 (도해 = 픽얼리)" loading="lazy"><figcaption>Zigbee는 코디네이터 1대와 라우터로 범위를 넓힙니다 (도해 = 픽얼리)</figcaption></figure>
+<p>주의할 점도 있습니다. CSA는 인증받은 Zigbee 제품끼리 같은 언어로 통신한다고 안내하지만, <strong>모든 허브가 모든 제품의 모든 기능을 노출하는 것은 아닙니다.</strong> 앞서 본 Z2M·Tuya 갈래가 대표적이고, 전구의 색·밝기 같은 기능도 허브 앱에 따라 다르게 보일 수 있습니다. "Zigbee 3.0 인증"은 출발점이지, 특정 허브와의 완전 호환 보장은 아닙니다.</p>
+<h2 id="sec-4">4. Thread — 보더 라우터가 Wi-Fi와 다리를 놓는다</h2>
+<p>Thread도 IEEE 802.15.4의 2.4GHz, 250kbps 무선을 씁니다. Zigbee와 다른 점은 처음부터 <strong>IPv6</strong>를 기반으로 설계됐다는 것입니다. Thread Group은 "6LoWPAN 위에서 IPv6 패킷이 Thread 메시 안팎을 그대로 오간다"고 설명합니다. 그래서 Thread는 별도의 번역기 없이 Wi-Fi·이더넷 네트워크와 같은 IP 세계에 붙습니다.</p>
+<p>Thread의 역할은 Zigbee와 비슷하지만 이름이 다릅니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>역할</th>
+<th>전원</th>
+<th>하는 일</th>
+</tr></thead><tbody>
+<tr><td><strong>엔드 디바이스</strong></td><td>배터리</td><td>부모 기기를 통해 통신합니다. 중계하지 않습니다</td></tr>
+<tr><td><strong>라우터(메시 확장기)</strong></td><td>상시 전원</td><td>신호를 중계해 메시 범위를 넓힙니다</td></tr>
+<tr><td><strong>보더 라우터</strong></td><td>상시 전원</td><td>Thread 네트워크를 Wi-Fi·이더넷·인터넷에 연결합니다</td></tr>
+</tbody></table></div>
+<p>Thread Group은 "Thread 네트워크는 250개 이상의 기기를 저전력 메시로 연결할 수 있다"고 안내합니다. 보더 라우터는 <strong>제품 이름이 아니라 역할</strong>입니다. Thread 백서는 "보더 라우터는 이름과 달리 메시 확장기 역할을 겸하지 않을 수도 있다"고 구분하고, "스마트폰·스피커·PC 대부분이 Thread 라디오를 갖고 있지 않기 때문에, Matter over Thread 기기를 쓰려면 보더 라우터가 사실상 필요하다"고 적습니다. 다른 백서에서는 "로컬 Thread 메시 자체를 만드는 데는 보더 라우터가 필수가 아니지만, 외부 세계와 연결하려면 필요하다"고 설명합니다.</p>
+<p>그래서 스마트홈에서 Thread 기기를 사면 <strong>보더 라우터가 내장된 허브·스피커·TV</strong>를 먼저 확인해야 합니다. 보더 라우터는 여러 대를 같은 네트워크에 둘 수 있어, 하나가 꺼져도 다른 하나가 이어 줍니다.</p>
+<h2 id="sec-5">5. Matter — 앱 언어이지 무선이 아니다</h2>
+<p>Matter 사양은 스스로를 "인터넷 프로토콜 위에서 스마트홈 기기를 상호 운용하는 <strong>응용 계층</strong>"이라고 정의합니다. 실제 무선은 <strong>Wi-Fi, 이더넷, Thread</strong> 중 하나입니다. SmartThings 지원 문서도 "Matter는 Wi-Fi, Thread, 이더넷을 쓰는 IP 기반 연결 프로토콜"이라고 적습니다.</p>
+<p>여기서 가장 많이 생기는 오해가 <strong>"Matter면 허브가 필요 없다"</strong> 입니다. 정확히는 이렇습니다.</p>
+<ul><li>Matter 기기를 추가할 때는 QR 코드(11자리 또는 21자리 설정 코드)를 쓰고, 그 과정에서 <strong>컨트롤러(허브·스피커·TV·앱)</strong> 가 필요합니다. SmartThings는 "Matter 사용자는 허브가 필요하냐"는 질문에 "<strong>예, 다만 이미 갖고 있을 가능성이 큽니다</strong>"라고 답합니다.</li>
+<li>구글 홈은 "Matter 기기를 추가하려면 <strong>Matter 지원 허브</strong>가 먼저 있어야 한다"고 안내합니다.</li>
+<li>애플 홈은 "Home 앱에 Matter 액세서리를 추가하려면 <strong>홈 허브</strong>를 설정해야 한다"고 안내합니다. 다만 iOS 18 이상 아이폰에서는 홈 허브 없이도 Matter 액세서리를 추가·제어할 수 있고, <strong>iPhone 15 Pro 이상</strong>은 Thread 기기를 로컬에서 페어링·제어할 수 있습니다. 자동화와 원격 제어에는 여전히 홈 허브가 필요합니다.</li></ul>
+<p>Matter 규격은 계속 늘고 있습니다. CSA가 공식 발표한 최근 버전은 이렇습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>버전</th>
+<th>발표일</th>
+<th>주요 내용</th>
+</tr></thead><tbody>
+<tr><td>Matter 1.5</td><td>2025-11-20</td><td><strong>카메라</strong>, 문·게이트·블라인드(closure), 토양 센서, 에너지 요금, TCP 전송</td></tr>
+<tr><td>Matter 1.5.1</td><td>2026-03-31</td><td>카메라 멀티스트림, HEIC 스냅샷, 초인종·차임·인터콤 개선</td></tr>
+<tr><td>Matter 1.6</td><td>2026-06-17</td><td>NFC 커미셔닝, Joint Fabric(여러 생태계가 한 네트워크 공동 관리), 온도조절기 제안 — 새 기기 종류는 없음</td></tr>
+</tbody></table></div>
+<p>CSA는 발표문마다 "규격에서 소비자 손에 들어오는 제품까지 걸리는 시간은 회사와 제품마다 다르다"고 적습니다. 실제로 애플 홈은 2026년 5월 기준 Home 앱이 지원하는 Matter 액세서리 종류를 <strong>에어컨, 브리지, 조명, 도어록, 콘센트, 스위치, 온도조절기, 블라인드·셰이드, 센서(모션·주변광·접촉·온도·습도)</strong> 로 안내합니다. <strong>Matter 로고만 보고 사면 내 플랫폼이 그 종류를 지원하지 않을 수 있습니다.</strong></p>
+<h3>Zigbee를 Matter처럼 쓰는 길 — 브리지</h3>
+<p>Matter 사양에는 <strong>브리지(Bridge)</strong> 가 있습니다. "Matter가 아닌 기기를 Matter 네트워크(Fabric)에 대신 나타내 주는 노드"입니다. 대표적인 예가 필립스 휴 브리지입니다. 휴 공식 안내는 "휴 브리지는 Matter를 지원하도록 업데이트됐고, 브리지에 연결된 휴 조명·액세서리는 자동으로 Matter를 지원한다"고 적습니다.</p>
+<p>즉 <strong>Zigbee 조명을 Matter 앱에서 쓰는 것은 가능하지만, 그 사이에 Matter 브리지를 제공하는 허브가 있어야 합니다.</strong> 모든 Zigbee 허브가 브리지를 제공하는 것은 아니므로, 제품 설명에 "Matter bridge" 또는 "Matter 지원"이 있는지 확인해야 합니다. 투야 Zigbee 센서처럼 브리지 기능이 없는 게이트웨이에 물린 기기는 그 앱 안에서만 보입니다.</p>
+<h2 id="sec-6">6. 플랫폼별 — 무엇을 사야 하나</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>플랫폼</th>
+<th>Matter 컨트롤러</th>
+<th>Thread 보더 라우터</th>
+<th>Zigbee</th>
+</tr></thead><tbody>
+<tr><td><strong>스마트싱스</strong></td><td>스마트싱스 스테이션, 허브 V3, Aeotec 허브, 허브 내장 TV·냉장고 일부</td><td>스테이션·최신 허브·일부 TV·Family Hub에 내장</td><td>스테이션·허브에 내장</td></tr>
+<tr><td><strong>애플 홈</strong></td><td>홈 허브(HomePod·Apple TV) 또는 iOS 18 아이폰(제한)</td><td>HomePod mini, HomePod(2세대), Apple TV 4K(2세대), Apple TV 4K(3세대) Wi-Fi+이더넷</td><td>기기 내장 없음 → Matter 브리지 등</td></tr>
+<tr><td><strong>구글 홈</strong></td><td>Matter 지원 허브(스피커·디스플레이·라우터·스트리머)</td><td>Nest Hub(2세대), Nest Hub Max, Nest Wifi Pro, Google TV Streamer(4K), Google Home Speaker(2026)</td><td>기기 내장 없음 → 브리지</td></tr>
+<tr><td><strong>홈어시스턴트</strong></td><td>직접 구성(Matter 통합)</td><td>OpenThread 보더 라우터 별도</td><td>ZHA·Zigbee2MQTT + USB 코디네이터</td></tr>
+</tbody></table></div>
+<p><strong>스마트싱스.</strong> 삼성 서비스 안내는 스마트싱스 스테이션에서 "허브에 연결된 지그비(Zigbee), 쓰레드(Thread), 매터(Matter) 기기 목록"을 볼 수 있다고 적습니다. SmartThings 블로그는 "최신 SmartThings 허브, SmartThings 스테이션, 삼성 TV, Family Hub 냉장고에 Thread 보더 라우터가 내장됐다"고 안내합니다. 허브 내장 모델은 TV의 경우 2023년 이후 일부 QLED·Neo QLED·OLED, The Frame·The Serif는 2024년 이후 일부 모델 등 <strong>모델별</strong>이라, 사기 전에 지원 목록을 확인해야 합니다. 국내에서는 ThingsOne Smart Home Hub도 판매됩니다.</p>
+<p><strong>애플 홈.</strong> Apple 지원 문서가 꼽는 Thread 지원 기기는 <strong>HomePod mini, HomePod(2세대), Apple TV 4K(2세대), Apple TV 4K(3세대) Wi-Fi + 이더넷</strong>입니다. <strong>Wi-Fi 전용 Apple TV 4K(3세대)는 이 목록에 없습니다.</strong> 같은 문서는 "Matter 액세서리를 추가하려면 홈 허브가 필요하다"고 안내하면서, iOS 18 이상 아이폰은 홈 허브 없이 Matter 액세서리를 추가·제어할 수 있고 iPhone 15 Pro 이상은 Thread 액세서리를 로컬에서 다룰 수 있다고 덧붙입니다.</p>
+<p><strong>구글 홈.</strong> 구글 지원 문서는 "Matter 기기를 추가하기 전에 Matter 지원 허브가 필요하다"고 명시합니다. Wi-Fi만 쓰는 Matter 기기는 Wi-Fi 허브로 되지만, <strong>Thread 기기는 Thread 보더 라우터가 내장된 허브</strong>가 따로 필요합니다. 같은 문서는 <strong>공유기의 IPv6가 켜져 있어야</strong> 한다고 경고합니다. IPv6가 없으면 설정은 되는 것처럼 보이다가 제어가 실패할 수 있습니다.</p>
+<p><strong>홈어시스턴트.</strong> Home Assistant의 ZHA 통합은 USB Zigbee 코디네이터(권장: Home Assistant Connect ZBT-2)로 자체 Zigbee 네트워크를 만듭니다. 허브를 사는 대신 직접 운영하는 방식이라, Zigbee·Thread·Matter를 한 화면에서 다루는 대신 코디네이터와 안테나 위치를 직접 관리해야 합니다.</p>
+<figure><img src="../assets/images/hub-fig-platforms.png" alt="플랫폼마다 필요한 허브가 다릅니다 (도해 = 픽얼리)" loading="lazy"><figcaption>플랫폼마다 필요한 허브가 다릅니다 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-7">7. Zigbee 채널 11~26과 Wi-Fi 1·6·11</h2>
+<p>Zigbee 2.4GHz는 <strong>11번부터 26번까지 16채널</strong>이고, 채널 간격은 5MHz, 한 채널의 폭은 약 2MHz입니다. 중심 주파수는 <code>2405 + 5 × (채널 − 11)</code> MHz로, 11번이 2405MHz, 26번이 2480MHz입니다. Wi-Fi 채널은 폭이 20MHz라 Zigbee보다 훨씬 넓습니다.</p>
+<p>Wi-Fi를 1·6·11번(20MHz 폭)에 고정했다고 할 때, 겹치는 Zigbee 채널은 이렇게 나뉩니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Wi-Fi 채널</th>
+<th>중심</th>
+<th>Wi-Fi가 덮는 범위(20MHz)</th>
+<th>겹치는 Zigbee 채널</th>
+</tr></thead><tbody>
+<tr><td>1</td><td>2412MHz</td><td>2401~2423MHz</td><td><strong>11 · 12 · 13 · 14</strong></td></tr>
+<tr><td>6</td><td>2437MHz</td><td>2426~2448MHz</td><td><strong>16 · 17 · 18 · 19</strong></td></tr>
+<tr><td>11</td><td>2462MHz</td><td>2451~2473MHz</td><td><strong>21 · 22 · 23 · 24</strong></td></tr>
+</tbody></table></div>
+<p>사이에 남는 자리가 <strong>15번(2425MHz), 20번(2450MHz), 25번(2475MHz)</strong> 입니다. Home Assistant의 ZHA 문서는 "상호 운용 문제와 Wi-Fi 간섭을 피하려면 <strong>Zigbee 채널은 15·20·25만 쓰는 것이 일반 권장</strong>이며, 일부 기기는 다른 채널을 지원하지 않는다"고 적습니다. Signify도 게이트웨이 채널로 15·20·25를 권하고, 높은 트래픽의 2.4GHz Wi-Fi 액세스 포인트와 <strong>최소 3m</strong> 거리를 두라고 안내합니다.</p>
+<p>Silicon Labs의 간섭 시험은 왜 채널 분리가 중요한지 보여 줍니다. Wi-Fi와 Zigbee가 <strong>같은 채널</strong>(co-channel)이면 Wi-Fi가 켜져 있을 때 802.15.4 메시지 대부분이 막히고, 이웃 채널도 멀리 떨어진 채널보다 최대 20dB 더 나쁠 수 있습니다. 그래서 "Wi-Fi를 1·6·11 중 가장 한산한 번호에 20MHz 폭으로 고정하고, Zigbee는 그 틈(15·20·25)에 두라"는 결론이 나옵니다.</p>
+<p>2.4GHz Wi-Fi 채널 폭과 5GHz 채널·공유기 자리에 대한 내용은 <a href="/articles/wifi-channel-router-placement-guide">와이파이가 끊기는 이유 — 2.4GHz·5GHz 채널과 공유기 자리</a>에 더 자세히 정리했습니다. 2.4GHz를 40MHz 폭으로 쓰면 사이 틈까지 덮어 Zigbee를 밀어내므로, 스마트홈 기기가 많은 집은 20MHz로 두는 편이 좋습니다.</p>
+<figure><img src="../assets/images/hub-fig-channels.png" alt="Zigbee 채널 11~26과 Wi-Fi 1·6·11 (도해 = 픽얼리)" loading="lazy"><figcaption>Zigbee 채널 11~26과 Wi-Fi 1·6·11 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-8">8. 사기 전 10분 체크리스트</h2>
+<ol><li>내가 쓸 플랫폼을 정했다. (스마트싱스 · 애플 홈 · 구글 홈 · 홈어시스턴트)</li>
+<li>그 플랫폼에 <strong>Matter 컨트롤러(허브)</strong> 가 이미 있는가. 스마트싱스 스테이션, 허브 내장 TV·냉장고, HomePod, Nest Hub(2세대) 등.</li>
+<li><strong>Thread 기기</strong>라면 보더 라우터가 있는가. 애플은 Wi-Fi 전용 Apple TV 4K(3세대)가 Thread 목록에 없다.</li>
+<li><strong>Zigbee 기기</strong>라면 Zigbee 허브·코디네이터가 있는가. 투야는 'Tuya Zigbee 게이트웨이'인지 'ZHA·Zigbee2MQTT'인지 갈래를 확인했다.</li>
+<li>투야 게이트웨이를 산다면 <strong>2.4GHz Wi-Fi</strong>에 연결할 수 있는가. 5GHz 전용 SSID에는 페어링되지 않는다.</li>
+<li><strong>Matter 기기</strong>라면 Matter 로고와 함께, 내 플랫폼의 지원 기기 종류 목록에 있는지 확인했다.</li>
+<li>그 Matter 기기가 <strong>Wi-Fi용인지 Thread용인지</strong> 제품 표기에서 확인했다.</li>
+<li>Zigbee 채널을 <strong>15·20·25</strong> 중 하나로 두었고, 2.4GHz Wi-Fi는 <strong>1·6·11 중 하나에 20MHz 폭</strong>으로 고정했는가.</li>
+<li>Zigbee 배터리 센서가 허브에서 멀다면, 사이에 <strong>상시 전원 라우터(플러그·전구)</strong> 를 둘 자리가 있는가.</li>
+<li>구글 홈을 쓴다면 공유기의 <strong>IPv6</strong>가 켜져 있는가.</li></ol>
+<p>해외직구 센서라면 KC 인증과 통관 기준도 함께 확인하십시오. 확인 순서는 <a href="/articles/kc-cert-check-overseas-electronics">알리 전자제품 KC 인증 조회와 미끼 옵션·관부가세 계산</a>에 정리해 두었습니다.</p>
+<h2 id="sec-9">9. 자주 묻는 질문</h2>
+<p><strong>Q. Matter 기기인데 허브 없이 쓸 수 있다고 들었습니다.</strong> Matter는 무선이 아니라 앱 언어이고, 제어에는 컨트롤러가 필요합니다. 스마트싱스는 "허브가 필요하다"고 답하며, 구글 홈도 Matter 지원 허브를 요구합니다. 다만 그 허브가 TV·스피커·냉장고에 이미 들어 있는 경우가 많아 "허브를 새로 사지 않아도 되는" 경우가 생깁니다. 애플은 iOS 18 아이폰으로 홈 허브 없이 추가·제어할 수 있지만, 자동화와 원격 제어에는 홈 허브가 필요합니다.</p>
+<p><strong>Q. 투야 Zigbee 센서를 스마트싱스 허브에 붙일 수 있나요?</strong> 투야 판매 페이지가 "Tuya Zigbee 게이트웨이 전용"이라고 적은 제품은 그 게이트웨이를 기준으로 설명된 것입니다. Z2M 버전은 Smart Life 앱에 뜨지 않고, Tuya 버전은 Zigbee2MQTT에서 별도 설정 없이 잡히지 않는다고 판매 페이지가 밝힙니다. 스마트싱스 허브의 Zigbee 라디오로 모든 Tuya 센서가 공식 지원된다는 보장은 없으므로, 판매 페이지의 호환 표기를 먼저 확인하십시오.</p>
+<p><strong>Q. Zigbee 허브를 두 대 사면 범위가 넓어지나요?</strong> 아닙니다. Home Assistant는 "Zigbee 네트워크에는 코디네이터가 하나만 있을 수 있고, 기기는 하나의 네트워크에만 연결된다"고 적습니다. 범위를 넓히려면 <strong>허브를 추가하지 말고 라우터(상시 전원 플러그·전구)를 추가</strong>하십시오.</p>
+<p><strong>Q. Thread 보더 라우터가 두 대면 어떻게 되나요?</strong> Thread 기술 문서는 "하나의 Thread 네트워크에 보더 라우터가 여러 대 있을 수 있다"고 설명합니다. 같은 네트워크 자격 증명을 공유하면 서로 예비 역할을 해 하나가 꺼져도 연결이 이어집니다.</p>
+<p><strong>Q. 왜 스마트홈 기기는 2.4GHz Wi-Fi만 지원하나요?</strong> Wi-Fi 센서·플러그처럼 저전력으로 동작하는 제품은 2.4GHz가 멀리 도달하고 전력을 적게 쓰기 때문입니다. 투야 게이트웨이도 "페어링은 2.4GHz Wi-Fi에서만 가능"하다고 적습니다. 5GHz 전용 공유기라면 2.4GHz SSID를 따로 열어야 합니다.</p>
+<p><strong>Q. Matter 1.6이 나왔으면 카메라도 이제 다 되나요?</strong> Matter 1.5(2025-11-20)가 카메라를 추가했고, 1.5.1이 스트리밍을 다듬었습니다. 다만 CSA가 "제품과 플랫폼의 반영 시점은 각자 다르다"고 밝히듯, 내 플랫폼이 Matter 카메라를 지원하는지 별도로 확인해야 합니다.</p>
+<p><strong>Q. 휴 브리지가 있으면 Zigbee 조명이 Matter로 보이나요?</strong> 네. 휴 공식 안내는 휴 브리지에 연결된 조명과 액세서리가 브리지를 통해 Matter를 지원한다고 적습니다. 단, 브리지를 거쳐야 하므로 Matter 앱에서 보여도 고급 기능 일부(그라디언트 등)는 휴 앱에서만 될 수 있습니다.</p>
+<h2 class="sources-h" id="sec-10">참고 자료 (2026년 12월 19일 확인)</h2>
+<div class="sources">
+<ul><li>Connectivity Standards Alliance, Zigbee FAQ — IEEE 802.15.4 2.4GHz 250kbps·16채널, 수백 개 노드, AES-128, 인증 제품 상호 운용 — <a href="https://csa-iot.org/all-solutions/zigbee/zigbee-faq/" target="_blank" rel="noopener">https://csa-iot.org/all-solutions/zigbee/zigbee-faq/</a></li>
+<li>Connectivity Standards Alliance, Zigbee Specification (05-3474-23, 2023-03-15) — 스타·메시 토폴로지, 조정자(Coordinator), 라우터, 엔드 디바이스 — <a href="https://csa-iot.org/wp-content/uploads/2023/04/05-3474-23-csg-zigbee-specification-compressed.pdf" target="_blank" rel="noopener">https://csa-iot.org/wp-content/uploads/2023/04/05-3474-23-csg-zigbee-specification-compressed.pdf</a></li>
+<li>Silicon Labs, Zigbee Fundamentals — 2.4GHz 250kbps, IEEE 802.15.4 기반 — <a href="https://docs.silabs.com/zigbee/latest/zigbee-fundamentals/01-overview" target="_blank" rel="noopener">https://docs.silabs.com/zigbee/latest/zigbee-fundamentals/01-overview</a></li>
+<li>Silicon Labs, Wi-Fi Impact on Bluetooth and 802.15.4 Radios — 16개 2MHz 채널·5MHz 간격, 같은 채널 차단과 이웃 채널 간섭, 채널 11~26 — <a href="https://docs.silabs.com/zigbee/latest/multiprotocol-wifi-coexistence-fundamentals/02-wi-fi-impact-on-bluetooth-and-802-15-4-radios" target="_blank" rel="noopener">https://docs.silabs.com/zigbee/latest/multiprotocol-wifi-coexistence-fundamentals/02-wi-fi-impact-on-bluetooth-and-802-15-4-radios</a></li>
+<li>Silicon Labs, Unmanaged Coexistence — 40MHz Wi-Fi의 3차 왜곡, 안테나 격리·거리 — <a href="https://docs.silabs.com/zigbee/latest/multiprotocol-wifi-coexistence-fundamentals/03-unmanaged-coexistence" target="_blank" rel="noopener">https://docs.silabs.com/zigbee/latest/multiprotocol-wifi-coexistence-fundamentals/03-unmanaged-coexistence</a></li>
+<li>Home Assistant, Zigbee — 코디네이터 1대, 상시전원 라우터, 배터리 엔드 디바이스, Zigpy 직접 자식 32개와 라우터 경유 수백 개, 권장 채널 15·20·25 — <a href="https://www.home-assistant.io/connectivity/zigbee/" target="_blank" rel="noopener">https://www.home-assistant.io/connectivity/zigbee/</a></li>
+<li>Home Assistant, Zigbee Home Automation(ZHA) — ZHA가 단일 Zigbee 네트워크를 만들고 USB 코디네이터(권장 Connect ZBT-2)를 사용 — <a href="https://www.home-assistant.io/integrations/zha/" target="_blank" rel="noopener">https://www.home-assistant.io/integrations/zha/</a></li>
+<li>Signify, Coexistence of Zigbee and Wi-Fi networks — 채널 11·15·20·25, 권장 15·20·25, Wi-Fi AP와 최소 3m — <a href="https://sme.interact-lighting.com/documentation/interact-pro/2.7/cloud-connectivity-guide/coexistence-of-zigbee-and-wifi-n.html" target="_blank" rel="noopener">https://sme.interact-lighting.com/documentation/interact-pro/2.7/cloud-connectivity-guide/coexistence-of-zigbee-and-wifi-n.html</a></li>
+<li>IEEE 802.15.4 2.4GHz 채널 중심 주파수 — 채널 11=2405MHz … 26=2480MHz, 5MHz 간격 (Nordic Semiconductor nRF54L15 datasheet 표) — <a href="https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/radio.html-ieee802154_freq" target="_blank" rel="noopener">https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/radio.html-ieee802154_freq</a></li>
+<li>Thread Group, Thread FAQ — IEEE 802.15.4·IPv6·6LoWPAN·메시, 250개 이상 기기, 보더 라우터는 역할 — <a href="https://threadgroup.org/resources/matter-thread-faq" target="_blank" rel="noopener">https://threadgroup.org/resources/matter-thread-faq</a></li>
+<li>Thread Group, Thread in Homes — 엔드 디바이스·라우터·보더 라우터, 외부 연결에 최소 1대의 보더 라우터 — <a href="https://www.threadgroup.org/built-for-iot/smart-home" target="_blank" rel="noopener">https://www.threadgroup.org/built-for-iot/smart-home</a></li>
+<li>Thread Group, Thread Network Fundamentals — 2.4GHz 250kbps, 보더 라우터 여러 대 가능 — <a href="https://threadgroup.org/Portals/0/documents/support/Thread%20Network%20Fundamentals_v3.pdf" target="_blank" rel="noopener">https://threadgroup.org/Portals/0/documents/support/Thread%20Network%20Fundamentals_v3.pdf</a></li>
+<li>Thread Group, Thread Border Router White Paper — 보더 라우터는 Wi-Fi·이더넷과 Thread를 잇는 역할, Matter over Thread에서의 필요성 — <a href="https://www.threadgroup.org/Portals/0/documents/support/ThreadBorderRouterWhitePaper_07192022_4001_1.pdf" target="_blank" rel="noopener">https://www.threadgroup.org/Portals/0/documents/support/ThreadBorderRouterWhitePaper_07192022_4001_1.pdf</a></li>
+<li>Thread Group, Thread 1.2 in Commercial White Paper — 로컬 Thread 메시 형성에는 보더 라우터가 필수가 아니고 외부 연결에 필요 — <a href="https://www.threadgroup.org/Portals/0/documents/support/ThreadInCommercialWhitePaper_2542_1.pdf" target="_blank" rel="noopener">https://www.threadgroup.org/Portals/0/documents/support/ThreadInCommercialWhitePaper_2542_1.pdf</a></li>
+<li>Connectivity Standards Alliance, Matter 1.5 발표(2025-11-20) — 카메라, closure, 토양 센서, 에너지 요금, TCP — <a href="https://csa-iot.org/newsroom/matter-1-5-introduces-cameras-closures-and-enhanced-energy-management-capabilities/" target="_blank" rel="noopener">https://csa-iot.org/newsroom/matter-1-5-introduces-cameras-closures-and-enhanced-energy-management-capabilities/</a></li>
+<li>Connectivity Standards Alliance, Matter 1.5.1 발표(2026-03-31) — 카메라 멀티스트림, HEIC 스냅샷, 초인종·차임·인터콤 — <a href="https://csa-iot.org/newsroom/matter-1-5-1-enhancing-camera-performance-and-expanding-device-flexibility/" target="_blank" rel="noopener">https://csa-iot.org/newsroom/matter-1-5-1-enhancing-camera-performance-and-expanding-device-flexibility/</a></li>
+<li>Connectivity Standards Alliance, Matter 1.6 발표(2026-06-17) — NFC 커미셔닝, Joint Fabric, 온도조절기 제안, 새 기기 종류 없음 — <a href="https://csa-iot.org/newsroom/matter-1-6-enables-more-intuitive-setup-multi-ecosystem-experiences-and-context-driven-control/" target="_blank" rel="noopener">https://csa-iot.org/newsroom/matter-1-6-enables-more-intuitive-setup-multi-ecosystem-experiences-and-context-driven-control/</a></li>
+<li>Matter 1.2 Core Specification — 응용 계층 정의, Bridge·Bridged Device 정의 — <a href="https://csa-iot.org/wp-content/uploads/2023/10/Matter-1.2-Core-Specification.pdf" target="_blank" rel="noopener">https://csa-iot.org/wp-content/uploads/2023/10/Matter-1.2-Core-Specification.pdf</a></li>
+<li>Samsung SmartThings Support, SmartThings x Matter Integration — Matter는 Wi-Fi·Thread·이더넷 기반, 컨트롤러·Thread 보더 라우터, QR의 11/21자리 설정 코드 — <a href="https://support.smartthings.com/hc/en-us/articles/11219700390804-SmartThings-x-Matter-Integration" target="_blank" rel="noopener">https://support.smartthings.com/hc/en-us/articles/11219700390804-SmartThings-x-Matter-Integration</a></li>
+<li>SmartThings Blog, Everything you need to know about Matter — "Matter 사용에는 허브가 필요한가? 예, 이미 갖고 있을 가능성이 큽니다", SmartThings Station·삼성 TV·Family Hub의 Thread 보더 라우터 — <a href="https://blog.smartthings.com/matter/everything-you-need-to-know-about-matter/" target="_blank" rel="noopener">https://blog.smartthings.com/matter/everything-you-need-to-know-about-matter/</a></li>
+<li>SmartThings Blog, Where did smart home hubs go? (2025-04-17) — 허브 내장 모델 목록, 일부 TV·냉장고·세탁기·프로젝터·모니터·사운드바, ThingsOne 국내 판매 — <a href="https://blog.smartthings.com/roundups/where-did-smart-home-hubs-go-everywhere/" target="_blank" rel="noopener">https://blog.smartthings.com/roundups/where-did-smart-home-hubs-go-everywhere/</a></li>
+<li>삼성전자서비스, 스마트싱스 스테이션 허브에 연결된 기기 확인하기 — Zigbee·Thread·Matter 기기 목록 — <a href="https://www.samsungsvc.co.kr/solution/1292799" target="_blank" rel="noopener">https://www.samsungsvc.co.kr/solution/1292799</a></li>
+<li>Apple Support, Thread 지원 기기 목록(2026-01-13) — HomePod mini, HomePod(2세대), Apple TV 4K(2세대), Apple TV 4K(3세대) Wi-Fi+이더넷, iPhone 15 Pro 이상(iOS 18) — <a href="https://support.apple.com/en-us/102078" target="_blank" rel="noopener">https://support.apple.com/en-us/102078</a></li>
+<li>Apple Support, 홈 허브 설정(2026-11-12) — Matter 액세서리에 홈 허브 필요, Thread 지원 허브 — <a href="https://support.apple.com/en-us/102557" target="_blank" rel="noopener">https://support.apple.com/en-us/102557</a></li>
+<li>Apple Support, Matter 액세서리 페어링(2026-05-07) — Home 앱 지원 Matter 종류, iOS 18 홈 허브 없이 추가, iPhone 15 Pro 이상 Thread 로컬 제어 — <a href="https://support.apple.com/en-us/102135" target="_blank" rel="noopener">https://support.apple.com/en-us/102135</a></li>
+<li>Google Home Help, Prepare your smart home for Matter — Matter 허브 필요, Wi-Fi+Thread 허브 목록, IPv6 필수 — <a href="https://support.google.com/googlehome/answer/12391458" target="_blank" rel="noopener">https://support.google.com/googlehome/answer/12391458</a></li>
+<li>Google Help, Connect Thread smart devices with Google TV Streamer — Nest Hub(2세대)·Nest Hub Max·Nest Wifi Pro·Google TV Streamer(4K) — <a href="https://support.google.com/chromecast/answer/15178609" target="_blank" rel="noopener">https://support.google.com/chromecast/answer/15178609</a></li>
+<li>Philips Hue, Philips Hue and Matter — 휴 브리지가 Matter를 지원해 연결된 조명·액세서리가 Matter 지원 — <a href="https://www.philips-hue.com/en-us/explore-hue/works-with/matter" target="_blank" rel="noopener">https://www.philips-hue.com/en-us/explore-hue/works-with/matter</a></li>
+<li>Tuya Smart User Manual V3.23.5 — ZigBee 기기 전에 게이트웨이 연결, 2.4GHz Wi-Fi, 같은 LAN — <a href="https://images.tuyacn.com/app/appguide/3.23.5.pdf" target="_blank" rel="noopener">https://images.tuyacn.com/app/appguide/3.23.5.pdf</a></li>
+<li>Tuya Wireless Zigbee Gateway 문서(2024-06-14) — 2.4GHz Wi-Fi에서만 페어링, 게이트웨이 하위 기기 제어, 로컬 장면·자동화 — <a href="https://images.tuyacn.com/goat/pdf/1718366531882/Wireless%20Zigbee%20Gateway_Tuya%20Developer%20Platform_Tuya%20Developer%20Platform.pdf" target="_blank" rel="noopener">https://images.tuyacn.com/goat/pdf/1718366531882/Wireless%20Zigbee%20Gateway_Tuya%20Developer%20Platform_Tuya%20Developer%20Platform.pdf</a></li>
+<li>Smart Life FAQ — Wi-Fi 기기는 허브 불필요, Zigbee/블루투스 저전력 센서는 게이트웨이 필요 — <a href="https://smartlifeapp.org/smart-life-faq/" target="_blank" rel="noopener">https://smartlifeapp.org/smart-life-faq/</a></li>
+<li>픽얼리 확인 자료 — <a href="/articles/tuya-mmwave-presence-sensor">투야 mmWave 센서</a>(2026-12-10 알리 판매 페이지: TYPE1~6 전 버전 Zigbee 게이트웨이 필요, Z2M·Tuya 앱 구분), <a href="/articles/tuya-8in1-air-quality-monitor">투야 8-in-1 공기질 측정기</a>(2.4GHz Wi-Fi)</li></ul>
+<p>※ 이 글은 일반 정보이며 특정 제품의 호환성을 보장하지 않습니다. 구매 전에 제품 설명서와 내 허브·플랫폼의 공식 지원 목록을 확인하십시오.</p>
+</div>
+      </div>
+      <footer class="article-end">
+        <div class="tags">
+          <span class="tag">#스마트홈 허브</span><span class="tag">#Zigbee 허브</span><span class="tag">#Thread 보더 라우터</span><span class="tag">#Matter</span><span class="tag">#투야 Zigbee 게이트웨이</span><span class="tag">#스마트싱스 스테이션</span><span class="tag">#애플 홈 허브</span><span class="tag">#구글 홈 허브</span><span class="tag">#Zigbee 채널 15 20 25</span><span class="tag">#IEEE 802.15.4</span><span class="tag">#구매 가이드</span>
+        </div>
+        <div class="share-row">
+          <span class="label">공유</span>
+          <button class="btn-ghost" type="button" data-copy-link="https://pickearly.com/articles/smart-home-hub-zigbee-thread-matter-guide">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 12.2 12.2 8M8.7 5.3l1.5-1.5a3.2 3.2 0 1 1 4.5 4.5l-1.5 1.5M11.3 14.7l-1.5 1.5a3.2 3.2 0 1 1-4.5-4.5l1.5-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-copy-label>링크 복사</span>
+          </button>
+          <a class="btn-ghost" href="mailto:?subject=%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%99%88%20%ED%97%88%EB%B8%8C%EC%99%80%20Zigbee%C2%B7Thread%C2%B7Matter%20%E2%80%94%20%EC%84%BC%EC%84%9C%EA%B0%80%20%ED%97%88%EB%B8%8C%EB%A5%BC%20%EC%9A%94%EA%B5%AC%ED%95%98%EB%8A%94%20%EC%9D%B4%EC%9C%A0&body=https%3A//pickearly.com/articles/smart-home-hub-zigbee-thread-matter-guide">메일로 보내기</a>
+          <a class="btn-ghost" href="../articles">전체 기사</a>
+        </div>
+      </footer>
+      <section class="related">
+  <h2>이어서 읽기</h2>
+  <a class="related-card" href="dashcam-microsd-speed-endurance-guide">
+    <span class="rc-thumb"><img src="../assets/images/thumb-dashcam-microsd.png" alt="블랙박스·홈캠 microSD 고르는 법 — 속도 등급·내구성·용량 계산 (픽얼리 구매 가이드)" loading="lazy"></span>
+    <span class="rc-body">
+      <span class="badge cat-guide">픽얼리 · 구매 가이드</span>
+      <h3>블랙박스·홈캠 microSD 고르는 법 — 속도 등급·내구성·용량 계산</h3>
+    </span>
+  </a>
+</section>
+    </div>
+    <aside class="toc" aria-label="목차">
+  <div class="toc-title">In this article</div>
+  <ol><li><a href="#sec-1" data-toc-link>1. 한눈에 — 세 이름은 같은 층이 아닙니다</a></li>
+<li><a href="#sec-2" data-toc-link>2. 투야 센서는 왜 허브를 요구하나</a></li>
+<li><a href="#sec-3" data-toc-link>3. Zigbee — 코디네이터 1대, 라우터가 범위를 넓힌다</a></li>
+<li><a href="#sec-4" data-toc-link>4. Thread — 보더 라우터가 Wi-Fi와 다리를 놓는다</a></li>
+<li><a href="#sec-5" data-toc-link>5. Matter — 앱 언어이지 무선이 아니다</a></li>
+<li><a href="#sec-6" data-toc-link>6. 플랫폼별 — 무엇을 사야 하나</a></li>
+<li><a href="#sec-7" data-toc-link>7. Zigbee 채널 11~26과 Wi-Fi 1·6·11</a></li>
+<li><a href="#sec-8" data-toc-link>8. 사기 전 10분 체크리스트</a></li>
+<li><a href="#sec-9" data-toc-link>9. 자주 묻는 질문</a></li>
+<li><a href="#sec-10" data-toc-link>참고 자료 (2026년 12월 19일 확인)</a></li></ol>
+</aside>
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="../">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3 23h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 24.2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M7.6 17.6A9.6 9.6 0 0 1 24.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="16" cy="9.4" r="2.5" fill="currentColor"/>
+</svg>
+          <span class="brand-text">
+            <span class="brand-name">Pick<span class="thin">Early</span></span>
+            <span class="brand-sub">얼리어답터 연구소</span>
+          </span>
+        </a>
+        <p>사기 전에 알아야 할 것부터 정리합니다. 쿠팡·알리에서 직접 확인한 값과 후기만으로 쓰는 리뷰 연구소.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Articles</h4>
+        <ul>
+          <li><a href="../articles">전체 기사</a></li>
+          <li><a href="../articles?c=coupang">AI 스마트 가전</a></li>
+          <li><a href="../articles?c=ali">AI 아이디어 기기</a></li>
+          <li><a href="../articles?c=guide">구매 가이드</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="../about">연구소 소개</a></li>
+          <li><a href="../about#disclosure">제휴 고지</a></li>
+          <li><a href="../privacy">개인정보처리방침</a></li>
+          <li><a href="../feed.xml">RSS 구독</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclosure">
+      <b>제휴 고지</b> · 픽얼리는 쿠팡 파트너스와 알리익스프레스 어필리에이트 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 수수료는 글의 결론에 영향을 주지 않으며, 구매 가격은 동일합니다.<br>
+      <b>정보 고지</b> · 본 사이트의 가격·재고·사양은 각 글에 적힌 확인 시점의 값이며, 판매처 사정에 따라 달라질 수 있습니다. 중요한 결정 전에는 판매 페이지의 최종 조건을 확인하세요.<br>
+      © 2026 PickEarly · 픽얼리 얼리어답터 연구소 · <a href="../privacy">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=20261211" defer></script>
+</body>
+</html>

@@ -8,7 +8,7 @@ short_title: |-
   Aqara 대신
 excerpt: "Tuya(GIRIER) 24GHz mmWave 재실감지 센서가 알리에서 12,840원 → 5,940원(54%)입니다. 12월 13일 23:59까지 붙는 Choice 한정딜 값이고, 누적 판매 10,000+, 평점 4.9(후기 957건)입니다. 같은 날 Aqara FP2는 140,580원이었습니다. 다만 모든 버전이 Zigbee 허브를 따로 사야 하고, Z2M 버전과 Tuya 버전은 쓰는 앱이 다르며, 국내 전파인증(KC) 표기가 없습니다."
 date: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-19
 thumb: assets/images/thumb-presence.png
 thumb_alt: "재실감지 센서 5,940원 — Tuya GIRIER 24GHz mmWave"
 og: assets/og/og-presence.png
@@ -166,7 +166,7 @@ PIR 센서와 이 제품의 차이는 한 줄로 갈립니다.
 
 ## 6. 구매 전 꼭 확인할 점 ① — 허브와 앱
 
-**① 허브가 없으면 아무 일도 일어나지 않습니다.** 이 제품은 Zigbee 기기입니다. Wi-Fi 센서처럼 공유기에 바로 붙지 않습니다. Tuya Zigbee 허브, 또는 Zigbee2MQTT/ZHA가 돌아가는 홈어시스턴트가 필요합니다.
+**① 허브가 없으면 아무 일도 일어나지 않습니다.** 이 제품은 Zigbee 기기입니다. Wi-Fi 센서처럼 공유기에 바로 붙지 않습니다. Tuya Zigbee 허브, 또는 Zigbee2MQTT/ZHA가 돌아가는 홈어시스턴트가 필요합니다. Zigbee·Thread·Matter가 각각 무엇이고 내 플랫폼에 어떤 허브가 필요한지는 [스마트홈 허브와 Zigbee·Thread·Matter 가이드](/articles/smart-home-hub-zigbee-thread-matter-guide)에 정리했습니다.
 
 **② 같은 상품인데 앱이 두 갈래입니다.** Z2M 버전은 Smart Life 앱에 뜨지 않고, Tuya 버전은 Zigbee2MQTT에서 (별도 설정 없이는) 잡히지 않습니다. 사기 전에 **내 허브가 어느 쪽인지** 먼저 확인하십시오.
 

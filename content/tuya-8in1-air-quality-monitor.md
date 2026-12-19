@@ -8,7 +8,7 @@ short_title: |-
   8종 공기질 측정기
 excerpt: "Tuya WiFi 8-in-1 공기질 측정기는 CO2·PM1.0·PM2.5·PM10·HCHO·TVOC·온도·습도 여덟 가지를 한 화면에 띄우는 4만 4천 원대 측정기입니다. 정가 104,961원에서 60,255원이 빠진 44,706원이고, 공용 할인코드 없이 이 값입니다. 판매 3,000건에 평점 4.9(리뷰 487건), 등유난로를 켜자 CO2가 2,000을 넘고 창문을 열자 500 아래로 떨어졌다는 한국어 후기가 여럿입니다. KC 인증 표기가 없는 점과 2.4GHz 전용·USB-C 상시 전원은 후반부에 정리했습니다."
 date: 2026-11-30
-updated: 2026-12-18
+updated: 2026-12-19
 thumb: assets/images/thumb-tuya-8in1-air-quality.png
 thumb_alt: "4만 4천 원 8종 공기질 측정기, Tuya WiFi"
 og: assets/og/og-tuya-8in1-air-quality.png
@@ -198,7 +198,7 @@ draft: false
 
 ## 8. 구매 전 꼭 확인할 점 ③ — 2.4GHz 와이파이와 USB-C 상시 전원
 
-**와이파이는 2.4GHz 전용입니다.** 요즘 공유기는 5GHz를 따로 쓰는 경우가 많은데, 5GHz만 켜 두면 기기가 붙지 않습니다. 공유기 설정에서 **2.4GHz 대역이 켜져 있는지** 먼저 확인하십시오. 스마트홈 기기가 많은 집은 2.4GHz SSID를 따로 만들어 두는 편이 안정적입니다. 채널을 1·6·11 중 하나로 고정하고 5GHz가 DFS로 끊기는 문제를 피하는 방법은 [와이파이 2.4GHz·5GHz 채널과 공유기 자리](/articles/wifi-channel-router-placement-guide)에 정리했습니다.
+**와이파이는 2.4GHz 전용입니다.** 요즘 공유기는 5GHz를 따로 쓰는 경우가 많은데, 5GHz만 켜 두면 기기가 붙지 않습니다. 공유기 설정에서 **2.4GHz 대역이 켜져 있는지** 먼저 확인하십시오. 스마트홈 기기가 많은 집은 2.4GHz SSID를 따로 만들어 두는 편이 안정적입니다. 채널을 1·6·11 중 하나로 고정하고 5GHz가 DFS로 끊기는 문제를 피하는 방법은 [와이파이 2.4GHz·5GHz 채널과 공유기 자리](/articles/wifi-channel-router-placement-guide)에 정리했습니다. 이 제품처럼 **Wi-Fi로 직접 붙는 기기는 허브가 필요 없지만**, Zigbee 센서는 게이트웨이나 코디네이터가 따로 있습니다. 차이는 [스마트홈 허브와 Zigbee·Thread·Matter 가이드](/articles/smart-home-hub-zigbee-thread-matter-guide)에서 다뤘습니다.
 
 **앱은 Tuya Smart 또는 SmartLife**입니다. 두 앱 모두 한국어를 지원하고, 기기를 켜면 자동으로 페어링 대기에 들어갑니다. 앱 데이터는 클라우드로 올라갔다가 내려오므로, **기기 화면 값과 앱 값이 몇 초 어긋나는 것은 정상**이라고 판매자가 직접 적어 두었습니다.
 

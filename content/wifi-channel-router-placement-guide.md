@@ -8,7 +8,7 @@ short_title: |
   채널 폭부터 80MHz로
 excerpt: "5GHz 와이파이가 갑자기 사라졌다 다시 잡히는 것은 고장이 아니라 레이더를 피하는 DFS 동작입니다. 2.4GHz에서 겹치지 않는 채널은 1·6·11 셋뿐이고, 5GHz는 36~48·149~165만 DFS를 피할 수 있습니다. 채널 폭(20/40/80/160MHz)의 맞바꿈, 벽 재질별 감쇠(120mm 벽돌벽 10dB·20dB), 자유공간 손실 6.7dB, 공유기 자리, 확장기가 절반이 되는 이유, 스마트홈 기기의 2.4GHz 조건까지 정리했습니다. 제휴 링크 없는 가이드입니다."
 date: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 thumb: assets/images/thumb-wifi-channel.png
 thumb_alt: "와이파이가 끊기는 이유 — 2.4GHz·5GHz 채널과 공유기 자리 (픽얼리 구매 가이드)"
 og: assets/og/og-wifi-channel.png
@@ -69,6 +69,8 @@ draft: false
 > 2.4GHz에는 와이파이 말고도 손님이 많습니다. 블루투스 이어폰, 무선 마우스, 전자레인지가 같은 대역을 나눠 씁니다. 공유기를 전자레인지 옆에 두지 말라는 안내도 같은 이유입니다.
 
 **채널 폭은 20MHz로 두십시오.** 2.4GHz에서 40MHz를 쓰면 채널 두 칸을 통째로 먹어서, 이웃과 겹칠 확률만 높아지고 얻는 것이 거의 없습니다.
+
+같은 2.4GHz 대역을 쓰는 **Zigbee(11~26번)와 Thread**도 Wi-Fi 1·6·11과 겹칩니다. Zigbee 기기가 많으면 Wi-Fi를 1·6·11 중 하나에 20MHz 폭으로 고정하고 Zigbee를 15·20·25번에 두는 것이 좋습니다. 채널별 겹침 표는 [스마트홈 허브와 Zigbee·Thread·Matter 가이드](/articles/smart-home-hub-zigbee-thread-matter-guide)에 정리했습니다.
 
 ## 3. 5GHz — 절반은 레이더를 비켜 줘야 합니다
 

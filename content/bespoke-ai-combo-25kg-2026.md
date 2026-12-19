@@ -8,7 +8,7 @@ short_title: |-
   모델코드부터 확인
 excerpt: "삼성 비스포크 AI 콤보 2026년형(WD80H25BHW·세탁 25kg·건조 18kg)이 쿠팡에서 3,199,000원 → 3,149,000원, 와우쿠폰과 KB국민카드를 겹치면 2,752,220원입니다. 건조 20kg·7형 화면 모델(WD90H25BHW)은 3,299,990원, 오토 오픈 도어가 붙는 상위 A 모델은 4,099,000원. 같은 25kg 안에서 100만 원 넘게 갈리는 모델코드와 설치 조건을 후반부에 정리했습니다."
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-19
 thumb: assets/images/thumb-bespoke-combo-2026.png
 thumb_alt: "비스포크 AI 콤보 2026, 25kg 275만 원 — WD80H25BHW"
 og: assets/og/og-bespoke-combo-2026.png
@@ -128,6 +128,8 @@ draft: false
 | 관리 | 원터치 먼지필터(이중 메쉬), 정면필터, 통세척, 자동 열교환기 세척 |
 | 없는 것 | **오토 오픈 도어+, 음성 인식(빅스비)**, SmartThings 허브 |
 | 인증·생산 | KC HE07020-24167 · R-R-SEC-WD80H27, **2026년 3월 출시**, 한국 생산 |
+
+표의 '없는 것'에 적은 **SmartThings 허브**는 제품에 허브 기능이 없다는 뜻입니다. 스마트싱스 앱으로 원격 제어하는 것과, 허브가 Zigbee·Thread 기기를 받아 주는 것은 다릅니다. 차이는 [스마트홈 허브와 Zigbee·Thread·Matter 가이드](/articles/smart-home-hub-zigbee-thread-matter-guide)에 정리했습니다.
 
 숫자 중에서 생활에 닿는 것은 세 가지입니다.
 
