@@ -8,7 +8,7 @@ short_title: |
   96Gbps 2.2는 아직
 excerpt: "화면은 4K 120Hz라고 하는데 신호가 60Hz로 떨어지는 이유는 대개 네 곳 중 하나입니다. HDMI 포트 번호, 케이블 등급(Ultra High Speed 48Gbps), 사운드바·리시버 같은 중간 기기, TV의 입력 신호 설정입니다. 버전별 대역폭과 포맷별 필요 대역폭(4K 120Hz 10bit는 약 40Gbps), 인증 라벨을 확인하는 방법, HDMI 2.2·Ultra96(96Gbps)을 지금 살 필요가 있는지를 HDMI Licensing Administrator 공식 자료와 플레이스테이션 지원 안내로 정리했습니다. 제휴 링크 없는 가이드입니다."
 date: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-20
 thumb: assets/images/thumb-hdmi-4k120.png
 thumb_alt: "4K 120Hz가 안 될 때 — HDMI 케이블과 포트 확인 순서 (픽얼리 구매 가이드)"
 og: assets/og/og-hdmi-4k120.png
@@ -149,7 +149,7 @@ HDMI 2.1은 기능이 많은 규격이라, 제품마다 지원 범위가 다릅�
 - **ALLM**(자동 저지연 모드)은 2.1이 아닌 기기도 지원합니다.
 - **eARC**는 오디오 포트 한 곳에만 붙는 경우가 많습니다.
 
-그래서 스펙 표에서 'HDMI 2.1'만 보고 결정하지 말고, 4K 120Hz·VRR·ALLM·eARC 중 **내가 쓸 기능이 어느 포트에 있는지**를 확인해야 합니다. 모니터의 주사율이 HDMI로 안 나오는 경우도 같은 이유입니다. 144Hz 휴대용 모니터의 조건은 [제우스랩 P16K](/articles/zeuslap-p16k-portable-monitor) 글에서, 60Hz 화면의 한계는 [삼성 M7](/articles/samsung-m7-32-moving-stand) 글에서 확인했습니다.
+그래서 스펙 표에서 'HDMI 2.1'만 보고 결정하지 말고, 4K 120Hz·VRR·ALLM·eARC 중 **내가 쓸 기능이 어느 포트에 있는지**를 확인해야 합니다. 모니터의 주사율이 HDMI로 안 나오는 경우도 같은 이유입니다. 144Hz 휴대용 모니터의 조건은 [제우스랩 P16K](/articles/zeuslap-p16k-portable-monitor) 글에서, 60Hz 화면의 한계는 [삼성 M7](/articles/samsung-m7-32-moving-stand) 글에서 확인했습니다. 모니터 스펙 표에서 패널·응답속도·HDR·대역폭을 읽는 순서는 [모니터 고르는 법 — IPS·VA·OLED 패널과 주사율·응답속도·HDR 읽기](/articles/monitor-panel-buying-guide)에 정리했습니다.
 
 ## 9. 자주 묻는 질문
 

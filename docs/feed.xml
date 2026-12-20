@@ -6,7 +6,23 @@
     <description>쿠팡·알리에서 진짜 쓸 만한 것만 골라, 사기 전에 알아야 할 것부터 정리하는 얼리어답터 리뷰 연구소.</description>
     <language>ko</language>
     <atom:link href="https://pickearly.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 19 Dec 2026 10:17:07 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 10:07:21 +0900</lastBuildDate>
+    <item>
+      <title>모니터 고르는 법 — IPS·VA·OLED 패널과 주사율·응답속도·HDR 읽기</title>
+      <link>https://pickearly.com/articles/monitor-panel-buying-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/monitor-panel-buying-guide</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>스펙 표의 &#x27;1ms&#x27;는 GtG일 수도 MPRT일 수도 있고, &#x27;HDR10&#x27;은 인증 등급이 아닌 색 형식입니다. IPS·VA·TN·OLED 패널의 강점과 약점, 60Hz(16.7ms)에서 144Hz(6.9ms)·240Hz(4.2ms)까지 프레임 시간, 27인치 FHD 81.6 PPI·QHD 108.8 PPI·UHD 163.2 PPI 계산, VESA DisplayHDR 400~1400·True Black 기준, DisplayPort 1.4(25.92Gbps)·2.1(77.37Gbps)과 HDMI 2.1(48Gbps) 대역폭, USB-C PD 65~90W·VESA 마운트까지 정리했습니다. 제휴 링크 없는 가이드입니다.</description>
+    </item>
+    <item>
+      <title>타이어 교체 시기와 표시 읽기 — 마모한계 1.6mm·생산연도·공기압</title>
+      <link>https://pickearly.com/articles/tire-replacement-tread-dot-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/tire-replacement-tread-dot-guide</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>타이어 홈 1.6mm는 법적 마모한계이지 &#x27;아직 괜찮다&#x27;는 뜻이 아닙니다. TS한국교통안전공단 시험에서 빗길 시속 100km 제동거리는 홈 7.0mm 53m에서 1.6mm 91m(+38m)로 늘었고, 한국타이어는 3mm에서 여유 있게 교체하기를 제안합니다. 205/55R16 91V 표시(단면 폭·편평비·하중지수 615kg·속도기호 240km/h), DOT 끝 네 자리 생산연도(3525=2025년 35주), 미쉐린·콘티넨탈의 5년 점검·10년 교체 권고, 기온 10℃마다 0.07~0.14bar 감소와 공기압 점검법, 7℃ 이하 겨울용 타이어(눈길 40km/h 18.49m vs 37.84m)와 위치 교환 주기를 정리했습니다. 제휴 링크 없는 가이드입니다.</description>
+    </item>
     <item>
       <title>블랙박스·홈캠 microSD 고르는 법 — 속도 등급·내구성·용량 계산</title>
       <link>https://pickearly.com/articles/dashcam-microsd-speed-endurance-guide</link>
