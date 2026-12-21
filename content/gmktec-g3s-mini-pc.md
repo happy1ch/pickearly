@@ -8,7 +8,7 @@ short_title: |-
   미니PC
 excerpt: "GMKtec G3S(인텔 N95·8GB·128GB SSD)가 알리에서 259,114원 → 204,271원(21%)입니다. 6,000원 쿠폰을 쓰면 198,271원, 8GB/256GB는 215,091원입니다. 같은 브랜드 G3 Plus의 217,200원은 램·SSD·OS가 빠진 베어본이라 실제 구성은 321,600원입니다. 5,000+ 판매·4.8점(459건)이지만 KC 인증 표기가 없고 EU 플러그이며, 게임·4K 편집에는 못 씁니다."
 date: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-21
 thumb: assets/images/thumb-g3s-minipc.png
 thumb_alt: "20만 원 미니PC — GMKtec G3S N95 8GB"
 og: assets/og/og-g3s-minipc.png
@@ -206,7 +206,7 @@ draft: false
 
 👉 **[알리에서 실제 가격 보기 — 204,271원](https://s.click.aliexpress.com/e/_c36Cgagl)** · GMKtec G3S · N95 · 8GB/128GB · 무료배송 · 12/13~17 도착
 
-이 제품의 인증·통관 조건을 확인하는 순서는 [알리 전자제품 KC 인증 조회와 미끼 옵션·관부가세 계산](/articles/kc-cert-check-overseas-electronics)에 정리해 두었습니다.
+이 제품의 인증·통관 조건을 확인하는 순서는 [알리 전자제품 KC 인증 조회와 미끼 옵션·관부가세 계산](/articles/kc-cert-check-overseas-electronics)에 정리해 두었습니다. 이 본체와 함께 놓을 키보드의 축·핫스왑·폴링레이트는 [기계식 키보드 스위치 고르는 법 — 적축·갈축·청축·은축과 핫스왑](/articles/mechanical-keyboard-switch-guide)에서 확인하십시오.
 
 ## 참고 자료 (2026년 12월 8일 확인)
 

@@ -6,7 +6,23 @@
     <description>쿠팡·알리에서 진짜 쓸 만한 것만 골라, 사기 전에 알아야 할 것부터 정리하는 얼리어답터 리뷰 연구소.</description>
     <language>ko</language>
     <atom:link href="https://pickearly.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 20 Dec 2026 10:07:21 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:20:07 +0900</lastBuildDate>
+    <item>
+      <title>스마트폰·노트북 배터리 수명 — 80% 충전과 500·1,000 사이클</title>
+      <link>https://pickearly.com/articles/battery-80-charge-cycle-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/battery-80-charge-cycle-guide</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>애플은 아이폰 15 이후 모델에 1,000회 완전 충전 사이클에서 80% 용량 유지를, 14 이전 모델에는 500회 기준을 둡니다. 100% 완충을 오래 유지하면 왜 빨리 닳는지(4.20V 300~500회 → 4.06V 600~1,000회), 아이폰 15 이후의 80~100% 충전 한도와 갤럭시 배터리 보호·노트북 제조사 설정(60~85%), 16~22℃ 적정 온도와 35℃ 경고, 보관·교체 기준까지 공식 자료로 정리했습니다. 제휴 링크 없는 가이드입니다.</description>
+    </item>
+    <item>
+      <title>기계식 키보드 스위치 고르는 법 — 적축·갈축·청축·은축과 핫스왑</title>
+      <link>https://pickearly.com/articles/mechanical-keyboard-switch-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/mechanical-keyboard-switch-guide</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>체리 MX 공식 스펙으로 보면 적축(Red)은 45cN·2.0mm, 갈축(Brown)은 55cN, 청축(Blue)은 60cN·2.2mm, 흑축(Black)은 60cN입니다. 은축(Speed)은 1.2mm에서 눌려 최대 40% 빠르고, 2023년 MX2A는 공장 윤활·배럴 스프링으로 1억 회를 보증합니다. 핫스왑 3핀·5핀 구분, 폴링레이트 1,000Hz(1ms)·8,000Hz(0.125ms), 홀 이펙트 0.1mm 조절, 1억 회를 입력량으로 환산한 연수를 정리했습니다. 제휴 링크 없는 가이드입니다.</description>
+    </item>
     <item>
       <title>모니터 고르는 법 — IPS·VA·OLED 패널과 주사율·응답속도·HDR 읽기</title>
       <link>https://pickearly.com/articles/monitor-panel-buying-guide</link>

@@ -8,7 +8,7 @@ short_title: |
   주사율·HDR 표시까지
 excerpt: "스펙 표의 '1ms'는 GtG일 수도 MPRT일 수도 있고, 'HDR10'은 인증 등급이 아닌 색 형식입니다. IPS·VA·TN·OLED 패널의 강점과 약점, 60Hz(16.7ms)에서 144Hz(6.9ms)·240Hz(4.2ms)까지 프레임 시간, 27인치 FHD 81.6 PPI·QHD 108.8 PPI·UHD 163.2 PPI 계산, VESA DisplayHDR 400~1400·True Black 기준, DisplayPort 1.4(25.92Gbps)·2.1(77.37Gbps)과 HDMI 2.1(48Gbps) 대역폭, USB-C PD 65~90W·VESA 마운트까지 정리했습니다. 제휴 링크 없는 가이드입니다."
 date: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 thumb: assets/images/thumb-monitor-panel.png
 thumb_alt: "모니터 고르는 법 — IPS·VA·OLED 패널과 주사율·응답속도·HDR 읽기 (픽얼리 구매 가이드)"
 og: assets/og/og-monitor-panel.png
@@ -248,7 +248,7 @@ LG전자 FAQ는 "노트북의 USB-C 포트가 **영상 출력(디스플레이포
 9. 노트북과 USB-C 한 케이블로 쓸 거라면 **PD 출력(65W·90W)** 과 케이블 포함 여부를 확인했다.
 10. 모니터 암·벽걸이를 쓸 거라면 **VESA 패턴(75×75·100×100)과 무게(스탠드 제외)** 를 확인했다.
 
-해외직구라면 KC 인증·관부가세를 함께 확인하십시오. [알리 전자제품 KC 인증 조회](/articles/kc-cert-check-overseas-electronics)에 조회 순서를 정리해 두었고, 케이블은 [HDMI 케이블과 포트 확인 순서](/articles/hdmi-cable-4k120-guide)를 이어서 보면 됩니다.
+해외직구라면 KC 인증·관부가세를 함께 확인하십시오. [알리 전자제품 KC 인증 조회](/articles/kc-cert-check-overseas-electronics)에 조회 순서를 정리해 두었고, 케이블은 [HDMI 케이블과 포트 확인 순서](/articles/hdmi-cable-4k120-guide)를 이어서 보면 됩니다. 모니터와 함께 놓을 키보드의 축(적·갈·청·은축)과 핫스왑 3핀·5핀은 [기계식 키보드 스위치 고르는 법 — 적축·갈축·청축·은축과 핫스왑](/articles/mechanical-keyboard-switch-guide)에 정리했습니다.
 
 ## 9. 자주 묻는 질문
 
