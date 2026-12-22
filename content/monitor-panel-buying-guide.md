@@ -8,7 +8,7 @@ short_title: |
   주사율·HDR 표시까지
 excerpt: "스펙 표의 '1ms'는 GtG일 수도 MPRT일 수도 있고, 'HDR10'은 인증 등급이 아닌 색 형식입니다. IPS·VA·TN·OLED 패널의 강점과 약점, 60Hz(16.7ms)에서 144Hz(6.9ms)·240Hz(4.2ms)까지 프레임 시간, 27인치 FHD 81.6 PPI·QHD 108.8 PPI·UHD 163.2 PPI 계산, VESA DisplayHDR 400~1400·True Black 기준, DisplayPort 1.4(25.92Gbps)·2.1(77.37Gbps)과 HDMI 2.1(48Gbps) 대역폭, USB-C PD 65~90W·VESA 마운트까지 정리했습니다. 제휴 링크 없는 가이드입니다."
 date: 2026-12-20
-updated: 2026-12-21
+updated: 2026-12-22
 thumb: assets/images/thumb-monitor-panel.png
 thumb_alt: "모니터 고르는 법 — IPS·VA·OLED 패널과 주사율·응답속도·HDR 읽기 (픽얼리 구매 가이드)"
 og: assets/og/og-monitor-panel.png
@@ -143,7 +143,7 @@ VRR은 그래픽카드가 내는 프레임률에 맞춰 모니터의 주사율�
 
 ### 16:9, 16:10, 21:9
 
-- **16:9** — 가장 흔한 비율. 영상·게임에 맞습니다.
+- **16:9** — 가장 흔한 비율. 영상·게임에 맞습니다. TV의 크기·시청 거리와 4K 픽셀 한계는 [TV 크기와 시청 거리 가이드](/articles/tv-size-viewing-distance-guide)에 정리했습니다.
 - **16:10** — 세로가 조금 더 길어 문서·웹서핑에 유리합니다. 16인치 2560×1600(WQXGA)은 이 비율입니다. 픽얼리가 확인한 [LG 그램 AI 16](/articles/lg-gram-ai-16-16zb90s)은 16형 2560×1600 IPS 안티글레어 350nit 화면이고, [제우스랩 P16K](/articles/zeuslap-p16k-portable-monitor)도 16인치 2560×1600 144Hz IPS입니다.
 - **21:9** — 34인치 UWQHD(3440×1440)처럼 옆으로 긴 비율. 문서 두 개를 나란히 두기 좋지만, 144Hz 이상을 쓰려면 대역폭을 더 확인해야 합니다.
 

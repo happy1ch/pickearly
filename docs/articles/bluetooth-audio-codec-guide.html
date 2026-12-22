@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블루투스 코덱 — SBC·AAC·aptX·LDAC와 LE Audio 차이 — 픽얼리 PickEarly</title>
+<meta name="description" content="블루투스 이어폰의 음질은 드라이버만이 아니라 코덱이 정합니다. A2DP 의무 코덱 SBC(44.1kHz 328kbps·48kHz 345kbps)부터 아이폰의 AAC, aptX(48kHz 384kbps)·aptX HD(576kbps)·aptX Adaptive(276~420kbps), 소니 LDAC(최대 990kbps), LC3 기반 LE Audio(16~320kbps)까지 공식 수치로 비교했습니다. 안드로이드 개발자 옵션에서 코덱을 바꾸는 법, 아이폰에 LDAC이 없는 이유, CD 1,411kbps·96/24 4,608kbps와 블루투스 약 1Mbps 한계 계산, 끊길 때 점검 순서까지 정리한 제휴 링크 없는 가이드입니다.">
+<meta name="author" content="픽얼리 편집부">
+<meta name="naver-site-verification" content="62c134f9f35274486d6aafe568e36546e251930f">
+<link rel="canonical" href="https://pickearly.com/articles/bluetooth-audio-codec-guide">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6511220223492127" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CYHNJCFCG5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-CYHNJCFCG5');
+</script>
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zlhow5e2j4");
+</script>
+<meta name="theme-color" content="#15171b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="픽얼리 PickEarly">
+<meta property="og:title" content="블루투스 코덱 — SBC·AAC·aptX·LDAC와 LE Audio 차이 — 픽얼리 PickEarly">
+<meta property="og:description" content="블루투스 이어폰의 음질은 드라이버만이 아니라 코덱이 정합니다. A2DP 의무 코덱 SBC(44.1kHz 328kbps·48kHz 345kbps)부터 아이폰의 AAC, aptX(48kHz 384kbps)·aptX HD(576kbps)·aptX Adaptive(276~420kbps), 소니 LDAC(최대 990kbps), LC3 기반 LE Audio(16~320kbps)까지 공식 수치로 비교했습니다. 안드로이드 개발자 옵션에서 코덱을 바꾸는 법, 아이폰에 LDAC이 없는 이유, CD 1,411kbps·96/24 4,608kbps와 블루투스 약 1Mbps 한계 계산, 끊길 때 점검 순서까지 정리한 제휴 링크 없는 가이드입니다.">
+<meta property="og:url" content="https://pickearly.com/articles/bluetooth-audio-codec-guide">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://pickearly.com/assets/og/og-bt-codec.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PickEarly 픽얼리">
+<meta name="twitter:image" content="https://pickearly.com/assets/og/og-bt-codec.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="블루투스 코덱 — SBC·AAC·aptX·LDAC와 LE Audio 차이 — 픽얼리 PickEarly">
+<meta name="twitter:description" content="블루투스 이어폰의 음질은 드라이버만이 아니라 코덱이 정합니다. A2DP 의무 코덱 SBC(44.1kHz 328kbps·48kHz 345kbps)부터 아이폰의 AAC, aptX(48kHz 384kbps)·aptX HD(576kbps)·aptX Adaptive(276~420kbps), 소니 LDAC(최대 990kbps), LC3 기반 LE Audio(16~320kbps)까지 공식 수치로 비교했습니다. 안드로이드 개발자 옵션에서 코덱을 바꾸는 법, 아이폰에 LDAC이 없는 이유, CD 1,411kbps·96/24 4,608kbps와 블루투스 약 1Mbps 한계 계산, 끊길 때 점검 순서까지 정리한 제휴 링크 없는 가이드입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="픽얼리 PickEarly" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css?v=20261211">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "블루투스 코덱 — SBC·AAC·aptX·LDAC와 LE Audio 차이", "description": "블루투스 이어폰의 음질은 드라이버만이 아니라 코덱이 정합니다. A2DP 의무 코덱 SBC(44.1kHz 328kbps·48kHz 345kbps)부터 아이폰의 AAC, aptX(48kHz 384kbps)·aptX HD(576kbps)·aptX Adaptive(276~420kbps), 소니 LDAC(최대 990kbps), LC3 기반 LE Audio(16~320kbps)까지 공식 수치로 비교했습니다. 안드로이드 개발자 옵션에서 코덱을 바꾸는 법, 아이폰에 LDAC이 없는 이유, CD 1,411kbps·96/24 4,608kbps와 블루투스 약 1Mbps 한계 계산, 끊길 때 점검 순서까지 정리한 제휴 링크 없는 가이드입니다.", "inLanguage": "ko", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "픽얼리 편집부"}, "publisher": {"@type": "Organization", "name": "픽얼리 PickEarly"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://pickearly.com/articles/bluetooth-audio-codec-guide"}, "image": "https://pickearly.com/assets/og/og-bt-codec.png", "articleSection": "구매 가이드", "keywords": "블루투스 코덱, LDAC, AAC, aptX, LE Audio LC3, SBC, 아이폰 블루투스 코덱, 블루투스 오디오 코덱 설정, 개발자 옵션, 무선 이어폰 음질, 구매 가이드", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://pickearly.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 기사", "item": "https://pickearly.com/articles"}, {"@type": "ListItem", "position": 3, "name": "블루투스 코덱 — SBC·AAC·aptX·LDAC와 LE Audio 차이", "item": "https://pickearly.com/articles/bluetooth-audio-codec-guide"}]}</script>
+</head>
+<body class="page-article">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="픽얼리 홈">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3 23h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 24.2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M7.6 17.6A9.6 9.6 0 0 1 24.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="16" cy="9.4" r="2.5" fill="currentColor"/>
+</svg>
+      <span class="brand-text">
+        <span class="brand-name">Pick<span class="thin">Early</span></span>
+        <span class="brand-sub">얼리어답터 연구소</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../">홈</a><a href="../articles" aria-current="page">전체 기사</a><a href="../about">연구소 소개</a>
+    </nav>
+    <a class="header-cta" href="../#lab">연구소 원칙 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+
+<div class="progress" data-progress></div>
+<article>
+  <header class="article-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="위치">
+        <a href="../">홈</a><span class="sl">/</span>
+        <a href="../articles">구매 가이드</a><span class="sl">/</span>
+        <span>2026.12.22</span>
+      </nav>
+      <span class="badge cat-guide">픽얼리 · 구매 가이드</span>
+      <h1 class="article-title">블루투스 코덱 — SBC·AAC·aptX·LDAC와 LE Audio 차이</h1>
+      <p class="article-lede">블루투스 이어폰의 음질은 드라이버만이 아니라 코덱이 정합니다. A2DP 의무 코덱 SBC(44.1kHz 328kbps·48kHz 345kbps)부터 아이폰의 AAC, aptX(48kHz 384kbps)·aptX HD(576kbps)·aptX Adaptive(276~420kbps), 소니 LDAC(최대 990kbps), LC3 기반 LE Audio(16~320kbps)까지 공식 수치로 비교했습니다. 안드로이드 개발자 옵션에서 코덱을 바꾸는 법, 아이폰에 LDAC이 없는 이유, CD 1,411kbps·96/24 4,608kbps와 블루투스 약 1Mbps 한계 계산, 끊길 때 점검 순서까지 정리한 제휴 링크 없는 가이드입니다.</p>
+      <div class="article-meta">
+        <span class="author"><span class="author-chip">PE</span>픽얼리 편집부</span>
+        <span class="sep">·</span>
+        <span>2026.12.22 발행</span>
+        <span class="sep">·</span>
+        <span>읽는 시간 30분</span>
+      </div>
+      
+      <div class="notice notice--info">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1" fill="currentColor"/></svg>
+        <span><b>정보 안내</b> · 이 글은 제휴 링크도 구매 버튼도 없는 정보성 가이드입니다. 기준일은 2026년 12월 22일이고, Bluetooth SIG의 A2DP 1.4.1·LC3 명세와 LC3 백서, Apple Support(2026-09-29), Sony LDAC 공식 안내, Qualcomm aptX 공식 페이지, 삼성전자 SSC 안내, Android Developers(Android 13 기능)를 확인해 정리했습니다. 코덱 지원과 설정 화면 이름은 기기·소프트웨어 버전에 따라 다를 수 있습니다.</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <div>
+      <aside class="takeaways" aria-label="이 글에서 먼저 확인할 세 가지">
+        <p class="tk-head">이 글에서 먼저 확인할 세 가지</p>
+        <ol><li>블루투스 오디오(A2DP)가 의무로 정한 코덱은 <b>SBC 하나</b>입니다. SBC는 44.1kHz 328kbps·48kHz 345kbps(스테레오 상한 512kbps)이고, AAC·aptX·LDAC은 폰과 이어폰이 <b>함께 지원할 때만</b> 쓰입니다.</li>
+<li>아이폰은 <b>AAC와 SBC만</b> 쓰고 설정에서 코덱을 바꿀 수 없습니다. 애플은 에어팟이 Apple AAC 블루투스 코덱을 쓴다고 밝힙니다. LDAC(최대 990kbps)·aptX 계열은 안드로이드폰의 개발자 옵션에서 고릅니다.</li>
+<li>코덱 숫자가 높다고 무손실은 아닙니다. CD 원본은 <b>1,411kbps</b>, 96kHz/24bit는 <b>4,608kbps</b>인데 블루투스 한계는 약 1Mbps(LDAC 990kbps)입니다. 연결 안정성·음원·이어폰 성능이 함께 음질을 정합니다.</li></ol>
+      </aside>
+      <details class="mobile-toc">
+  <summary>목차 · 10개 장 <span aria-hidden="true">▾</span></summary>
+  <ol><li><a href="#sec-1" data-toc-link>1. 한눈에 — 코덱 비교표</a></li>
+<li><a href="#sec-2" data-toc-link>2. 코덱은 어디에 끼어 있나 — 소리 경로와 A2DP</a></li>
+<li><a href="#sec-3" data-toc-link>3. 코덱별로 무엇이 다른가</a></li>
+<li><a href="#sec-4" data-toc-link>4. 블루투스는 왜 무손실이 안 되나 — 대역폭 계산</a></li>
+<li><a href="#sec-5" data-toc-link>5. 내 폰에서 코덱 확인과 변경</a></li>
+<li><a href="#sec-6" data-toc-link>6. 코덱 숫자가 높으면 무조건 좋은가</a></li>
+<li><a href="#sec-7" data-toc-link>7. 끊김·지연이 생기면 — 점검 순서</a></li>
+<li><a href="#sec-8" data-toc-link>8. 스펙 표에서 볼 것 — 이어폰 고르기 체크리스트</a></li>
+<li><a href="#sec-9" data-toc-link>9. 자주 묻는 질문</a></li>
+<li><a href="#sec-10" data-toc-link>10. 참고 자료 (2026년 12월 22일 확인)</a></li></ol>
+</details>
+      <div class="prose">
+<p class="dateline"><em>기준일 2026년 12월 22일. Bluetooth SIG(A2DP 1.4.1·LC3), Apple Support, Sony LDAC, Qualcomm aptX, 삼성전자, Android Developers의 공식 자료를 확인해 정리했습니다. 픽얼리 계산값은 그 계산임을 본문에 밝혔습니다. 이 글에는 제휴 링크가 없습니다.</em></p>
+<p>5만 원짜리 LDAC 이어폰을 샀는데 아이폰에 붙이니 소리가 그대로인 것 같습니다. 흔히 있는 일이고, 이어폰 고장도 아닙니다. <strong>아이폰은 LDAC을 지원하지 않아 AAC로 연결</strong>되기 때문입니다. 반대로 안드로이드폰에서 LDAC을 켜 두지 않아 SBC로 듣는 경우도 많습니다.</p>
+<p>코덱(Codec)은 음원을 블루투스로 보내기 전에 <strong>압축(인코딩)</strong> 하고 이어폰에서 <strong>풀어내는(디코딩)</strong> 방식입니다. 같은 이어폰도 코덱이 바뀌면 전송량이 3배까지 차이 납니다. 이 글은 세 가지를 정리합니다. ① 코덱마다 무엇이 얼마나 다른지, ② 내 폰에서 코덱을 어떻게 확인·변경하는지, ③ 코덱이 높으면 정말 음질이 좋아지는지. LDAC이 들어간 <a href="/articles/edifier-evobuds-ai-translator">에디파이어 EvoBuds</a>나 <a href="/articles/airpods-pro-3-mfhp4kha">에어팟 프로 3</a> 같은 실제 제품의 스펙을 읽는 기준으로도 쓰면 됩니다.</p>
+<figure><img src="../assets/images/bt-fig-bitrate.png" alt="블루투스 코덱별 최대 전송량 — SBC 328~345에서 LDAC 990·aptX Lossless 1,000까지 (도해 = 픽얼리)" loading="lazy"><figcaption>블루투스 코덱별 최대 전송량 — SBC 328~345에서 LDAC 990·aptX Lossless 1,000까지 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-1">1. 한눈에 — 코덱 비교표</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>코덱</th>
+<th>최대 전송량</th>
+<th>해상도·특징</th>
+<th>주로 쓰는 곳</th>
+</tr></thead><tbody>
+<tr><td><strong>SBC</strong></td><td>328kbps(44.1kHz) · 345kbps(48kHz), 스테레오 상한 512kbps</td><td>48kHz/16bit</td><td>A2DP 의무 — 모든 기기</td></tr>
+<tr><td><strong>AAC</strong></td><td>구현에 따라 다름 (애플 iTunes Plus 256kbps AAC)</td><td>44.1/48kHz</td><td>iPhone·AirPods, 안드로이드도 지원</td></tr>
+<tr><td><strong>LC3</strong> (LE Audio)</td><td>16~320kbps(10ms) · 426.7kbps(7.5ms)</td><td>8~48kHz, 16/24/32bit</td><td>LE Audio 기기, Android 13+</td></tr>
+<tr><td><strong>aptX</strong></td><td>384kbps(48kHz) · 352kbps(44.1kHz)</td><td>16bit</td><td>aptX 라이선스 기기</td></tr>
+<tr><td><strong>aptX Adaptive</strong></td><td>276~420kbps 가변</td><td>24bit, 지연 약 50~80ms</td><td>Snapdragon Sound 계열</td></tr>
+<tr><td><strong>SSC</strong> (삼성)</td><td>88~512kbps 가변</td><td>SSC-UHQ 24bit/96kHz</td><td>Galaxy폰 + Galaxy Buds</td></tr>
+<tr><td><strong>aptX HD</strong></td><td>576kbps(48kHz) · 529kbps(44.1kHz)</td><td>24bit/48kHz</td><td>aptX HD 기기</td></tr>
+<tr><td><strong>LDAC</strong> (소니)</td><td>330 / 660 / 990kbps</td><td>96kHz/24bit</td><td>소니·안드로이드</td></tr>
+<tr><td><strong>aptX Lossless</strong></td><td>~1Mbps</td><td>16bit/44.1kHz CD 무손실</td><td>Snapdragon Sound 계열</td></tr>
+</tbody></table></div>
+<p>표의 숫자는 <strong>같은 조건의 시험이 아닙니다</strong>. SBC는 A2DP가 정한 규격의 권장 설정과 상한, LDAC은 최고 전송량(주변 전파에 따라 자동으로 330/660/990kbps를 오갑니다), AAC는 구현마다 다른 값입니다. 그러니 '어느 코덱이 몇 배 좋다'가 아니라 <strong>어느 쪽이 더 많은 데이터를 보낼 수 있고, 내 기기 조합에서 켜지는가</strong>로 읽으십시오.</p>
+<h2 id="sec-2">2. 코덱은 어디에 끼어 있나 — 소리 경로와 A2DP</h2>
+<p>음원은 폰에서 코덱으로 압축돼 블루투스를 지나 이어폰에서 풀리고, 드라이버로 나옵니다. 이때 폰과 이어폰이 연결되는 규격이 <strong>A2DP(Advanced Audio Distribution Profile)</strong> 입니다.</p>
+<p>Bluetooth SIG의 A2DP 1.4.1(2025년 6월 30일 채택)은 코덱 지원을 이렇게 나눕니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>구분</th>
+<th>코덱</th>
+<th>의미</th>
+</tr></thead><tbody>
+<tr><td>의무(M)</td><td><strong>SBC</strong></td><td>모든 A2DP 기기가 인코더·디코더를 가져야 함</td></tr>
+<tr><td>선택(O)</td><td>MPEG-1,2 Audio · <strong>MPEG-2,4 AAC</strong> · ATRAC · MPEG-D USAC</td><td>양쪽이 지원하면 쓸 수 있음</td></tr>
+<tr><td>제조사 규격</td><td>aptX·LDAC·SSC 등</td><td>Vendor Specific A2DP 또는 별도 규격</td></tr>
+</tbody></table></div>
+<p>즉 아무리 좋은 이어폰이라도 <strong>폰이 같은 코덱을 지원하지 않으면 한 단계 아래(대개 AAC 또는 SBC)로 내려갑니다</strong>. '폰이 되는데 이어폰이 안 됨' 또는 그 반대의 경우가 생기는 이유입니다.</p>
+<figure><img src="../assets/images/bt-fig-route.png" alt="코덱은 폰과 이어폰이 둘 다 지원해야 켜집니다 — SBC 의무와 자동 협상 (도해 = 픽얼리)" loading="lazy"><figcaption>코덱은 폰과 이어폰이 둘 다 지원해야 켜집니다 — SBC 의무와 자동 협상 (도해 = 픽얼리)</figcaption></figure>
+<p>예를 들어 이렇게 갈립니다.</p>
+<ul><li><strong>iPhone + LDAC 이어폰</strong> → AAC. 아이폰에 LDAC·aptX가 없기 때문입니다.</li>
+<li><strong>Galaxy폰 + Galaxy Buds</strong> → SSC / SSC-UHQ. 삼성 기기끼리만 쓰는 코덱입니다.</li>
+<li><strong>안드로이드폰 + LDAC 이어폰</strong> → LDAC. 단, 폰·이어폰 모두 LDAC을 지원하고 설정에서 켜져 있어야 합니다.</li></ul>
+<h2 id="sec-3">3. 코덱별로 무엇이 다른가</h2>
+<h3>3-1. SBC — '일단 연결된다'의 기준</h3>
+<p>SBC는 A2DP의 의무 코덱으로, 모든 블루투스 오디오 기기에 들어 있습니다. A2DP 1.4.1이 권장하는 High Quality 설정은 <strong>44.1kHz 조인트 스테레오 328kbps, 48kHz 345kbps</strong>이고, 프로필의 상한은 스테레오 512kbps·모노 320kbps입니다. 48kHz/16bit까지 다루지만 구현이 단순해 고음의 결이 뭉개지기 쉽습니다. "연결은 되는데 소리가 밋밋하다"면 가장 먼저 의심할 자리입니다.</p>
+<h3>3-2. AAC — 아이폰의 기본값</h3>
+<p>AAC는 A2DP에서 선택 코덱(MPEG-2 AAC LC는 필수)이고, 애플 기기와 에어팟이 쓰는 코덱입니다. 애플은 지원 문서에서 "에어팟은 Apple AAC 블루투스 코덱을 사용하지만, 블루투스 연결은 무손실이 아니다"라고 밝힙니다. 애플이 파는 음원(iTunes Plus)은 <strong>256kbps AAC</strong>입니다.</p>
+<p>아이폰은 설정에 코덱을 고르는 항목이 없고 <strong>AAC와 SBC만</strong> 씁니다. 그래서 LDAC 이어폰을 아이폰에 붙여도 AAC로 동작합니다. (What Hi-Fi·SoundGuys도 아이폰은 AAC·SBC이며 사용자가 바꿀 수 없다고 정리합니다.)</p>
+<h3>3-3. aptX — 퀄컴 계열 네 가지</h3>
+<p>퀄컴 공식 페이지(aptx.com) 기준으로 aptX 계열은 이렇게 나뉩니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>코덱</th>
+<th>비트레이트</th>
+<th>비트 깊이·샘플링</th>
+<th>메모</th>
+</tr></thead><tbody>
+<tr><td>aptX</td><td>384kbps(48kHz) · 352kbps(44.1kHz)</td><td>16bit</td><td>기본형</td></tr>
+<tr><td>aptX HD</td><td>576kbps(48kHz) · 529kbps(44.1kHz)</td><td>24bit/48kHz</td><td>고음질형</td></tr>
+<tr><td>aptX Adaptive</td><td>276~420kbps 가변</td><td>24bit</td><td>지연 약 50~80ms, 게임·영상용</td></tr>
+<tr><td>aptX Lossless</td><td>~1Mbps</td><td>16bit/44.1kHz</td><td>CD 무손실(bit-for-bit exact), Snapdragon Sound</td></tr>
+</tbody></table></div>
+<p>aptX Adaptive는 주변 전파 상황과 콘텐츠에 따라 비트레이트를 조절하고, 제품 브리프에는 시스템 지연이 약 50~80ms로 적혀 있습니다. aptX Lossless는 2021년 8월 퀄컴 발표 기준 <strong>CD(16bit/44.1kHz) 무손실</strong>을 Bluetooth High Speed Link와 함께 ~1Mbps로 보내는 기능입니다. 다만 폰과 이어폰이 모두 Snapdragon Sound 계열이어야 합니다.</p>
+<h3>3-4. LDAC — 소니, 최대 990kbps</h3>
+<p>소니 LDAC 공식 사이트는 <strong>최대 990kbps, 최대 96kHz/24bit</strong>를 내세우며, SBC(328kbps·44.1kHz)보다 약 <strong>3배 많은 데이터</strong>를 보낸다고 설명합니다. 990kbps는 'Hi-Res Audio Wireless' 인증 요건이기도 합니다.</p>
+<p>전송 품질은 <strong>Best Effort</strong> 방식으로 주변 전파에 따라 <strong>330 / 660 / 990kbps</strong> 사이를 자동으로 오갑니다. 그래서 안드로이드 개발자 옵션에서 LDAC을 골랐더라도 실제로는 660이나 330kbps로 떨어져 있을 수 있습니다. 끊김이 잦으면 990에 집착하기보다 660·330이나 다른 코덱이 낫습니다.</p>
+<h3>3-5. LC3와 LE Audio — 블루투스의 다음 세대</h3>
+<p>지금까지의 블루투스 오디오는 'Classic Audio'(BR/EDR) 위에 있었고, <strong>LE Audio</strong>는 블루투스 저전력(Low Energy) 라디오 위에서 동작하는 새 오디오 구조입니다. 여기에 들어가는 코덱이 <strong>LC3</strong>입니다.</p>
+<ul><li>LC3 명세(v1.0, 2020-09-15) 기준 한 채널 비트레이트는 <strong>16~320kbps(10ms 프레임), 21.3~426.7kbps(7.5ms 프레임)</strong>, 샘플링은 8~48kHz, 비트 깊이는 16/24/32bit입니다.</li>
+<li>Bluetooth SIG는 "LC3가 <strong>SBC보다 50% 낮은 비트레이트에서도 음질이 더 낫다</strong>"는 청취 시험 결과를 소개합니다.</li>
+<li>LE Audio에는 <strong>Auracast(하나의 소스를 여러 이어폰·보청기로 방송)</strong>, <strong>Multi-Stream Audio</strong>, 보청기 지원이 더해집니다.</li>
+<li>Android는 <strong>Android 13부터 LE Audio를 시스템에 내장</strong>합니다(기기가 지원해야 함).</li></ul>
+<p>다만 LE Audio는 폰·이어폰이 모두 지원해야 하고, 제품에 따라 Classic Audio의 LDAC·aptX와 어느 쪽을 켤지 골라야 하는 경우도 있습니다. 'LC3 지원'이라는 문구만 보고 모든 기기에서 자동으로 켜진다고 기대하지는 마십시오.</p>
+<h3>3-6. SSC — 삼성 기기끼리의 코덱</h3>
+<p>삼성은 자체 코덱 <strong>Samsung Scalable Codec(SSC)</strong> 을 Galaxy폰과 Galaxy Buds에 넣었습니다. 삼성 공식 안내(2020년) 기준으로 주변 Wi-Fi 간섭을 살펴 <strong>88~512kbps</strong> 사이에서 비트레이트를 바꾸며, UHQ 오디오로 <strong>24bit/96kHz</strong>까지 보냅니다.</p>
+<p>Galaxy Buds3의 스펙 표에는 오디오 코덱이 <strong>AAC·SBC·SSC·SSC-UHQ</strong>로 적혀 있고, 2026년 Galaxy Buds4 안내에서는 SSC-UHQ(24bit/96kHz)가 <strong>One UI 6.1.1 이상의 해당 Galaxy 기종</strong>에서만 되고 기본은 꺼져 있으며 One UI 8.0부터는 폰 설정에서, 그 이전은 Galaxy Wearable 앱에서 켠다고 적습니다. 다른 제조사 폰에 붙이면 AAC로 동작합니다.</p>
+<h2 id="sec-4">4. 블루투스는 왜 무손실이 안 되나 — 대역폭 계산</h2>
+<p>소니 LDAC 안내문은 <strong>블루투스 전송 한계가 약 1Mbps</strong>라고 못 박습니다. 원본 음원은 그보다 훨씬 큽니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>음원</th>
+<th>계산</th>
+<th>비트레이트</th>
+</tr></thead><tbody>
+<tr><td>CD (44.1kHz/16bit, 2채널)</td><td>44,100 × 16 × 2</td><td><strong>1,411kbps</strong></td></tr>
+<tr><td>Hi-Res (96kHz/24bit, 2채널)</td><td>96,000 × 24 × 2</td><td><strong>4,608kbps</strong></td></tr>
+<tr><td>블루투스 한계 (소니 안내)</td><td>—</td><td><strong>약 1Mbps</strong></td></tr>
+<tr><td>LDAC 최고</td><td>—</td><td><strong>990kbps</strong></td></tr>
+</tbody></table></div>
+<p>4,608 ÷ 990 ≈ <strong>4.65</strong>입니다. LDAC 990kbps로도 96kHz/24bit 원본의 약 1/4.65만 보냅니다. 그래서 LDAC과 aptX HD는 '하이레조를 손실 압축으로 보내는' 코덱이고, 무손실 그 자체는 아닙니다. CD(1,411kbps)조차 SBC(345)나 LDAC(990)로는 원본 비트레이트에 못 미칩니다.</p>
+<p>애플도 지원 문서에서 "<strong>블루투스 연결은 무손실이 아니다</strong>"라고 적습니다. 무손실로 들으려면 유선이 필요하고, AirPods Max(USB-C)는 USB-C 케이블로 유선 무손실이 되며, AirPods Pro 3·AirPods 4는 Apple Vision Pro와의 독점 무선 프로토콜에서만 무손실입니다. ApTX Lossless(~1Mbps)가 유일하게 CD 무손실을 표방하지만, 위 표처럼 1Mbps 안팎을 요구해 Snapdragon Sound 조합이 필요합니다.</p>
+<figure><img src="../assets/images/bt-fig-lossless.png" alt="CD 1,411kbps와 96/24 4,608kbps, 블루투스 약 1Mbps 한계 (도해 = 픽얼리)" loading="lazy"><figcaption>CD 1,411kbps와 96/24 4,608kbps, 블루투스 약 1Mbps 한계 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-5">5. 내 폰에서 코덱 확인과 변경</h2>
+<h3>5-1. 안드로이드 — 개발자 옵션</h3>
+<p>안드로이드는 <strong>이어폰을 연결한 상태</strong>에서만 코덱을 고를 수 있고, 폰과 이어폰이 함께 지원하는 코덱만 활성화됩니다.</p>
+<ol><li>이어폰을 블루투스로 먼저 연결합니다.</li>
+<li><code>설정 &gt; Bluetooth &gt; 연결된 기기의 톱니바퀴</code>에서 <strong>HD 오디오</strong> 항목을 확인합니다(제조사에 따라 이름이 다르거나 없습니다).</li>
+<li><code>설정 &gt; 휴대전화 정보 &gt; 빌드 번호</code>를 <strong>7번 연속 탭</strong>해 개발자 옵션을 엽니다.</li>
+<li><code>개발자 옵션 &gt; Bluetooth 오디오 코덱</code>에서 SBC·AAC·aptX·aptX HD·LDAC·LC3 등 지원 목록 중 하나를 고릅니다.</li>
+<li>LDAC을 골랐다면 <code>Bluetooth 오디오 LDAC 코덱: 재생 품질</code>에서 <strong>330/660/990kbps 또는 최적(적응형)</strong> 을 고를 수 있습니다.</li></ol>
+<p>목록에 없거나 회색으로 비활성화된 코덱은 그 조합이 지원하지 않는 것입니다. 이어폰 전용 앱에서 HD 오디오·LDAC을 따로 켜야 하는 모델도 있습니다(예: 에디파이어는 앱의 HD 오디오 설정에서 켜고 다시 페어링하는 경우가 있다고 안내합니다).</p>
+<h3>5-2. 아이폰 — 고를 수 없습니다</h3>
+<p>아이폰에는 블루투스 코덱을 고르는 화면이 없습니다. 애플은 에어팟이 AAC를 쓰며 블루투스 연결은 무손실이 아니라고 밝힙니다. 제3자 이어폰도 iPhone에서는 AAC·SBC 중 자동으로 연결되고, LDAC 이어폰이라 해도 AAC로 동작합니다.</p>
+<h3>5-3. Galaxy + Galaxy Buds — SSC/UHQ</h3>
+<p>Galaxy폰과 Galaxy Buds를 쓰면 SSC가 쓰입니다. SSC-UHQ(24bit/96kHz)는 기본값이 꺼져 있고 <strong>One UI 8.0</strong>부터는 <code>설정 &gt; 연결 &gt; 연결된 Buds &gt; 음질과 효과 &gt; 고급 음질 옵션 &gt; UHQ 오디오</code>, 그 이전 버전은 <strong>Galaxy Wearable 앱</strong>에서 켭니다(2026년 3월 삼성 일본 안내 기준).</p>
+<figure><img src="../assets/images/bt-fig-settings.png" alt="아이폰은 코덱을 못 고르고, 안드로이드는 개발자 옵션에서 (도해 = 픽얼리)" loading="lazy"><figcaption>아이폰은 코덱을 못 고르고, 안드로이드는 개발자 옵션에서 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-6">6. 코덱 숫자가 높으면 무조건 좋은가</h2>
+<p>아닙니다. 코덱 하나만 바꿔도 좋아질 수 있지만, 실제 체감은 여러 조건이 겹칩니다.</p>
+<ol><li><strong>음원의 질.</strong> 애플뮤직 일반 스트리밍은 256kbps AAC, 유튜브 뮤직은 저용량 AAC 계열입니다. 원본이 그 수준이면 LDAC 990을 켜도 늘어나는 데이터는 없습니다. 무손실(ALAC·FLAC) 원본이 있어야 코덱 차이가 드러납니다.</li>
+<li><strong>전파 환경.</strong> LDAC 990kbps는 전파에 민감합니다. 실제로는 Best Effort가 330/660으로 내려가는 경우가 많습니다. 2.4GHz Wi-Fi와 전자레인지·무선 도킹이 같은 대역을 쓰니, 공유기 채널은 <a href="/articles/wifi-channel-router-placement-guide">와이파이 채널·공유기 위치 가이드</a>를 보고 확인하십시오.</li>
+<li><strong>이어폰의 완성도.</strong> 드라이버·디코더·튜닝·피팅이 큽니다. 퀄컴이 인용한 살포드대 시험(2018)은 "aptX Adaptive 420kbps와 24bit/96kHz 선형 오디오 사이에 통계적으로 유의미한 차이가 없었다"고 적습니다. 이는 퀄컴이 공개한 시험 결과이고, 역으로 말하면 <strong>코덱 숫자만으로 들리는 소리가 결정되지는 않는다</strong>는 뜻입니다.</li>
+<li><strong>지연과 배터리.</strong> 높은 비트레이트는 배터리를 더 쓰고, 게임·영상에서는 지연이 커질 수 있습니다. 영상 동기화가 필요하면 게임 모드·저지연 코덱(aptX Adaptive·LC3)을 봅니다.</li>
+<li><strong>연결 안정성.</strong> 990kbps에서 끊김이 잦으면 660·330으로 낮추거나 AAC가 더 낫습니다.</li></ol>
+<h2 id="sec-7">7. 끊김·지연이 생기면 — 점검 순서</h2>
+<ol><li><strong>코덱을 한 단계 낮춥니다.</strong> LDAC 990 → 660/330 또는 적응형, aptX HD → aptX Adaptive.</li>
+<li><strong>폰과 이어폰 사이를 비웁니다.</strong> 2.4GHz Wi-Fi·전자레인지·무선 수신기와 거리를 두고, 공유기는 <a href="/articles/wifi-channel-router-placement-guide">와이파이 채널 가이드</a>대로 채널을 옮깁니다.</li>
+<li><strong>이어폰 앱·펌웨어를 업데이트</strong>하고, 앱에서 HD 오디오·LDAC 설정을 확인합니다.</li>
+<li><strong>멀티포인트를 끄거나 다른 기기 연결을 해제</strong>합니다. 폰과 노트북을 동시에 물리면 끊김·음질 저하가 생기기 쉽습니다.</li>
+<li><strong>지연 모드·게임 모드</strong>를 켭니다.</li>
+<li><strong>페어링을 지우고 다시 연결</strong>하거나 초기화합니다.</li>
+<li>차량에서 <strong>무선 카플레이 동글</strong>을 쓴다면 블루투스가 아니라 와이파이 대역폭 문제인 경우가 많습니다. <a href="/articles/wireless-carplay-dongle-disconnect-guide">무선 카플레이 동글 끊김 가이드</a>를 보십시오.</li></ol>
+<h2 id="sec-8">8. 스펙 표에서 볼 것 — 이어폰 고르기 체크리스트</h2>
+<ol><li><strong>Bluetooth codec 항목</strong>: SBC·AAC는 기본이고, <strong>LDAC·aptX·LC3</strong>가 적혀 있는지 봅니다. 폰과 같은 코덱이 있어야 켜집니다.</li>
+<li><strong>블루투스 버전(5.3·6.0)보다 코덱·LE Audio(Auracast) 지원 여부</strong>가 음질에 직접 영향을 줍니다.</li>
+<li><strong>멀티포인트</strong>: 폰과 노트북을 번갈아 쓰는지 여부.</li>
+<li><strong>지연시간·게임 모드</strong>: 영상·게임을 주로 보는지.</li>
+<li><strong>배터리</strong>: 단독·케이스 합계 시간과 ANC 켰을 때의 감소분.</li>
+<li><strong>KC 인증</strong>: 블루투스 이어폰은 전파 적합성평가 대상입니다. 조회법은 <a href="/articles/kc-cert-check-overseas-electronics">알리 전자제품 KC 인증 조회 가이드</a>에 정리했습니다.</li>
+<li><strong>실제 제품 예시</strong>: <a href="/articles/edifier-evobuds-ai-translator">에디파이어 EvoBuds</a>는 LDAC·블루투스 6.1·멀티포인트를 5만 원대에 담았고, <a href="/articles/airpods-pro-3-mfhp4kha">에어팟 프로 3</a>는 Bluetooth 5.3에 Apple AAC 조합입니다. 같은 LDAC 이어폰도 아이폰에서는 AAC, 안드로이드에서는 LDAC이 된다는 점을 기억하십시오.</li></ol>
+<h2 id="sec-9">9. 자주 묻는 질문</h2>
+<p><strong>Q. 아이폰에 LDAC 이어폰을 연결하면 어떻게 되나요?</strong> AAC로 연결됩니다. 아이폰은 LDAC·aptX를 지원하지 않고, 설정에서 바꿀 수도 없습니다. 소니 LDAC은 안드로이드폰에서만 켜집니다(애플 기기는 AAC·SBC).</p>
+<p><strong>Q. 안드로이드 개발자 옵션에 LDAC이 안 보입니다.</strong> 이어폰을 먼저 연결한 뒤 다시 확인하십시오. 연결 전에는 목록이 비어 있거나 흐리게 보입니다. 연결한 뒤에도 없으면 폰 또는 이어폰이 LDAC을 지원하지 않는 조합입니다. 삼성폰은 SSC, 픽셀·일부 제조사는 aptX가 빠져 있는 등 폰마다 지원 목록이 다릅니다.</p>
+<p><strong>Q. 코덱을 바꿨더니 소리가 끊깁니다.</strong> 한 단계 낮추십시오. LDAC 990kbps는 전파 간섭에 약해 660/330이나 적응형이 오히려 안정적입니다. 폰과 이어폰의 거리, 2.4GHz Wi-Fi 혼잡도 확인은 <a href="/articles/wifi-channel-router-placement-guide">와이파이 가이드</a>를 보십시오.</p>
+<p><strong>Q. 블루투스로 무손실 음악을 들을 수 없나요?</strong> 애플은 "블루투스 연결은 무손실이 아니다"라고 밝히고, 소니도 블루투스 한계를 약 1Mbps로 적습니다. CD(1,411kbps)·하이레조(4,608kbps)를 그대로 보낼 수 없습니다. 무손실은 유선(USB-C 등)이나, AirPods Max(USB-C)·Vision Pro 같은 별도 경로가 필요합니다. aptX Lossless는 CD(16bit/44.1kHz) 무손실을 ~1Mbps로 표방하지만 Snapdragon Sound 조합이 필요합니다.</p>
+<p><strong>Q. aptX와 LDAC 중 뭐가 좋나요?</strong> 둘 다 지원되는 이어폰이라면 LDAC(최대 990kbps)의 전송량이 더 큽니다. 다만 주변 전파가 나쁘면 LDAC이 330/660으로 내려가거나 끊기고, aptX Adaptive는 276~420kbps로 유연하게 조절합니다. 폰과 이어폰이 둘 다 지원하는 것 중에서 연결이 안정적인 쪽을 고르십시오.</p>
+<p><strong>Q. LC3·LE Audio를 꼭 사야 하나요?</strong> Android 13부터 LE Audio가 내장되지만, 폰과 이어폰이 모두 지원해야 켜집니다. Auracast(여러 이어폰에 동시 방송)·게임 지연·배터리에서 이점이 있고, SBC보다 낮은 비트레이트로 같은 음질을 목표로 합니다. 아직은 제품별 지원이 갈리므로 '있으면 좋은 옵션'으로 보되, 코덱 이름보다 현재 쓰는 폰과의 조합을 우선 확인하십시오.</p>
+<p><strong>Q. 멀티포인트와 코덱은 관계가 있나요?</strong> 별개 기능입니다. 멀티포인트는 두 기기에 동시에 연결해 두는 기능이고, 코덱은 한 연결의 압축 방식입니다. 멀티포인트를 켜면 일부 제품에서 고음질 코덱이 제한되는 경우가 있으니 메뉴얼을 확인하십시오.</p>
+<h2 id="sec-10">10. 참고 자료 (2026년 12월 22일 확인)</h2>
+<ul><li>Bluetooth SIG, Advanced Audio Distribution Profile 1.4.1 (2025-06-30) — SBC 의무(Table 4.1), SBC 권장 설정 비트레이트 328/345kbps(Table 4.7), 상한 스테레오 512·모노 320kbps — <a href="https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/a2dp_v1-4-1_1752513648/A2DP_v1.4.1/out/en/index-en.html" target="_blank" rel="noopener">https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/a2dp_v1-4-1_1752513648/A2DP_v1.4.1/out/en/index-en.html</a></li>
+<li>Bluetooth SIG, Low Complexity Communication Codec 1.0.1 (2024-07-02) — LC3 명세, 16~320kbps(10ms)·21.3~426.7kbps(7.5ms), 8~48kHz — <a href="https://www.bluetooth.com/specifications/specs/low-complexity-communication-codec-1-0-1/" target="_blank" rel="noopener">https://www.bluetooth.com/specifications/specs/low-complexity-communication-codec-1-0-1/</a></li>
+<li>Bluetooth SIG, Performance Characterization of the Low Complexity Communication Codec (2023-06-13) — LC3 비트레이트 16~320kbps — <a href="https://www.bluetooth.com/wp-content/uploads/2023/07/LC3Characterization_WP.pdf" target="_blank" rel="noopener">https://www.bluetooth.com/wp-content/uploads/2023/07/LC3Characterization_WP.pdf</a></li>
+<li>Bluetooth SIG, LE Audio — LC3, Auracast 방송, Multi-Stream, 보청기, "SBC보다 50% 낮은 비트레이트" — <a href="https://www.bluetooth.com/learn-about-bluetooth/recent-enhancements/le-audio/" target="_blank" rel="noopener">https://www.bluetooth.com/learn-about-bluetooth/recent-enhancements/le-audio/</a></li>
+<li>Bluetooth SIG Blog, A technical overview of LC3 (2020-11-02) — LC3 샘플링 8~48kHz, 비트 깊이 16/24/32bit — <a href="https://www.bluetooth.com/blog/a-technical-overview-of-lc3/" target="_blank" rel="noopener">https://www.bluetooth.com/blog/a-technical-overview-of-lc3/</a></li>
+<li>Android Developers, Features and APIs Overview (Android 13) — Android 13 LE Audio 내장 — <a href="https://developer.android.com/about/versions/13/features" target="_blank" rel="noopener">https://developer.android.com/about/versions/13/features</a></li>
+<li>Android Authority, Android's hidden Bluetooth codec menu explained (2026-09-15) — 개발자 옵션 Bluetooth audio codec·LDAC 재생 품질, 기기별 코덱 차이 — <a href="https://www.androidauthority.com/android-hidden-bluetooth-codec-menu-explained-3701480/" target="_blank" rel="noopener">https://www.androidauthority.com/android-hidden-bluetooth-codec-menu-explained-3701480/</a></li>
+<li>XDA Developers, How to check supported Bluetooth Audio Codecs on Android (2022-07-04) — HD 오디오 토글, 개발자 옵션 경로 — <a href="https://www.xda-developers.com/how-to-check-and-change-bluetooth-codec-android/" target="_blank" rel="noopener">https://www.xda-developers.com/how-to-check-and-change-bluetooth-codec-android/</a></li>
+<li>Apple Support, About lossless audio in Apple Music (2026-09-29) — 에어팟 AAC, 블루투스는 무손실 아님, AirPods Max USB-C 유선 무손실, AirPods 4/Pro 3 Vision Pro 무손실 — <a href="https://support.apple.com/en-gb/118295" target="_blank" rel="noopener">https://support.apple.com/en-gb/118295</a></li>
+<li>Apple Support, Play lossless audio in Music on iPhone — 에어팟 AAC·블루투스 무손실 불가 — <a href="https://support.apple.com/guide/iphone/play-lossless-audio-iph14e213417/ios" target="_blank" rel="noopener">https://support.apple.com/guide/iphone/play-lossless-audio-iph14e213417/ios</a></li>
+<li>Apple Support, Intro to the iTunes Store — iTunes Plus 256kbps AAC — <a href="https://support.apple.com/guide/music/intro-to-the-itunes-store-mus3e2346c2/mac" target="_blank" rel="noopener">https://support.apple.com/guide/music/intro-to-the-itunes-store-mus3e2346c2/mac</a></li>
+<li>Sony, LDAC developer site — 최대 990kbps, 96kHz/24bit, SBC 328kbps 대비 약 3배, Best Effort 330/660/990 — <a href="https://www.sony.co.jp/en/Products/LDAC/" target="_blank" rel="noopener">https://www.sony.co.jp/en/Products/LDAC/</a></li>
+<li>Sony, LDAC site for end-users — 블루투스 한계 약 1Mbps, Hi-Res 4.6Mbps, 330/660/990 — <a href="https://www.sony.co.jp/en/Products/LDAC/info/" target="_blank" rel="noopener">https://www.sony.co.jp/en/Products/LDAC/info/</a></li>
+<li>Qualcomm, How Qualcomm aptX Audio Works — aptX 384kbps@48kHz·325kbps@44.1kHz, aptX Low Latency 352kbps, aptX HD 570kbps, aptX Adaptive 276~420kbps — <a href="https://www.aptx.com/about-aptx" target="_blank" rel="noopener">https://www.aptx.com/about-aptx</a></li>
+<li>Qualcomm, aptX HD — 576kbps(48kHz), 24bit/48kHz — <a href="https://www.aptx.com/aptx-hd" target="_blank" rel="noopener">https://www.aptx.com/aptx-hd</a></li>
+<li>Qualcomm, aptX Adaptive — 지연 약 80ms, 279~420kbps — <a href="https://www.aptx.com/aptx-adaptive" target="_blank" rel="noopener">https://www.aptx.com/aptx-adaptive</a></li>
+<li>Qualcomm, aptX Adaptive product brief — 시스템 지연 약 50~80ms, 279~420kbps — <a href="https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/aptx-adaptive-product-brief_87-ce932-1.pdf" target="_blank" rel="noopener">https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/aptx-adaptive-product-brief_87-ce932-1.pdf</a></li>
+<li>Qualcomm Newsroom, Qualcomm adds Bluetooth Lossless Audio Technology to Snapdragon Sound (2021-08-31) — aptX Lossless ~1Mbps, 16bit/44.1kHz CD 무손실 — <a href="https://www.qualcomm.com/news/releases/2021/09/qualcomm-adds-bluetooth-lossless-audio-technology-snapdragon-sound" target="_blank" rel="noopener">https://www.qualcomm.com/news/releases/2021/09/qualcomm-adds-bluetooth-lossless-audio-technology-snapdragon-sound</a></li>
+<li>Samsung India, What is scalable codec? (2020-10-29) — SSC 88~512kbps, UHQ 24bit/96kHz — <a href="https://www.samsung.com/in/support/mobile-devices/what-is-scalable-codec/" target="_blank" rel="noopener">https://www.samsung.com/in/support/mobile-devices/what-is-scalable-codec/</a></li>
+<li>Samsung UK, What are scalable audio codes and UHQ audio options? (2020-12-18) — SSC Wi-Fi 간섭 분석·가변 비트레이트 — <a href="https://www.samsung.com/uk/support/mobile-devices/what-are-scalable-audio-codes-and-ultra-high-quality-audio-options/" target="_blank" rel="noopener">https://www.samsung.com/uk/support/mobile-devices/what-are-scalable-audio-codes-and-ultra-high-quality-audio-options/</a></li>
+<li>Samsung UK, Galaxy Buds3 사양 — Audio Codec AAC, SBC, SSC, SSC-UHQ, 24bit/96kHz — <a href="https://www.samsung.com/uk/audio-sound/galaxy-buds/galaxy-buds3-silver-sm-r530nzaaeua/" target="_blank" rel="noopener">https://www.samsung.com/uk/audio-sound/galaxy-buds/galaxy-buds3-silver-sm-r530nzaaeua/</a></li>
+<li>Samsung Malaysia, Galaxy Buds4 FAQ — SSC-UHQ 24bit/96kHz, One UI 6.1.1+, 기본 꺼짐, One UI 8.0부터 폰 설정 — <a href="https://www.samsung.com/my/audio-sound/galaxy-buds4-pro/buy/" target="_blank" rel="noopener">https://www.samsung.com/my/audio-sound/galaxy-buds4-pro/buy/</a></li>
+<li>Samsung Japan, ハイレゾとは？スマホで音楽を楽しむ方法 (2026-03-17) — SSC-UHQ 96kHz/24bit, Galaxy S23 이후 LE Audio·Auracast — <a href="https://www.samsung.com/jp/explore/special/smartphone-music/" target="_blank" rel="noopener">https://www.samsung.com/jp/explore/special/smartphone-music/</a></li>
+<li>What Hi-Fi?, What are the best Bluetooth codecs? (updated 2024-11-15) — 아이폰 AAC·SBC, 전환 불가 — <a href="https://www.whathifi.com/advice/what-are-the-best-bluetooth-codecs-aptx-aac-ldac-and-more-explained" target="_blank" rel="noopener">https://www.whathifi.com/advice/what-are-the-best-bluetooth-codecs-aptx-aac-ldac-and-more-explained</a></li>
+<li>SoundGuys, Bluetooth codec support on headphones (2022-10-21) — iOS는 코덱 변경 불가 — <a href="https://www.soundguys.com/bluetooth-codec-support-headphones-61989/" target="_blank" rel="noopener">https://www.soundguys.com/bluetooth-codec-support-headphones-61989/</a></li>
+<li>픽얼리 확인 자료 — <a href="/articles/edifier-evobuds-ai-translator">에디파이어 EvoBuds</a>, <a href="/articles/airpods-pro-3-mfhp4kha">에어팟 프로 3</a>, <a href="/articles/kc-cert-check-overseas-electronics">알리 KC 인증 가이드</a>, <a href="/articles/wifi-channel-router-placement-guide">와이파이 채널·공유기 가이드</a>, <a href="/articles/wireless-carplay-dongle-disconnect-guide">무선 카플레이 동글 끊김 가이드</a></li></ul>
+<p>※ 이 글은 일반 정보이며 특정 기기의 음질을 보장하지 않습니다. AAC 비트레이트와 제조사 시험 결과는 구현·시험 조건에 따라 다르고, 코덱 이름과 설정 경로는 기기·OS 버전에 따라 다르니 내 기기의 설정 화면에서 확인하십시오.</p>
+      </div>
+      <footer class="article-end">
+        <div class="tags">
+          <span class="tag">#블루투스 코덱</span><span class="tag">#LDAC</span><span class="tag">#AAC</span><span class="tag">#aptX</span><span class="tag">#LE Audio LC3</span><span class="tag">#SBC</span><span class="tag">#아이폰 블루투스 코덱</span><span class="tag">#블루투스 오디오 코덱 설정</span><span class="tag">#개발자 옵션</span><span class="tag">#무선 이어폰 음질</span><span class="tag">#구매 가이드</span>
+        </div>
+        <div class="share-row">
+          <span class="label">공유</span>
+          <button class="btn-ghost" type="button" data-copy-link="https://pickearly.com/articles/bluetooth-audio-codec-guide">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 12.2 12.2 8M8.7 5.3l1.5-1.5a3.2 3.2 0 1 1 4.5 4.5l-1.5 1.5M11.3 14.7l-1.5 1.5a3.2 3.2 0 1 1-4.5-4.5l1.5-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-copy-label>링크 복사</span>
+          </button>
+          <a class="btn-ghost" href="mailto:?subject=%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4%20%EC%BD%94%EB%8D%B1%20%E2%80%94%20SBC%C2%B7AAC%C2%B7aptX%C2%B7LDAC%EC%99%80%20LE%20Audio%20%EC%B0%A8%EC%9D%B4&body=https%3A//pickearly.com/articles/bluetooth-audio-codec-guide">메일로 보내기</a>
+          <a class="btn-ghost" href="../articles">전체 기사</a>
+        </div>
+      </footer>
+      <section class="related">
+  <h2>이어서 읽기</h2>
+  <a class="related-card" href="tv-size-viewing-distance-guide">
+    <span class="rc-thumb"><img src="../assets/images/thumb-tv-distance.png" alt="TV 크기와 시청 거리 — 4K·거거익선·30°와 40° 기준 (픽얼리 구매 가이드)" loading="lazy"></span>
+    <span class="rc-body">
+      <span class="badge cat-guide">픽얼리 · 구매 가이드</span>
+      <h3>TV 크기와 시청 거리 — 4K·거거익선·30°와 40° 기준</h3>
+    </span>
+  </a>
+</section>
+    </div>
+    <aside class="toc" aria-label="목차">
+  <div class="toc-title">In this article</div>
+  <ol><li><a href="#sec-1" data-toc-link>1. 한눈에 — 코덱 비교표</a></li>
+<li><a href="#sec-2" data-toc-link>2. 코덱은 어디에 끼어 있나 — 소리 경로와 A2DP</a></li>
+<li><a href="#sec-3" data-toc-link>3. 코덱별로 무엇이 다른가</a></li>
+<li><a href="#sec-4" data-toc-link>4. 블루투스는 왜 무손실이 안 되나 — 대역폭 계산</a></li>
+<li><a href="#sec-5" data-toc-link>5. 내 폰에서 코덱 확인과 변경</a></li>
+<li><a href="#sec-6" data-toc-link>6. 코덱 숫자가 높으면 무조건 좋은가</a></li>
+<li><a href="#sec-7" data-toc-link>7. 끊김·지연이 생기면 — 점검 순서</a></li>
+<li><a href="#sec-8" data-toc-link>8. 스펙 표에서 볼 것 — 이어폰 고르기 체크리스트</a></li>
+<li><a href="#sec-9" data-toc-link>9. 자주 묻는 질문</a></li>
+<li><a href="#sec-10" data-toc-link>10. 참고 자료 (2026년 12월 22일 확인)</a></li></ol>
+</aside>
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="../">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3 23h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 24.2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M7.6 17.6A9.6 9.6 0 0 1 24.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="16" cy="9.4" r="2.5" fill="currentColor"/>
+</svg>
+          <span class="brand-text">
+            <span class="brand-name">Pick<span class="thin">Early</span></span>
+            <span class="brand-sub">얼리어답터 연구소</span>
+          </span>
+        </a>
+        <p>사기 전에 알아야 할 것부터 정리합니다. 쿠팡·알리에서 직접 확인한 값과 후기만으로 쓰는 리뷰 연구소.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Articles</h4>
+        <ul>
+          <li><a href="../articles">전체 기사</a></li>
+          <li><a href="../articles?c=coupang">AI 스마트 가전</a></li>
+          <li><a href="../articles?c=ali">AI 아이디어 기기</a></li>
+          <li><a href="../articles?c=guide">구매 가이드</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="../about">연구소 소개</a></li>
+          <li><a href="../about#disclosure">제휴 고지</a></li>
+          <li><a href="../privacy">개인정보처리방침</a></li>
+          <li><a href="../feed.xml">RSS 구독</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclosure">
+      <b>제휴 고지</b> · 픽얼리는 쿠팡 파트너스와 알리익스프레스 어필리에이트 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 수수료는 글의 결론에 영향을 주지 않으며, 구매 가격은 동일합니다.<br>
+      <b>정보 고지</b> · 본 사이트의 가격·재고·사양은 각 글에 적힌 확인 시점의 값이며, 판매처 사정에 따라 달라질 수 있습니다. 중요한 결정 전에는 판매 페이지의 최종 조건을 확인하세요.<br>
+      © 2026 PickEarly · 픽얼리 얼리어답터 연구소 · <a href="../privacy">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=20261211" defer></script>
+</body>
+</html>
