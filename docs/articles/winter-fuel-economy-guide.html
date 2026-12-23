@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>겨울철 자동차 연비 — 15% 하락과 예열·히터·공기압 계산 — 픽얼리 PickEarly</title>
+<meta name="description" content="미국 에너지부(DOE)·EPA의 fueleconomy.gov 시험값 기준으로, 일반 휘발유차의 도심 연비는 영하 6.7℃(20°F)에서 25℃(77°F)보다 약 15% 낮고 5~6km 단거리에서는 최대 24% 떨어집니다. 하이브리드는 30~34%, 전기차는 복합 39%·주행거리 41% 감소가 기준값입니다. 내연기관 히터는 엔진 폐열이라 연비 영향이 거의 없고(한국에너지공단 시험 설정온도 편차 최대 1.2% 보도), 진짜 원인은 차가운 엔진·엔진오일, 낮아진 타이어 공기압, 공회전 예열입니다. 공회전 0.95~1.89L/h과 하루 10분×90일 예열 비용, 10℃마다 0.07~0.14bar 공기압 감소와 연비 0.2%/psi, 예열 30초(TS한국교통안전공단)를 계산했습니다. 제휴 링크 없는 가이드입니다.">
+<meta name="author" content="픽얼리 편집부">
+<meta name="naver-site-verification" content="62c134f9f35274486d6aafe568e36546e251930f">
+<link rel="canonical" href="https://pickearly.com/articles/winter-fuel-economy-guide">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6511220223492127" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CYHNJCFCG5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-CYHNJCFCG5');
+</script>
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zlhow5e2j4");
+</script>
+<meta name="theme-color" content="#15171b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="픽얼리 PickEarly">
+<meta property="og:title" content="겨울철 자동차 연비 — 15% 하락과 예열·히터·공기압 계산 — 픽얼리 PickEarly">
+<meta property="og:description" content="미국 에너지부(DOE)·EPA의 fueleconomy.gov 시험값 기준으로, 일반 휘발유차의 도심 연비는 영하 6.7℃(20°F)에서 25℃(77°F)보다 약 15% 낮고 5~6km 단거리에서는 최대 24% 떨어집니다. 하이브리드는 30~34%, 전기차는 복합 39%·주행거리 41% 감소가 기준값입니다. 내연기관 히터는 엔진 폐열이라 연비 영향이 거의 없고(한국에너지공단 시험 설정온도 편차 최대 1.2% 보도), 진짜 원인은 차가운 엔진·엔진오일, 낮아진 타이어 공기압, 공회전 예열입니다. 공회전 0.95~1.89L/h과 하루 10분×90일 예열 비용, 10℃마다 0.07~0.14bar 공기압 감소와 연비 0.2%/psi, 예열 30초(TS한국교통안전공단)를 계산했습니다. 제휴 링크 없는 가이드입니다.">
+<meta property="og:url" content="https://pickearly.com/articles/winter-fuel-economy-guide">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://pickearly.com/assets/og/og-fuel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PickEarly 픽얼리">
+<meta name="twitter:image" content="https://pickearly.com/assets/og/og-fuel.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="겨울철 자동차 연비 — 15% 하락과 예열·히터·공기압 계산 — 픽얼리 PickEarly">
+<meta name="twitter:description" content="미국 에너지부(DOE)·EPA의 fueleconomy.gov 시험값 기준으로, 일반 휘발유차의 도심 연비는 영하 6.7℃(20°F)에서 25℃(77°F)보다 약 15% 낮고 5~6km 단거리에서는 최대 24% 떨어집니다. 하이브리드는 30~34%, 전기차는 복합 39%·주행거리 41% 감소가 기준값입니다. 내연기관 히터는 엔진 폐열이라 연비 영향이 거의 없고(한국에너지공단 시험 설정온도 편차 최대 1.2% 보도), 진짜 원인은 차가운 엔진·엔진오일, 낮아진 타이어 공기압, 공회전 예열입니다. 공회전 0.95~1.89L/h과 하루 10분×90일 예열 비용, 10℃마다 0.07~0.14bar 공기압 감소와 연비 0.2%/psi, 예열 30초(TS한국교통안전공단)를 계산했습니다. 제휴 링크 없는 가이드입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="픽얼리 PickEarly" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css?v=20261211">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "겨울철 자동차 연비 — 15% 하락과 예열·히터·공기압 계산", "description": "미국 에너지부(DOE)·EPA의 fueleconomy.gov 시험값 기준으로, 일반 휘발유차의 도심 연비는 영하 6.7℃(20°F)에서 25℃(77°F)보다 약 15% 낮고 5~6km 단거리에서는 최대 24% 떨어집니다. 하이브리드는 30~34%, 전기차는 복합 39%·주행거리 41% 감소가 기준값입니다. 내연기관 히터는 엔진 폐열이라 연비 영향이 거의 없고(한국에너지공단 시험 설정온도 편차 최대 1.2% 보도), 진짜 원인은 차가운 엔진·엔진오일, 낮아진 타이어 공기압, 공회전 예열입니다. 공회전 0.95~1.89L/h과 하루 10분×90일 예열 비용, 10℃마다 0.07~0.14bar 공기압 감소와 연비 0.2%/psi, 예열 30초(TS한국교통안전공단)를 계산했습니다. 제휴 링크 없는 가이드입니다.", "inLanguage": "ko", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "픽얼리 편집부"}, "publisher": {"@type": "Organization", "name": "픽얼리 PickEarly"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://pickearly.com/articles/winter-fuel-economy-guide"}, "image": "https://pickearly.com/assets/og/og-fuel.png", "articleSection": "구매 가이드", "keywords": "겨울철 자동차 연비, 겨울 연비 하락, 엔진 예열 30초, 자동차 히터 연비, 공회전 예열, 타이어 공기압 연비, 겨울철 공기압, 전기차 겨울 주행거리, 하이브리드 겨울 연비, 에코드라이브, 구매 가이드", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://pickearly.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 기사", "item": "https://pickearly.com/articles"}, {"@type": "ListItem", "position": 3, "name": "겨울철 자동차 연비 — 15% 하락과 예열·히터·공기압 계산", "item": "https://pickearly.com/articles/winter-fuel-economy-guide"}]}</script>
+</head>
+<body class="page-article">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="픽얼리 홈">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3 23h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 24.2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M7.6 17.6A9.6 9.6 0 0 1 24.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="16" cy="9.4" r="2.5" fill="currentColor"/>
+</svg>
+      <span class="brand-text">
+        <span class="brand-name">Pick<span class="thin">Early</span></span>
+        <span class="brand-sub">얼리어답터 연구소</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../">홈</a><a href="../articles" aria-current="page">전체 기사</a><a href="../about">연구소 소개</a>
+    </nav>
+    <a class="header-cta" href="../#lab">연구소 원칙 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+
+<div class="progress" data-progress></div>
+<article>
+  <header class="article-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="위치">
+        <a href="../">홈</a><span class="sl">/</span>
+        <a href="../articles">구매 가이드</a><span class="sl">/</span>
+        <span>2026.12.23</span>
+      </nav>
+      <span class="badge cat-guide">픽얼리 · 구매 가이드</span>
+      <h1 class="article-title">겨울철 자동차 연비 — 15% 하락과 예열·히터·공기압 계산</h1>
+      <p class="article-lede">미국 에너지부(DOE)·EPA의 fueleconomy.gov 시험값 기준으로, 일반 휘발유차의 도심 연비는 영하 6.7℃(20°F)에서 25℃(77°F)보다 약 15% 낮고 5~6km 단거리에서는 최대 24% 떨어집니다. 하이브리드는 30~34%, 전기차는 복합 39%·주행거리 41% 감소가 기준값입니다. 내연기관 히터는 엔진 폐열이라 연비 영향이 거의 없고(한국에너지공단 시험 설정온도 편차 최대 1.2% 보도), 진짜 원인은 차가운 엔진·엔진오일, 낮아진 타이어 공기압, 공회전 예열입니다. 공회전 0.95~1.89L/h과 하루 10분×90일 예열 비용, 10℃마다 0.07~0.14bar 공기압 감소와 연비 0.2%/psi, 예열 30초(TS한국교통안전공단)를 계산했습니다. 제휴 링크 없는 가이드입니다.</p>
+      <div class="article-meta">
+        <span class="author"><span class="author-chip">PE</span>픽얼리 편집부</span>
+        <span class="sep">·</span>
+        <span>2026.12.23 발행</span>
+        <span class="sep">·</span>
+        <span>읽는 시간 19분</span>
+      </div>
+      
+      <div class="notice notice--info">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1" fill="currentColor"/></svg>
+        <span><b>정보 안내</b> · 이 글은 제휴 링크도 구매 버튼도 없는 정보성 가이드입니다. 기준일은 2026년 12월 23일이고, 미국 에너지부·EPA(fueleconomy.gov), 미국 에너지부(energy.gov), TS한국교통안전공단, 한국에너지공단 자료(보도 인용), 한국석유공사 오피넷 주간 가격(연합뉴스 보도), 콘티넨탈 타이어 안내를 확인해 정리했습니다. 미국 시험값을 한국 가격에 대입한 계산은 픽얼리 추정이며, 실제 연비는 차종·주행 환경·기온에 따라 달라집니다.</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <div>
+      <aside class="takeaways" aria-label="이 글에서 먼저 확인할 세 가지">
+        <p class="tk-head">이 글에서 먼저 확인할 세 가지</p>
+        <ol><li>겨울에 연비가 떨어지는 것은 <b>히터 때문이 아닙니다</b>. 내연기관 히터는 엔진 냉각수의 폐열을 쓰고, 한국에너지공단 시험에서 히터 설정 18·22·26℃의 연비 편차는 최대 <b>1.2%</b>(보도)였습니다. 반대로 에어컨·제습은 최대 <b>31.43%</b>를 깎습니다.</li>
+<li>진짜 원인은 <b>차가운 엔진·엔진오일, 짧은 거리, 공회전 예열, 낮아진 타이어 공기압</b>입니다. 20°F(−6.7℃)에서 가솔린 도심 연비는 약 <b>15%</b>, 5~6km 단거리는 최대 <b>24%</b> 떨어집니다(미 DOE·EPA).</li>
+<li>공회전 예열은 시간당 <b>0.95~1.89L</b>를 태웁니다. 하루 10분×90일이면 14.2~28.4L, 휘발유 1,833.5원/L로 <b>2만 6천~5만 2천 원</b>. TS한국교통안전공단은 겨울 예열을 <b>30초</b>로 안내합니다.</li></ol>
+      </aside>
+      <details class="mobile-toc">
+  <summary>목차 · 9개 장 <span aria-hidden="true">▾</span></summary>
+  <ol><li><a href="#sec-1" data-toc-link>1. 한눈에 — 겨울에 얼마나 떨어지나</a></li>
+<li><a href="#sec-2" data-toc-link>2. 왜 떨어지나 — 히터가 아니라 차가운 엔진입니다</a></li>
+<li><a href="#sec-3" data-toc-link>3. 히터는 연비를 깎나 — 내연기관은 폐열, 전기차는 전기</a></li>
+<li><a href="#sec-4" data-toc-link>4. 공회전 예열 — 시간당 0.95~1.89L, 30초면 충분</a></li>
+<li><a href="#sec-5" data-toc-link>5. 타이어 공기압 — 10℃마다 0.07~0.14bar, 1psi마다 0.2%</a></li>
+<li><a href="#sec-6" data-toc-link>6. 내 차에 대입 — 한 달 연료비가 얼마나 늘까</a></li>
+<li><a href="#sec-7" data-toc-link>7. 겨울철 연비를 지키는 순서</a></li>
+<li><a href="#sec-8" data-toc-link>8. 자주 묻는 질문</a></li>
+<li><a href="#sec-9" data-toc-link>9. 참고 자료 (2026년 12월 23일 확인)</a></li></ol>
+</details>
+      <div class="prose">
+<p class="dateline"><em>기준일 2026년 12월 23일. 미국 에너지부·EPA(fueleconomy.gov), 미국 에너지부(energy.gov), TS한국교통안전공단, 한국에너지공단 자료(보도 인용), 한국석유공사 오피넷 주간 가격(연합뉴스 보도), 콘티넨탈 타이어 안내를 확인해 정리했습니다. 픽얼리 계산값은 그 계산임을 본문에 밝혔습니다. 이 글에는 제휴 링크가 없습니다.</em></p>
+<p>한겨울이 되면 같은 거리를 달려도 연료 게이지가 빨리 내려갑니다. 많은 운전자가 "히터를 세게 틀어서"라고 짐작하지만, 내연기관차의 히터는 엔진이 버리는 열을 실내로 보내는 장치라 연료를 더 태우지 않습니다. 정작 연비를 깎는 것은 <strong>차가운 엔진과 오일, 짧은 거리, 공회전 예열, 내려앉은 타이어 공기압</strong>입니다.</p>
+<p>이 글은 세 가지를 정리합니다. ① 겨울에 연비가 얼마나 떨어지는지(공식 시험값), ② 히터와 예열이 연비에 미치는 영향과 계산, ③ 공기압을 비롯해 오늘 당장 따라 할 점검 순서. 타이어 공기압의 원리와 점검법은 <a href="/articles/tire-replacement-tread-dot-guide">타이어 교체 시기와 표시 읽기</a>에, 겨울철 12V 배터리는 <a href="/articles/dashcam-parking-battery-guide">블랙박스 주차녹화와 배터리</a>에 자세히 정리했습니다.</p>
+<figure><img src="../assets/images/fuel-fig-drop.png" alt="겨울철 연비 하락 — 가솔린 도심 15%, 단거리 24%, 하이브리드 30~34%, 전기차 39% (도해 = 픽얼리)" loading="lazy"><figcaption>겨울철 연비 하락 — 가솔린 도심 15%, 단거리 24%, 하이브리드 30~34%, 전기차 39% (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-1">1. 한눈에 — 겨울에 얼마나 떨어지나</h2>
+<p>미국 에너지부(DOE)와 EPA가 운영하는 fueleconomy.gov의 시험값입니다. <strong>20°F(−6.7℃)</strong>와 <strong>77°F(25℃)</strong>를 비교한 것입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>차종</th>
+<th>20°F(−6.7℃) vs 77°F(25℃)</th>
+<th>3~4마일(4.8~6.4km) 단거리</th>
+<th>시험 조건 범위</th>
+</tr></thead><tbody>
+<tr><td>가솔린차</td><td>도심 약 <strong>15%</strong> 낮음</td><td>최대 <strong>24%</strong> 낮음</td><td>도심 10~20% · 단거리 15~33%</td></tr>
+<tr><td>하이브리드</td><td><strong>30~34%</strong> 낮음</td><td>더 큼</td><td>도심 20~40% · 단거리 25~45%</td></tr>
+<tr><td>전기차(EV)</td><td>복합 <strong>약 39%</strong> 낮음 · 주행거리 <strong>41%</strong> 감소</td><td>—</td><td>난방 끄면 연비 8%·거리 12% 감소(20°F vs 75°F)</td></tr>
+</tbody></table></div>
+<ul><li>가솔린·하이브리드 수치는 미국 오크리지국립연구소(ORNL)가 2003~2006년 차량 614대(가솔린 600·하이브리드 14)를 분석하고 2019년 데이터(가솔린 59·하이브리드 32)로 갱신한 결과입니다.</li>
+<li>전기차 수치는 2019년 AAA 연구를 인용한 것입니다. EV가 쓰는 추가 에너지의 약 2/3가 실내 난방에 들어갑니다.</li>
+<li>미국 EPA 시험 조건의 추정치이므로, 한국의 기온·차종·주행 패턴에서 그대로 재현된다고 보면 안 됩니다. <strong>"겨울이면 10~20% 정도 더 든다"</strong> 정도의 기준으로 삼으십시오.</li></ul>
+<h2 id="sec-2">2. 왜 떨어지나 — 히터가 아니라 차가운 엔진입니다</h2>
+<p>fueleconomy.gov는 겨울철 연비 하락 원인을 이렇게 정리합니다.</p>
+<ol><li><strong>차가운 엔진·변속기 오일</strong>: 온도가 낮으면 점성이 높아져 마찰이 커집니다.</li>
+<li><strong>긴 예열 시간</strong>: 정상 온도에 이르기 전까지 비효율 구간을 달립니다. 짧은 거리일수록 손실 비율이 큽니다.</li>
+<li><strong>열선시트·뒷유리 열선·송풍기</strong>: 전기를 더 씁니다.</li>
+<li><strong>공회전 예열</strong>: 이동 거리가 0이라 연비가 0km/L입니다.</li>
+<li><strong>차가운 공기의 밀도</strong>: 공기 밀도가 높아져 고속에서 공기저항이 커집니다.</li>
+<li><strong>타이어 공기압 하락</strong>: 구름저항이 커집니다.</li>
+<li><strong>겨울용 휘발유</strong>: 여름용보다 에너지 함량이 조금 낮습니다.</li>
+<li><strong>추운 배터리</strong>: 성능이 떨어져 발전기 부담이 커지고, 하이브리드·EV의 회생제동도 약해집니다.</li></ol>
+<h3>계산 — 공기는 12% 무거워집니다</h3>
+<p>이상기체 법칙으로 밀도는 절대온도에 반비례합니다. 25℃(298.15K)에서 −6.7℃(266.45K)로 내려가면 298.15 ÷ 266.45 = <strong>1.119배</strong>, 공기 밀도가 약 <strong>12%</strong> 높아집니다(픽얼리 계산). 공기저항은 밀도에 비례하므로 고속 주행일수록 불리합니다. 여기에 눈·빙판 노면, 4륜구동 사용, 저속 주행이 겹치면 연비는 더 내려갑니다(fueleconomy.gov).</p>
+<h3>짧은 거리 반복이 특히 나쁩니다</h3>
+<p>fueleconomy.gov는 "찬 시동으로 짧은 운행을 여러 번 하면 같은 거리를 한 번에 가는 것보다 <strong>최대 두 배</strong> 연료가 들 수 있다"고 적습니다. 엔진이 데워지기 전에 도착해 버리면 매번 저온 구간을 반복하기 때문입니다. 장을 보거나 볼일이 여러 개라면 묶어서 한 번에 도는 것이 낫습니다.</p>
+<figure><img src="../assets/images/fuel-fig-causes.png" alt="겨울 연비 원인 8가지와 히터·에어컨 비교 (도해 = 픽얼리)" loading="lazy"><figcaption>겨울 연비 원인 8가지와 히터·에어컨 비교 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-3">3. 히터는 연비를 깎나 — 내연기관은 폐열, 전기차는 전기</h2>
+<h3>3-1. 내연기관 히터 — 연료를 더 태우지 않습니다</h3>
+<p>내연기관차의 히터는 엔진 냉각수를 <strong>히터 코어</strong>로 보내 뜨거운 공기를 만듭니다. 어차피 버려질 엔진 폐열을 쓰는 것이어서 엔진에 추가 부하를 만들지 않습니다. 한국에너지공단도 "히터는 자동차에서 발생하는 순수한 폐열을 활용하기 때문에 엔진에 추가적인 부하를 발생시키지 않아 연비 저하와 연관성이 없다"고 답했습니다(부산일보 2023-07-15).</p>
+<p>한국에너지공단 자동차연비센터의 시험도 같은 방향입니다. 시험실을 <strong>−6.7℃·습도 0%</strong>로 맞추고 휘발유차·경유차의 히터를 최대 풍량으로 켠 채 설정 온도를 <strong>18℃·22℃·26℃</strong>로 바꿔 12회 시험했을 때 연비 영향이 거의 없었고, 한 보도는 설정 온도별 편차를 <strong>최대 1.2%(0.11km/L)</strong>로 전했습니다(IT동아 2022-12-02, 오토카뉴스 2025-12-22). 다만 이 1.2%는 공단 원문이 아니라 보도에 실린 수치입니다.</p>
+<p>시동 직후 찬 엔진에 히터를 최대로 켜면 엔진이 데워지는 시간이 길어질 수 있으니, <strong>수온계가 오른 뒤에 켜는</strong> 편이 좋습니다.</p>
+<h3>3-2. 에어컨·제습은 다릅니다 — 최대 31.43%</h3>
+<p>한국에너지공단은 "휘발유차와 경유차 모두 에어컨을 가동했을 때 연비가 최대 <strong>31.43%(3.1km/L)</strong> 저하됐다"고 밝혔습니다(부산일보 2023-07-15). 에어컨 컴프레서가 엔진 동력을 쓰기 때문입니다. 겨울에 앞유리 김서림을 지우려고 누르는 <strong>A/C 버튼</strong>도 제습을 위해 컴프레서를 다시 돌립니다. 유리가 맑아지면 끄고, 꼭 필요할 때만 잠깐 켜십시오.</p>
+<h3>3-3. 열선시트·핸들·뒷유리 열선 — 전기 부하</h3>
+<p>fueleconomy.gov는 "열선시트, 창문 디프로스터(성에 제거), 히터 팬은 전기를 더 쓴다"고 적습니다. 내연기관에서도 발전기 부하가 늘면 연료가 조금 더 듭니다. 필요할 때만 쓰고, 성에를 완전히 제거한 뒤 출발하십시오.</p>
+<h3>3-4. 하이브리드·전기차 — 폐열이 없습니다</h3>
+<p>전기차는 엔진 폐열이 없어 히터가 배터리 전력을 직접 씁니다. fueleconomy.gov 기준 난방을 켜면 복합 연비 약 39%↓·주행거리 41%↓, 난방을 끄면 8%↓·거리 약 12%↓입니다. 미 DOE는 <strong>충전 중 실내 예열</strong>과 <strong>실내 난방 대신 열선시트</strong>를 권합니다.</p>
+<h2 id="sec-4">4. 공회전 예열 — 시간당 0.95~1.89L, 30초면 충분</h2>
+<h3>4-1. 공회전 연료량</h3>
+<p>미 DOE·EPA는 공회전이 <strong>시간당 0.25~0.5갤런</strong>(엔진 크기와 에어컨 사용에 따라)을 쓴다고 안내합니다. 리터로 바꾸면 <strong>0.95~1.89L/h</strong>입니다(1갤런 = 3.78541L, 픽얼리 환산). 이동 거리는 0이라 연비는 0km/L입니다.</p>
+<h3>4-2. 계산 — 하루 10분 × 90일</h3>
+<p>휘발유 가격은 한국석유공사 오피넷의 <strong>12월 셋째 주(13~17일) 전국 평균 1,833.5원/L</strong>(연합뉴스 2026-12-19 보도)를 썼습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>하루 예열</th>
+<th>90일 합계</th>
+<th>연료</th>
+<th>비용(1,833.5원/L)</th>
+</tr></thead><tbody>
+<tr><td><strong>10분</strong></td><td>15.0시간</td><td><strong>14.2~28.4L</strong></td><td><strong>26,027~52,054원</strong></td></tr>
+<tr><td>5분</td><td>7.5시간</td><td>7.1~14.2L</td><td>13,014~26,027원</td></tr>
+<tr><td>1분</td><td>1.5시간</td><td>1.42~2.84L</td><td>2,603~5,205원</td></tr>
+<tr><td><strong>30초</strong></td><td>0.75시간</td><td>0.71~1.42L</td><td>1,301~2,603원</td></tr>
+</tbody></table></div>
+<p>출근길마다 10분씩 예열하면 겨울 90일 동안 2만 6천~5만 2천 원어치를 세워 두고 태우는 셈입니다. 30초만 하면 1,300~2,600원으로 줄어듭니다(픽얼리 계산).</p>
+<h3>4-3. 예열은 30초 — TS한국교통안전공단</h3>
+<p>TS한국교통안전공단의 에코드라이브 기준은 <strong>엔진 예열 적정 시간이 여름 10초~겨울 30초</strong>입니다. 이어서 "출발 5초 후 시속 20km(1,500rpm)에 도달"하도록 부드럽게 출발하고, 경제속도(일반도로 50~80km/h·고속도로 90~100km/h)를 지키라고 안내합니다. fueleconomy.gov도 "대부분 제조사가 약 30초 뒤 부드럽게 출발하라고 권한다"고 적습니다.</p>
+<ul><li><strong>재시동은 약 10초분 연료</strong>: 1분 이상 정차하면 시동을 끄는 것이 이득입니다. 수동 재시동은 하루 평균 10회 이내, 시동 사이 5마일(8km) 이상 주행해 배터리를 충전하라고 안내합니다(fueleconomy.gov).</li>
+<li><strong>원격시동도 공회전</strong>: 원격으로 미리 걸어 두는 시간도 위 계산에 그대로 들어갑니다.</li>
+<li><strong>성에 제거는 별도</strong>: 30초는 엔진 예열 기준입니다. 앞유리 성에·눈을 완전히 제거하고 시야를 확보한 뒤 출발하십시오.</li></ul>
+<figure><img src="../assets/images/fuel-fig-idle.png" alt="공회전 예열 계산 — 10분×90일 15시간 14.2~28.4L, 26,027~52,054원 (도해 = 픽얼리)" loading="lazy"><figcaption>공회전 예열 계산 — 10분×90일 15시간 14.2~28.4L, 26,027~52,054원 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-5">5. 타이어 공기압 — 10℃마다 0.07~0.14bar, 1psi마다 0.2%</h2>
+<p>공기압이 낮아지면 타이어가 더 변형되며 구름저항이 커집니다.</p>
+<ul><li><strong>온도에 따른 감소</strong>: 콘티넨탈은 기온이 10℃ 떨어지면 공기압이 1~2psi, 곧 <strong>0.07~0.14bar</strong> 떨어진다고 안내합니다.</li>
+<li><strong>연비 영향</strong>: 미 DOE는 적정 공기압 유지가 평균 <strong>0.6%</strong>, 최대 <strong>3%</strong> 연비를 개선하고, 4개 타이어 평균 압력이 <strong>1psi 낮을 때마다 0.2%</strong> 떨어진다고 밝힙니다(energy.gov·OSTI).</li>
+<li><strong>계산</strong>: 20℃ 2.40bar로 맞춘 타이어를 −6.7℃에 두면 절대압으로 (2.40+1.013)×266.45÷293.15−1.013 = <strong>2.09bar</strong>가 됩니다. 0.31bar(약 4.5psi) 하락이고 0.2%/psi로 환산하면 약 <strong>0.90%</strong> 손실입니다(픽얼리 계산). 20℃→−10℃면 2.05bar(0.35bar↓, 약 5.1psi)로 약 1.0% 손실입니다. <a href="/articles/tire-replacement-tread-dot-guide">타이어 가이드</a>의 이상기체 환산값과 같습니다.</li></ul>
+<p>적정 공기압은 타이어 옆면의 <code>MAX PRESS</code>가 아니라 <strong>운전석 문 안쪽 스티커</strong>(또는 사용설명서)의 권장값입니다. 아침 냉간 상태에서 측정하고, 콘티넨탈은 겨울에 <strong>2주마다</strong> 점검하라고 권합니다. 눈길에서 공기압을 낮추는 것은 금물입니다(한국타이어).</p>
+<h2 id="sec-6">6. 내 차에 대입 — 한 달 연료비가 얼마나 늘까</h2>
+<p>가정: 월 1,500km·평소 15km/L·휘발유 1,833.5원/L. DOE 하락률(15%·24%)을 그대로 대입한 픽얼리 계산입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>상황</th>
+<th>연비</th>
+<th>월 연료</th>
+<th>월 비용</th>
+<th>증가</th>
+</tr></thead><tbody>
+<tr><td>정상 (25℃ 기준)</td><td>15.0km/L</td><td>100.0L</td><td>183,350원</td><td>—</td></tr>
+<tr><td><strong>−15% 도심</strong></td><td>12.75km/L</td><td>117.65L</td><td>215,706원</td><td><strong>+17.65L · +32,356원</strong></td></tr>
+<tr><td><strong>−24% 단거리</strong></td><td>11.40km/L</td><td>131.58L</td><td>241,250원</td><td><strong>+31.58L · +57,900원</strong></td></tr>
+</tbody></table></div>
+<p>한 달에 3만~6만 원, 겨울 석 달이면 10만~17만 원 차이입니다. 여기에 10분 예열을 더하면 위 표의 2만 6천~5만 2천 원이 겹칩니다. 반대로 예열을 30초로 줄이고 공기압을 제대로 맞추는 것만으로 절반 이상은 되돌릴 수 있습니다.</p>
+<figure><img src="../assets/images/fuel-fig-check.png" alt="겨울 연비 한 달 계산과 공기압·점검 순서 (도해 = 픽얼리)" loading="lazy"><figcaption>겨울 연비 한 달 계산과 공기압·점검 순서 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-7">7. 겨울철 연비를 지키는 순서</h2>
+<ol><li><strong>시동 후 30초 안에 부드럽게 출발</strong>: TS한국교통안전공단 기준. 출발 5초 후 20km/h(1,500rpm)를 넘기지 않습니다.</li>
+<li><strong>10분 예열·원격시동 줄이기</strong>: 공회전은 시간당 0.95~1.89L를 태웁니다.</li>
+<li><strong>아침에 냉간 공기압 점검</strong>: 문 안쪽 스티커 권장값, 겨울엔 2주마다.</li>
+<li><strong>짧은 볼일은 묶어서</strong>: 찬 시동 반복은 같은 거리를 한 번에 갈 때의 최대 두 배 연료.</li>
+<li><strong>성에 제거 후 출발, 열선은 필요할 때만</strong>: 뒷유리 열선·열선시트·핸들은 전기를 더 씁니다.</li>
+<li><strong>김서림에는 A/C 잠깐, 맑아지면 끄기</strong>: 에어컨·제습은 최대 31.43% 감소.</li>
+<li><strong>루프캐리어·불필요한 짐 정리</strong>: 공기저항과 무게를 줄입니다.</li>
+<li><strong>제조사 권장 겨울 오일 점도</strong>: fueleconomy.gov는 겨울용으로 제조사가 권하는 오일을 쓰라고 안내합니다.</li>
+<li><strong>급가속·급제동 줄이기</strong>: 에코드라이브의 정속 주행.</li>
+<li><strong>전기차·하이브리드</strong>: 충전 중 예열, 실내 난방보다 열선시트 우선.</li></ol>
+<h2 id="sec-8">8. 자주 묻는 질문</h2>
+<p><strong>Q. 히터를 세게 틀면 연비가 떨어지나요?</strong> 내연기관차는 아닙니다. 히터는 엔진 냉각수의 폐열을 쓰고, 한국에너지공단 시험에서 설정 온도(18·22·26℃)에 따른 편차는 보도 기준 최대 1.2%였습니다. 다만 시동 직후 찬 엔진에 히터를 최대로 켜는 것은 피하고, 송풍기·열선시트·뒷유리 열선은 필요할 때만 쓰십시오. 전기차·하이브리드는 히터가 배터리 전력을 직접 씁니다.</p>
+<p><strong>Q. 겨울에는 5~10분 예열해야 하나요?</strong> 아닙니다. TS한국교통안전공단은 겨울 적정 예열을 <strong>30초</strong>로 안내하고, fueleconomy.gov도 약 30초 뒤 부드럽게 출발하라고 권합니다. 공회전은 시간당 0.95~1.89L를 태우고 1분 이상 정차면 시동을 끄는 편이 이득입니다.</p>
+<p><strong>Q. 겨울에 공기압을 평소보다 높여야 하나요?</strong> 기준은 운전석 문 안쪽 스티커의 권장값입니다. 기온이 내려가면 공기압이 저절로 내려가므로, <strong>권장값에 맞추는 것</strong>이 핵심입니다. 권장값보다 과하게 넣으면 접지력·제동 성능이 떨어질 수 있습니다. 타이어 옆면의 <code>MAX PRESS</code>는 타이어 구조의 한계값이지 내 차의 권장값이 아닙니다.</p>
+<p><strong>Q. 전기차는 겨울에 얼마나 떨어지나요?</strong> fueleconomy.gov(2019 AAA 연구 인용) 기준 난방을 켜면 복합 연비 약 39%, 주행거리 약 41%가 줄어듭니다. 난방을 끄면 연비 8%·거리 약 12% 감소입니다. 충전 중 실내를 미리 데우고, 실내 난방 대신 열선시트를 쓰는 것이 미 DOE 권고입니다.</p>
+<p><strong>Q. 겨울철 짧은 주행이 왜 나쁜가요?</strong> 엔진·오일이 정상 온도에 오르기 전에 도착하므로 매번 비효율 구간을 보냅니다. fueleconomy.gov는 찬 시동으로 짧은 운행을 반복하면 같은 거리를 한 번에 가는 것보다 최대 두 배 연료가 들 수 있다고 적습니다. 볼일은 묶어서 다니십시오.</p>
+<p><strong>Q. 연료를 가득 넣으면 연비에 나쁜가요?</strong> KOTSA 에코드라이브는 "자동차 연료 절반만 채워 운행"을 실천 항목으로 제시합니다. 다만 무게의 영향은 차량·주행 조건에 따라 달라 실측 수치를 일반화하기 어렵습니다. 급가속·공회전·공기압처럼 확인된 항목을 먼저 챙기십시오.</p>
+<h2 id="sec-9">9. 참고 자료 (2026년 12월 23일 확인)</h2>
+<ul><li>U.S. DOE·EPA, Fuel Economy in Cold Weather — 20°F vs 77°F 가솔린 도심 약 15%·단거리 최대 24%·하이브리드 30~34%·EV 39%·주행거리 41%, 원인 8가지, 30초 출발 — <a href="https://www.fueleconomy.gov/feg/coldweather.shtml" target="_blank" rel="noopener">https://www.fueleconomy.gov/feg/coldweather.shtml</a> (2026-12-08 Wayback 스냅샷 확인; 라이브 2026-12-23 점검 중)</li>
+<li>U.S. DOE·EPA, Planning and Combining Trips — 찬 시동 짧은 운행 반복은 최대 2배 연료 — <a href="https://www.fueleconomy.gov/feg/planning.shtml" target="_blank" rel="noopener">https://www.fueleconomy.gov/feg/planning.shtml</a> (2026-12-07 Wayback 스냅샷)</li>
+<li>U.S. DOE·EPA, Driving More Efficiently — 공회전 0.25~0.5갤런/시간, 재시동 약 10초분, 1분 이상 정차 시 시동 끄기, 수동 재시동 하루 10회·5마일 — <a href="https://www.fueleconomy.gov/feg/driveHabits.jsp" target="_blank" rel="noopener">https://www.fueleconomy.gov/feg/driveHabits.jsp</a></li>
+<li>U.S. Department of Energy, Tips For Your Tank This Summer Driving Season (2022-07-18) — 공회전 0.25~0.5갤런/시간, 적정 공기압 0.6% 평균·최대 3%, 0.2%/psi — <a href="https://www.energy.gov/articles/tips-your-tank-summer-driving-season" target="_blank" rel="noopener">https://www.energy.gov/articles/tips-your-tank-summer-driving-season</a></li>
+<li>U.S. DOE, Gas-Saving Tips (2017-02, OSTI 1364224) — 적정 공기압 0.6% 평균·최대 3%, 0.2%/psi — <a href="https://www.osti.gov/biblio/1364224" target="_blank" rel="noopener">https://www.osti.gov/biblio/1364224</a></li>
+<li>TS한국교통안전공단, 에코드라이브 실천항목 — 엔진 예열 여름 10초~겨울 30초, 출발 5초 후 20km/h(1,500rpm), 경제속도 50~80·90~100km/h — <a href="https://main.kotsa.or.kr/portal/contents.do?menuCode=01070403" target="_blank" rel="noopener">https://main.kotsa.or.kr/portal/contents.do?menuCode=01070403</a></li>
+<li>부산일보, 자동차 에어컨 온도를 높이면 휘발유 사용을 줄일 수 있을까? [궁물받는다] (2023-07-15) — 한국에너지공단 답변: 히터는 폐열 활용(추가 부하 없음), 에어컨 최대 31.43%(3.1km/L) 저하 — <a href="https://www.busan.com/view/busan/view.php?code=2023071010364229972" target="_blank" rel="noopener">https://www.busan.com/view/busan/view.php?code=2023071010364229972</a></li>
+<li>IT동아, 겨울철 자동차 히터, 내연차 연비에 미치는 영향 거의 없다 (2022-12-02) — 한국에너지공단 자동차연비센터 시험: −6.7℃·습도 0%, 18/22/26℃, 12회 — <a href="https://it.donga.com/103122/" target="_blank" rel="noopener">https://it.donga.com/103122/</a></li>
+<li>오토카뉴스, "여태까지 속고 있었네"…겨울철 운전 방법 (2025-12-22) — 히터 설정온도 편차 최대 1.2% (보도) — <a href="https://autocarnews.co.kr/info/car-heater-fuel-efficiency-myth-winter-driving/" target="_blank" rel="noopener">https://autocarnews.co.kr/info/car-heater-fuel-efficiency-myth-winter-driving/</a></li>
+<li>연합뉴스, 주유소 기름값 31주째 하락…서울 5주 연속 1천800원대 (2026-12-19) — 오피넷 12월 셋째 주(13~17일) 전국 휘발유 평균 1,833.5원/L — <a href="https://www.yna.co.kr/view/AKR20261218153700003" target="_blank" rel="noopener">https://www.yna.co.kr/view/AKR20261218153700003</a></li>
+<li>콘티넨탈 타이어, 기온 10℃마다 1~2psi(0.07~0.14bar) 하락·겨울 2주 점검 안내 — 픽얼리 <a href="/articles/tire-replacement-tread-dot-guide">타이어 교체 시기와 표시 읽기</a>에서 인용</li>
+<li>픽얼리 확인 자료 — <a href="/articles/tire-replacement-tread-dot-guide">타이어 교체 시기와 표시 읽기</a>, <a href="/articles/dashcam-parking-battery-guide">블랙박스 주차녹화와 배터리</a>, <a href="/articles/winter-heater-electricity-cost-guide">전기히터·온풍기 전기요금</a></li></ul>
+<p>※ 이 글은 일반 정보이며 특정 차량의 연비를 보장하지 않습니다. 미국 DOE·EPA 시험값을 한국 가격에 대입한 계산은 추정이며, 실제 연비는 차종·주행 조건·기온·타이어 상태에 따라 달라집니다.</p>
+      </div>
+      <footer class="article-end">
+        <div class="tags">
+          <span class="tag">#겨울철 자동차 연비</span><span class="tag">#겨울 연비 하락</span><span class="tag">#엔진 예열 30초</span><span class="tag">#자동차 히터 연비</span><span class="tag">#공회전 예열</span><span class="tag">#타이어 공기압 연비</span><span class="tag">#겨울철 공기압</span><span class="tag">#전기차 겨울 주행거리</span><span class="tag">#하이브리드 겨울 연비</span><span class="tag">#에코드라이브</span><span class="tag">#구매 가이드</span>
+        </div>
+        <div class="share-row">
+          <span class="label">공유</span>
+          <button class="btn-ghost" type="button" data-copy-link="https://pickearly.com/articles/winter-fuel-economy-guide">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 12.2 12.2 8M8.7 5.3l1.5-1.5a3.2 3.2 0 1 1 4.5 4.5l-1.5 1.5M11.3 14.7l-1.5 1.5a3.2 3.2 0 1 1-4.5-4.5l1.5-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-copy-label>링크 복사</span>
+          </button>
+          <a class="btn-ghost" href="mailto:?subject=%EA%B2%A8%EC%9A%B8%EC%B2%A0%20%EC%9E%90%EB%8F%99%EC%B0%A8%20%EC%97%B0%EB%B9%84%20%E2%80%94%2015%25%20%ED%95%98%EB%9D%BD%EA%B3%BC%20%EC%98%88%EC%97%B4%C2%B7%ED%9E%88%ED%84%B0%C2%B7%EA%B3%B5%EA%B8%B0%EC%95%95%20%EA%B3%84%EC%82%B0&body=https%3A//pickearly.com/articles/winter-fuel-economy-guide">메일로 보내기</a>
+          <a class="btn-ghost" href="../articles">전체 기사</a>
+        </div>
+      </footer>
+      <section class="related">
+  <h2>이어서 읽기</h2>
+  <a class="related-card" href="ssd-nvme-buying-guide">
+    <span class="rc-thumb"><img src="../assets/images/thumb-ssd.png" alt="SSD 고르는 법 — PCIe 4.0·5.0·TLC·QLC·TBW·DRAM (픽얼리 구매 가이드)" loading="lazy"></span>
+    <span class="rc-body">
+      <span class="badge cat-guide">픽얼리 · 구매 가이드</span>
+      <h3>SSD 고르는 법 — PCIe 4.0·5.0·TLC·QLC·TBW·DRAM</h3>
+    </span>
+  </a>
+</section>
+    </div>
+    <aside class="toc" aria-label="목차">
+  <div class="toc-title">In this article</div>
+  <ol><li><a href="#sec-1" data-toc-link>1. 한눈에 — 겨울에 얼마나 떨어지나</a></li>
+<li><a href="#sec-2" data-toc-link>2. 왜 떨어지나 — 히터가 아니라 차가운 엔진입니다</a></li>
+<li><a href="#sec-3" data-toc-link>3. 히터는 연비를 깎나 — 내연기관은 폐열, 전기차는 전기</a></li>
+<li><a href="#sec-4" data-toc-link>4. 공회전 예열 — 시간당 0.95~1.89L, 30초면 충분</a></li>
+<li><a href="#sec-5" data-toc-link>5. 타이어 공기압 — 10℃마다 0.07~0.14bar, 1psi마다 0.2%</a></li>
+<li><a href="#sec-6" data-toc-link>6. 내 차에 대입 — 한 달 연료비가 얼마나 늘까</a></li>
+<li><a href="#sec-7" data-toc-link>7. 겨울철 연비를 지키는 순서</a></li>
+<li><a href="#sec-8" data-toc-link>8. 자주 묻는 질문</a></li>
+<li><a href="#sec-9" data-toc-link>9. 참고 자료 (2026년 12월 23일 확인)</a></li></ol>
+</aside>
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="../">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3 23h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 24.2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M7.6 17.6A9.6 9.6 0 0 1 24.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="16" cy="9.4" r="2.5" fill="currentColor"/>
+</svg>
+          <span class="brand-text">
+            <span class="brand-name">Pick<span class="thin">Early</span></span>
+            <span class="brand-sub">얼리어답터 연구소</span>
+          </span>
+        </a>
+        <p>사기 전에 알아야 할 것부터 정리합니다. 쿠팡·알리에서 직접 확인한 값과 후기만으로 쓰는 리뷰 연구소.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Articles</h4>
+        <ul>
+          <li><a href="../articles">전체 기사</a></li>
+          <li><a href="../articles?c=coupang">AI 스마트 가전</a></li>
+          <li><a href="../articles?c=ali">AI 아이디어 기기</a></li>
+          <li><a href="../articles?c=guide">구매 가이드</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="../about">연구소 소개</a></li>
+          <li><a href="../about#disclosure">제휴 고지</a></li>
+          <li><a href="../privacy">개인정보처리방침</a></li>
+          <li><a href="../feed.xml">RSS 구독</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclosure">
+      <b>제휴 고지</b> · 픽얼리는 쿠팡 파트너스와 알리익스프레스 어필리에이트 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 수수료는 글의 결론에 영향을 주지 않으며, 구매 가격은 동일합니다.<br>
+      <b>정보 고지</b> · 본 사이트의 가격·재고·사양은 각 글에 적힌 확인 시점의 값이며, 판매처 사정에 따라 달라질 수 있습니다. 중요한 결정 전에는 판매 페이지의 최종 조건을 확인하세요.<br>
+      © 2026 PickEarly · 픽얼리 얼리어답터 연구소 · <a href="../privacy">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=20261211" defer></script>
+</body>
+</html>

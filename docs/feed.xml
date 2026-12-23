@@ -6,7 +6,23 @@
     <description>쿠팡·알리에서 진짜 쓸 만한 것만 골라, 사기 전에 알아야 할 것부터 정리하는 얼리어답터 리뷰 연구소.</description>
     <language>ko</language>
     <atom:link href="https://pickearly.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 22 Dec 2026 10:21:16 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 12:20:44 +0900</lastBuildDate>
+    <item>
+      <title>SSD 고르는 법 — PCIe 4.0·5.0·TLC·QLC·TBW·DRAM</title>
+      <link>https://pickearly.com/articles/ssd-nvme-buying-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/ssd-nvme-buying-guide</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>SSD 성능은 &#x27;최대 7,450MB/s&#x27; 한 줄로 정해지지 않습니다. SATA 6Gb/s(SATA SSD 560MB/s)와 PCIe 3.0·4.0·5.0 x4의 이론 대역폭(3.94·7.88·15.75GB/s), 삼성 990 PRO(7,450MB/s·600~2,400TBW)와 9100 PRO(14,800MB/s·600~4,800TBW), QLC 크루셜 P3 Plus(1TB 220TBW)의 공식 스펙을 비교했습니다. M.2 2280·2230 크기와 M·B+M 키, TLC·QLC와 DRAM·HMB, SLC 캐시가 차면 쓰기 속도가 떨어지는 이유, TBW를 하루 쓰기량으로 환산하는 계산, PS5가 요구하는 PCIe 4.0·5,500MB/s 조건까지 정리한 제휴 링크 없는 가이드입니다.</description>
+    </item>
+    <item>
+      <title>겨울철 자동차 연비 — 15% 하락과 예열·히터·공기압 계산</title>
+      <link>https://pickearly.com/articles/winter-fuel-economy-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/winter-fuel-economy-guide</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>미국 에너지부(DOE)·EPA의 fueleconomy.gov 시험값 기준으로, 일반 휘발유차의 도심 연비는 영하 6.7℃(20°F)에서 25℃(77°F)보다 약 15% 낮고 5~6km 단거리에서는 최대 24% 떨어집니다. 하이브리드는 30~34%, 전기차는 복합 39%·주행거리 41% 감소가 기준값입니다. 내연기관 히터는 엔진 폐열이라 연비 영향이 거의 없고(한국에너지공단 시험 설정온도 편차 최대 1.2% 보도), 진짜 원인은 차가운 엔진·엔진오일, 낮아진 타이어 공기압, 공회전 예열입니다. 공회전 0.95~1.89L/h과 하루 10분×90일 예열 비용, 10℃마다 0.07~0.14bar 공기압 감소와 연비 0.2%/psi, 예열 30초(TS한국교통안전공단)를 계산했습니다. 제휴 링크 없는 가이드입니다.</description>
+    </item>
     <item>
       <title>블루투스 코덱 — SBC·AAC·aptX·LDAC와 LE Audio 차이</title>
       <link>https://pickearly.com/articles/bluetooth-audio-codec-guide</link>
