@@ -6,7 +6,23 @@
     <description>쿠팡·알리에서 진짜 쓸 만한 것만 골라, 사기 전에 알아야 할 것부터 정리하는 얼리어답터 리뷰 연구소.</description>
     <language>ko</language>
     <atom:link href="https://pickearly.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 23 Dec 2026 12:20:44 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 10:22:55 +0900</lastBuildDate>
+    <item>
+      <title>USB-C 케이블 종류 — 480Mbps·USB4·썬더볼트·4K 출력</title>
+      <link>https://pickearly.com/articles/usb-c-cable-data-video-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/usb-c-cable-data-video-guide</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>USB-C 케이블은 모양이 같아도 데이터 속도가 480Mbps부터 120Gbps까지 차이가 납니다. USB-IF의 소비자용 이름(USB 5Gbps·10Gbps·20Gbps·40Gbps·80Gbps)과 USB 3.2 Gen 2×2·USB4·썬더볼트 4·5의 관계, USB-C 커넥터의 고속 레인 4개를 DisplayPort가 나누는 방식, 4K 120Hz 10bit 4:4:4(약 40.1Gbps)가 DP 1.4 HBR3(데이터 25.92Gbps)에서 안 되는 이유와 DSC·DP 2.1(80Gbps), 최대 240W 케이블이 USB 2 속도인 예(애플 240W USB-C 케이블), 아이폰 15·16 프로의 10Gbps 조건까지 정리한 제휴 링크 없는 가이드입니다.</description>
+    </item>
+    <item>
+      <title>IP 등급 읽는 법 — IP68·IP67·IPX4·5ATM 방수·방진 차이</title>
+      <link>https://pickearly.com/articles/ip-rating-waterproof-dust-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/ip-rating-waterproof-dust-guide</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>IP68의 &#x27;8&#x27;은 &#x27;6m&#x27;이 아니라 제조사가 정한 조건을 뜻합니다. IEC 60529의 두 자리(고체 0~6, 물 0~9)와 IPX7의 1m·30분, IP68의 제조사 지정 조건(아이폰 12~18 Pro 6m·30분, 갤럭시 S25 1.5m·30분, 아이폰 7~XR IP67 1m·30분), 5ATM(정지 상태 50m·10분, ISO 22810)과 IPX8의 차이, 에어팟 프로 3 IP57·에어팟 4 IP54 등 이어폰 등급, IPX7·IPX8이 물줄기(IPX5·6)를 보장하지 않는 이유, 물에 젖었을 때 쌀·열풍·면봉을 쓰면 안 되는 이유와 Apple·삼성의 건조 절차를 정리한 제휴 링크 없는 가이드입니다.</description>
+    </item>
     <item>
       <title>SSD 고르는 법 — PCIe 4.0·5.0·TLC·QLC·TBW·DRAM</title>
       <link>https://pickearly.com/articles/ssd-nvme-buying-guide</link>

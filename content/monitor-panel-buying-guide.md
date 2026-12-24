@@ -8,7 +8,7 @@ short_title: |
   주사율·HDR 표시까지
 excerpt: "스펙 표의 '1ms'는 GtG일 수도 MPRT일 수도 있고, 'HDR10'은 인증 등급이 아닌 색 형식입니다. IPS·VA·TN·OLED 패널의 강점과 약점, 60Hz(16.7ms)에서 144Hz(6.9ms)·240Hz(4.2ms)까지 프레임 시간, 27인치 FHD 81.6 PPI·QHD 108.8 PPI·UHD 163.2 PPI 계산, VESA DisplayHDR 400~1400·True Black 기준, DisplayPort 1.4(25.92Gbps)·2.1(77.37Gbps)과 HDMI 2.1(48Gbps) 대역폭, USB-C PD 65~90W·VESA 마운트까지 정리했습니다. 제휴 링크 없는 가이드입니다."
 date: 2026-12-20
-updated: 2026-12-22
+updated: 2026-12-24
 thumb: assets/images/thumb-monitor-panel.png
 thumb_alt: "모니터 고르는 법 — IPS·VA·OLED 패널과 주사율·응답속도·HDR 읽기 (픽얼리 구매 가이드)"
 og: assets/og/og-monitor-panel.png
@@ -215,7 +215,7 @@ HDMI 수치는 HDMI LA 문서 기준이며, 픽얼리가 [4K 120Hz가 안 될 �
 
 ### USB-C 한 케이블 — DP Alt Mode와 PD
 
-LG전자 FAQ는 "노트북의 USB-C 포트가 **영상 출력(디스플레이포트 Alt 모드)** 을 지원하면 USB-C 케이블 하나로 영상+음성+전원(최대 90W 충전)까지 동시에 연결할 수 있다"고 안내합니다. LG의 지원 문서는 기존 USB가 15W까지만 공급했고, **USB PD 4.0 케이블은 최대 100W**까지 공급한다고 설명합니다. 모니터에 따라 PD 65W인 모델과 90W인 모델이 있으므로, 노트북의 충전 요구량(예: 65W 이상)을 확인해야 합니다.
+LG전자 FAQ는 "노트북의 USB-C 포트가 **영상 출력(디스플레이포트 Alt 모드)** 을 지원하면 USB-C 케이블 하나로 영상+음성+전원(최대 90W 충전)까지 동시에 연결할 수 있다"고 안내합니다. LG의 지원 문서는 기존 USB가 15W까지만 공급했고, **USB PD 4.0 케이블은 최대 100W**까지 공급한다고 설명합니다. 모니터에 따라 PD 65W인 모델과 90W인 모델이 있으므로, 노트북의 충전 요구량(예: 65W 이상)을 확인해야 합니다. USB-C 케이블의 데이터 속도(480Mbps~80Gbps)와 고속 레인 배분은 [USB-C 케이블 종류 — 480Mbps·USB4·썬더볼트·4K 출력](/articles/usb-c-cable-data-video-guide)에 정리했습니다.
 
 주의할 점도 있습니다. LG FAQ는 "지원 여부와 구성품 케이블 포함 여부는 모델별로 다르다"고 밝힙니다. 예를 들어 LG 34BQ65V 스펙은 USB-C PD 65W를 지원하지만 DP 케이블은 포함되지 않았습니다. 모니터의 USB-C가 **DP Alt Mode**를 지원하는지, **PD 출력이 몇 W인지**, **USB 허브(다운스트림 포트)** 가 있는지를 상세 스펙에서 봅니다.
 
