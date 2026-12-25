@@ -8,7 +8,7 @@ short_title: |
   TBW·DRAM·M.2 키 읽기
 excerpt: "SSD 성능은 '최대 7,450MB/s' 한 줄로 정해지지 않습니다. SATA 6Gb/s(SATA SSD 560MB/s)와 PCIe 3.0·4.0·5.0 x4의 이론 대역폭(3.94·7.88·15.75GB/s), 삼성 990 PRO(7,450MB/s·600~2,400TBW)와 9100 PRO(14,800MB/s·600~4,800TBW), QLC 크루셜 P3 Plus(1TB 220TBW)의 공식 스펙을 비교했습니다. M.2 2280·2230 크기와 M·B+M 키, TLC·QLC와 DRAM·HMB, SLC 캐시가 차면 쓰기 속도가 떨어지는 이유, TBW를 하루 쓰기량으로 환산하는 계산, PS5가 요구하는 PCIe 4.0·5,500MB/s 조건까지 정리한 제휴 링크 없는 가이드입니다."
 date: 2026-12-23
-updated: 2026-12-24
+updated: 2026-12-25
 thumb: assets/images/thumb-ssd.png
 thumb_alt: "SSD 고르는 법 — PCIe 4.0·5.0·TLC·QLC·TBW·DRAM (픽얼리 구매 가이드)"
 og: assets/og/og-ssd.png
@@ -43,7 +43,7 @@ draft: false
 
 SSD를 사려고 상품 페이지를 열면 맨 위에 **"최대 7,450MB/s"** 같은 숫자가 먼저 보입니다. 그런데 같은 7,450MB/s 드라이브를 오래된 노트북에 달면 3,500MB/s 근처에서 멈추고, 중고로 싸게 나온 1TB는 같은 용량의 프리미엄 제품보다 쓰기 보장량(TBW)이 3분의 1도 안 되는 경우가 있습니다. SSD는 **속도 숫자 하나가 아니라 슬롯·인터페이스·NAND·캐시·보증이 함께 정합니다.**
 
-이 글은 세 가지 순서로 씁니다. ① SATA·PCIe 3.0·4.0·5.0의 속도 천장이 어디인지, ② 스펙 표의 M.2 키·TLC·QLC·DRAM·TBW가 무슨 뜻인지, ③ 내 기기(PC·노트북·PS5)에 맞는지 확인하는 순서. 작은 저장장치를 고르는 기준은 [블랙박스·홈캠 microSD 고르는 법](/articles/dashcam-microsd-speed-endurance-guide)에, 중고 PC에 들어가는 저장장치는 [GMKtec G3S 미니PC](/articles/gmktec-g3s-mini-pc)와 [LG 그램 AI 16](/articles/lg-gram-ai-16-16zb90s) 글에서 실제 제품을 볼 수 있습니다.
+이 글은 세 가지 순서로 씁니다. ① SATA·PCIe 3.0·4.0·5.0의 속도 천장이 어디인지, ② 스펙 표의 M.2 키·TLC·QLC·DRAM·TBW가 무슨 뜻인지, ③ 내 기기(PC·노트북·PS5)에 맞는지 확인하는 순서. 작은 저장장치를 고르는 기준은 [블랙박스·홈캠 microSD 고르는 법](/articles/dashcam-microsd-speed-endurance-guide)에, 중고 PC에 들어가는 저장장치는 [GMKtec G3S 미니PC](/articles/gmktec-g3s-mini-pc)와 [LG 그램 AI 16](/articles/lg-gram-ai-16-16zb90s) 글에서 실제 제품을 볼 수 있습니다. 램(DDR4·DDR5·LPDDR5X)의 세대·핀 수·듀얼채널은 [노트북·PC 램 고르는 법](/articles/ram-ddr4-ddr5-lpddr5x-upgrade-guide)에 따로 정리했습니다.
 
 ![SSD 인터페이스별 속도 천장 — SATA 560MB/s에서 PCIe 5.0 14,800MB/s까지 (도해 = 픽얼리)](ssd-fig-speed.png)
 

@@ -6,7 +6,23 @@
     <description>쿠팡·알리에서 진짜 쓸 만한 것만 골라, 사기 전에 알아야 할 것부터 정리하는 얼리어답터 리뷰 연구소.</description>
     <language>ko</language>
     <atom:link href="https://pickearly.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 24 Dec 2026 10:22:55 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 10:24:52 +0900</lastBuildDate>
+    <item>
+      <title>식기세척기 전기·수도요금과 세제·린스·소금·필터 관리</title>
+      <link>https://pickearly.com/articles/dishwasher-electricity-water-care-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/dishwasher-electricity-water-care-guide</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>식기세척기 표준코스 1회는 0.624kWh·물 14.9L입니다. 한전 주택용 저압 누진 3단계의 마지막 1kWh 단가(151.4·258.2·363.0원)로 계산하면 1회 94·161·227원, 물 14.9L는 서울 가정용 1,230원/㎥ 기준 18원입니다. 하루 1회(월 30회)·3단계 집이면 월 7,345원. 한국소비자원 5종 시험의 자동코스 실측 1,305~1,846Wh와 린스 사용 시 전기 20% 감소, 세제·린스·소금(연수장치)의 양과 주의, 필터 한 달 1회·구연산 세척까지 정리한 제휴 링크 없는 가이드입니다.</description>
+    </item>
+    <item>
+      <title>노트북·PC 램 고르는 법 — DDR4·DDR5·LPDDR5X와 듀얼채널</title>
+      <link>https://pickearly.com/articles/ram-ddr4-ddr5-lpddr5x-upgrade-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/ram-ddr4-ddr5-lpddr5x-upgrade-guide</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>램 성능은 &#x27;DDR5-5600&#x27; 한 줄로 정해지지 않습니다. DDR4(2133~3200 MT/s·1.2V·SODIMM 260핀)와 DDR5(4800~9200 MT/s·1.1V·SODIMM 262핀)는 노치가 달라 서로 꽂히지 않고, LPDDR5X는 최대 8533Mbps·64비트 68.3GB/s지만 대부분 메인보드에 납땜된 온보드입니다. MT/s×8바이트 대역폭 계산(DDR4-3200 25.6, DDR5-5600 44.8, 듀얼 DDR5-6400 102.4GB/s), 듀얼채널·2DPC 감속, 작업 관리자에서 속도·슬롯·폼팩터 확인법, Intel N95 1채널·최대 16GB와 LG 그램 온보드 16GB 사례, Windows 11 4GB·Copilot+ PC 16GB 기준까지 정리한 제휴 링크 없는 가이드입니다.</description>
+    </item>
     <item>
       <title>USB-C 케이블 종류 — 480Mbps·USB4·썬더볼트·4K 출력</title>
       <link>https://pickearly.com/articles/usb-c-cable-data-video-guide</link>

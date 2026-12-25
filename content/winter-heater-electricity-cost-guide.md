@@ -8,7 +8,7 @@ short_title: |
   400kWh 벽과 전용 콘센트
 excerpt: "전기히터·온풍기·라디에이터는 방식이 달라도 같은 W면 같은 열, 같은 요금입니다. 2,000W를 하루 8시간 한 달 틀면 480kWh로 400kWh를 넘겨 3단계가 붙고, 평소 300kWh인 집이면 청구액이 8만 원 넘게 늘어납니다. 제품 라벨의 '월간 에너지비용'이 실제 고지서보다 낮게 찍히는 이유(3kW 이상은 일반용 단가)와 400kWh·1,000kWh 문턱, 16A 콘센트의 한계를 한국전력 요금표와 효율관리기자재 운용규정으로 정리했습니다. 제휴 링크 없는 가이드입니다."
 date: 2026-12-16
-updated: 2026-12-23
+updated: 2026-12-25
 thumb: assets/images/thumb-heater-power.png
 thumb_alt: "전기히터·온풍기 전기요금 — 2kW 8시간이면 480kWh (픽얼리 구매 가이드)"
 og: assets/og/og-heater-power.png
@@ -76,7 +76,7 @@ draft: false
 - 3단계(400kWh 초과) — **363.0원/kWh** (307.3원 기준)
 - 동계 슈퍼유저(12~2월, 1,000kWh 초과분) — **847.5원/kWh** (736.2원 기준)
 
-이 값은 "이미 그 단계까지 쓴 집이 1kWh를 더 쓸 때"의 금액입니다. 기본요금은 따로 붙습니다. 같은 방식의 계산을 가전 하나에 적용한 예는 [히트펌프 건조기 전기요금](/articles/heat-pump-dryer-power-filter-care)과 [공기청정기 전기요금](/articles/air-purifier-size-filter-guide) 글에 있습니다.
+이 값은 "이미 그 단계까지 쓴 집이 1kWh를 더 쓸 때"의 금액입니다. 기본요금은 따로 붙습니다. 같은 방식의 계산을 가전 하나에 적용한 예는 [히트펌프 건조기 전기요금](/articles/heat-pump-dryer-power-filter-care)과 [공기청정기 전기요금](/articles/air-purifier-size-filter-guide) 글에 있습니다. 식기세척기(0.624kWh·물 14.9L)를 같은 단가로 계산한 예는 [식기세척기 전기·수도요금과 세제·린스·소금·필터 관리](/articles/dishwasher-electricity-water-care-guide)에 있습니다.
 
 ## 3. 400kWh 벽 — 1kWh에 6,780원이 붙습니다
 
