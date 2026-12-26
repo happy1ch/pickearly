@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>멀티탭 16A·10A — 3,520W 과부하 계산과 안전 사용 — 픽얼리 PickEarly</title>
+<meta name="description" content="멀티탭에 적힌 16A 250V는 250V 기준 4,000W지만, 220V에서는 3,520W이고 안전 사용선은 그 80%인 2,816W입니다. 분전반 전열 차단기는 20A라 멀티탭 16A를 넘어도 차단기가 내려가지 않을 수 있습니다. 한국화재보험협회·한국전기안전공사·한국전기설비규정(KEC)과 제조사 정격으로 10A·16A 허용 전력, 고용량 가전 조합 계산, 전선 굵기·차단기·접지·교체 기준을 정리했습니다. 제휴 링크 없는 가이드입니다.">
+<meta name="author" content="픽얼리 편집부">
+<meta name="naver-site-verification" content="62c134f9f35274486d6aafe568e36546e251930f">
+<link rel="canonical" href="https://pickearly.com/articles/multitap-16a-10a-overload-guide">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6511220223492127" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CYHNJCFCG5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-CYHNJCFCG5');
+</script>
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zlhow5e2j4");
+</script>
+<meta name="theme-color" content="#15171b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="픽얼리 PickEarly">
+<meta property="og:title" content="멀티탭 16A·10A — 3,520W 과부하 계산과 안전 사용 — 픽얼리 PickEarly">
+<meta property="og:description" content="멀티탭에 적힌 16A 250V는 250V 기준 4,000W지만, 220V에서는 3,520W이고 안전 사용선은 그 80%인 2,816W입니다. 분전반 전열 차단기는 20A라 멀티탭 16A를 넘어도 차단기가 내려가지 않을 수 있습니다. 한국화재보험협회·한국전기안전공사·한국전기설비규정(KEC)과 제조사 정격으로 10A·16A 허용 전력, 고용량 가전 조합 계산, 전선 굵기·차단기·접지·교체 기준을 정리했습니다. 제휴 링크 없는 가이드입니다.">
+<meta property="og:url" content="https://pickearly.com/articles/multitap-16a-10a-overload-guide">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://pickearly.com/assets/og/og-mt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PickEarly 픽얼리">
+<meta name="twitter:image" content="https://pickearly.com/assets/og/og-mt.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="멀티탭 16A·10A — 3,520W 과부하 계산과 안전 사용 — 픽얼리 PickEarly">
+<meta name="twitter:description" content="멀티탭에 적힌 16A 250V는 250V 기준 4,000W지만, 220V에서는 3,520W이고 안전 사용선은 그 80%인 2,816W입니다. 분전반 전열 차단기는 20A라 멀티탭 16A를 넘어도 차단기가 내려가지 않을 수 있습니다. 한국화재보험협회·한국전기안전공사·한국전기설비규정(KEC)과 제조사 정격으로 10A·16A 허용 전력, 고용량 가전 조합 계산, 전선 굵기·차단기·접지·교체 기준을 정리했습니다. 제휴 링크 없는 가이드입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="픽얼리 PickEarly" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css?v=20261211">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "멀티탭 16A·10A — 3,520W 과부하 계산과 안전 사용", "description": "멀티탭에 적힌 16A 250V는 250V 기준 4,000W지만, 220V에서는 3,520W이고 안전 사용선은 그 80%인 2,816W입니다. 분전반 전열 차단기는 20A라 멀티탭 16A를 넘어도 차단기가 내려가지 않을 수 있습니다. 한국화재보험협회·한국전기안전공사·한국전기설비규정(KEC)과 제조사 정격으로 10A·16A 허용 전력, 고용량 가전 조합 계산, 전선 굵기·차단기·접지·교체 기준을 정리했습니다. 제휴 링크 없는 가이드입니다.", "inLanguage": "ko", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "픽얼리 편집부"}, "publisher": {"@type": "Organization", "name": "픽얼리 PickEarly"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://pickearly.com/articles/multitap-16a-10a-overload-guide"}, "image": "https://pickearly.com/assets/og/og-mt.png", "articleSection": "구매 가이드", "keywords": "멀티탭 허용전력, 멀티탭 16A 3,520W, 멀티탭 10A, 멀티탭 과부하, 문어발 콘센트, 16A 콘센트 용량, 고용량 멀티탭, 차단기 20A, 전선 허용전류 2.5㎟, 구매 가이드", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://pickearly.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 기사", "item": "https://pickearly.com/articles"}, {"@type": "ListItem", "position": 3, "name": "멀티탭 16A·10A — 3,520W 과부하 계산과 안전 사용", "item": "https://pickearly.com/articles/multitap-16a-10a-overload-guide"}]}</script>
+</head>
+<body class="page-article">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="픽얼리 홈">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3 23h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 24.2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M7.6 17.6A9.6 9.6 0 0 1 24.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="16" cy="9.4" r="2.5" fill="currentColor"/>
+</svg>
+      <span class="brand-text">
+        <span class="brand-name">Pick<span class="thin">Early</span></span>
+        <span class="brand-sub">얼리어답터 연구소</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../">홈</a><a href="../articles" aria-current="page">전체 기사</a><a href="../about">연구소 소개</a>
+    </nav>
+    <a class="header-cta" href="../#lab">연구소 원칙 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+
+<div class="progress" data-progress></div>
+<article>
+  <header class="article-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="위치">
+        <a href="../">홈</a><span class="sl">/</span>
+        <a href="../articles">구매 가이드</a><span class="sl">/</span>
+        <span>2026.12.26</span>
+      </nav>
+      <span class="badge cat-guide">픽얼리 · 구매 가이드</span>
+      <h1 class="article-title">멀티탭 16A·10A — 3,520W 과부하 계산과 안전 사용</h1>
+      <p class="article-lede">멀티탭에 적힌 16A 250V는 250V 기준 4,000W지만, 220V에서는 3,520W이고 안전 사용선은 그 80%인 2,816W입니다. 분전반 전열 차단기는 20A라 멀티탭 16A를 넘어도 차단기가 내려가지 않을 수 있습니다. 한국화재보험협회·한국전기안전공사·한국전기설비규정(KEC)과 제조사 정격으로 10A·16A 허용 전력, 고용량 가전 조합 계산, 전선 굵기·차단기·접지·교체 기준을 정리했습니다. 제휴 링크 없는 가이드입니다.</p>
+      <div class="article-meta">
+        <span class="author"><span class="author-chip">PE</span>픽얼리 편집부</span>
+        <span class="sep">·</span>
+        <span>2026.12.26 발행</span>
+        <span class="sep">·</span>
+        <span>읽는 시간 22분</span>
+      </div>
+      
+      <div class="notice notice--info">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1" fill="currentColor"/></svg>
+        <span><b>정보 안내</b> · 이 글은 제휴 링크도 구매 버튼도 없는 정보성 가이드입니다. 기준일은 2026년 12월 26일이고, 한국화재보험협회 웹진 「멀티탭의 화재위험성 및 대책」(2025-10), 한국전기안전공사 전기안전종합정보시스템, 한국전기연구원 안내, 한국전기설비규정(KEC·KS C IEC 60364-5-52), KS C 8305, 제조사 사용설명서·제품 고시를 확인해 정리했습니다. 아래 계산은 예시이고, 실제 회로 구성은 전기 시공 전문가가 확인해야 합니다.</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <div>
+      <aside class="takeaways" aria-label="이 글에서 먼저 확인할 세 가지">
+        <p class="tk-head">이 글에서 먼저 확인할 세 가지</p>
+        <ol><li>16A 250V 멀티탭은 250V에서 4,000W지만, 우리 집 220V에서는 <b>3,520W</b>입니다. 안전 사용선은 80%인 <b>2,816W</b>이고, 10A 멀티탭은 2,200W·<b>1,760W</b>입니다.</li>
+<li>분전반 전열 분기 차단기는 보통 <b>20A</b>라 멀티탭 정격 16A를 넘는 16~20A 과부하에서도 차단기가 내려가지 않을 수 있습니다. 기대지 말고 멀티탭 정격과 4구 이상 과부하 보호장치(KS C 8305)로 막습니다.</li>
+<li>히터 2,000W + 전자레인지 1,100W + 에어프라이어 1,500W = <b>4,600W(20.9A)</b>로 16A를 넘습니다. 전열기구는 벽 콘센트에 단독으로 꽂습니다.</li></ol>
+      </aside>
+      <details class="mobile-toc">
+  <summary>목차 · 9개 장 <span aria-hidden="true">▾</span></summary>
+  <ol><li><a href="#sec-1" data-toc-link>1. 한눈에 — 정격별 허용 전력</a></li>
+<li><a href="#sec-2" data-toc-link>2. 분전반 차단기 20A와 멀티탭 16A의 빈틈</a></li>
+<li><a href="#sec-3" data-toc-link>3. 고용량 가전은 몇 W인가 — 제조사 정격</a></li>
+<li><a href="#sec-4" data-toc-link>4. 조합 계산 — 언제 16A·10A를 넘는가</a></li>
+<li><a href="#sec-5" data-toc-link>5. 멀티탭 고르기 — 다섯 가지</a></li>
+<li><a href="#sec-6" data-toc-link>6. 멀티탭 화재 — 2024년 841건, 원인의 89%가 전기적</a></li>
+<li><a href="#sec-7" data-toc-link>7. 체크리스트</a></li>
+<li><a href="#sec-8" data-toc-link>8. 자주 묻는 질문</a></li>
+<li><a href="#sec-9" data-toc-link>9. 참고 자료 (2026년 12월 26일 확인)</a></li></ol>
+</details>
+      <div class="prose">
+<p class="dateline"><em>기준일 2026년 12월 26일. 한국화재보험협회 웹진 113호(2025-10), 한국전기안전공사 전기안전종합정보시스템, 한국전기연구원, 한국전기설비규정(KEC), KS C 8305, 제조사 사용설명서를 확인해 정리했습니다. 픽얼리 계산값은 그 계산임을 본문에 밝혔습니다. 이 글에는 제휴 링크가 없습니다.</em></p>
+<p>겨울철에 멀티탭 사고가 늘어납니다. 전기히터·온풍기·전기요금·전기장판·에어프라이어가 한 콘센트에 모이기 때문입니다. 그런데 멀티탭 뒷면에 적힌 <strong>"16A 250V"</strong> 를 보고 "4,000W까지 되겠네"라고 생각하면 위험합니다. 우리 집 전압은 250V가 아니라 220V이고, 안전하게 쓰라고 권하는 선은 정격의 80%입니다.</p>
+<p>이 글은 세 가지를 숫자로 정리합니다. ① 10A·16A 멀티탭이 실제로 몇 W까지 견디는지, ② 분전반 차단기(20A)와 멀티탭(16A) 사이에 왜 빈틈이 있는지, ③ 히터·전자레인지·에어프라이어·인덕션 같은 고용량 가전을 조합하면 몇 A가 흐르고 어디서 넘는지입니다. 조리기기 쪽 전기 조건은 <a href="/articles/induction-highlight-gas-cost-cookware-guide">인덕션·하이라이트·가스레인지 전기요금과 냄비 호환</a>, 전열기구 요금은 <a href="/articles/winter-heater-electricity-cost-guide">전기히터·온풍기 전기요금</a>에 이어집니다.</p>
+<figure><img src="../assets/images/mt-fig-rating.png" alt="정격 10A·16A·20A의 220V 허용 전력과 80% 안전선 (도해 = 픽얼리)" loading="lazy"><figcaption>정격 10A·16A·20A의 220V 허용 전력과 80% 안전선 (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-1">1. 한눈에 — 정격별 허용 전력</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>정격 표시</th>
+<th>220V 계산</th>
+<th>250V 기준</th>
+<th>80% 안전선(220V)</th>
+</tr></thead><tbody>
+<tr><td><strong>10A</strong> 멀티탭</td><td>2,200W</td><td>2,500W</td><td><strong>1,760W</strong> (8A)</td></tr>
+<tr><td>15A 멀티탭·콘센트</td><td>3,300W</td><td>3,750W</td><td><strong>2,640W</strong> (12A)</td></tr>
+<tr><td><strong>16A</strong> 멀티탭·콘센트</td><td><strong>3,520W</strong></td><td>4,000W</td><td><strong>2,816W</strong> (12.8A)</td></tr>
+<tr><td>20A 분기 차단기</td><td>4,400W</td><td>—</td><td>3,520W (16A)</td></tr>
+</tbody></table></div>
+<p>계산식은 간단합니다.</p>
+<blockquote>
+<p><strong>허용 전력(W) = 전압(V) × 전류(A)</strong></p>
+<p><strong>안전 사용선 = 허용 전력 × 0.8</strong></p>
+</blockquote>
+<p>한국전기연구원은 "250V 16A 멀티탭은 허용용량이 4,000W, 250V 10A는 2,500W"라고 안내하면서, <strong>전체 사용량이 허용용량의 80% 이내</strong>가 되도록 하라고 권합니다. 한국전기안전공사 전기안전종합정보시스템도 같은 80% 원칙과 "전열기구는 일반 멀티탭 대신 콘센트에 직접 꽂거나 고용량 멀티탭을 사용하라"고 안내합니다.</p>
+<p>이 글에서는 250V 표시가 아니라 <strong>우리 집 실제 전압 220V</strong>로 계산합니다. 16A 250V 멀티탭의 허용 전력은 220V에서 3,520W이고, LG전자 인덕션 설명서도 "전력 용량이 3520W 이상인 고용량 멀티탭"이라고 같은 숫자를 적습니다.</p>
+<h2 id="sec-2">2. 분전반 차단기 20A와 멀티탭 16A의 빈틈</h2>
+<p>가장 많이 놓치는 지점입니다. 한국화재보험협회 웹진 113호(2025-10)는 이렇게 적습니다.</p>
+<blockquote>
+<p>"멀티탭의 정격전류는 보통 16A이고, 멀티탭의 전원을 공급해주는 분전반 내 전열 분기 차단기는 정격전류 20A이므로 <strong>멀티탭의 정격전류 16A를 초과하는 과부하가 발생해도 분기 차단기는 차단되지 않는다.</strong>"</p>
+</blockquote>
+<p>즉 멀티탭에 3,800W(17.3A)를 꽂아도 집 안 차단기는 멀쩡할 수 있고, 열은 멀티탭 내부 전선과 접촉부에서 먼저 쌓입니다. KEC 212.4.1은 <strong>부하전류(I_B) ≤ 차단기 정격(I_n) ≤ 전선 허용전류(I_Z)</strong> 를 요구하고, 63A 이하 과전류 차단기는 정격의 1.13배에서는 60분간 동작하지 않고 1.45배에서 동작합니다(표 212.3-4). 20A 차단기라면 22.6A까지는 한 시간 가까이 버티고, 29A쯤에서 끊긴다는 뜻입니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>구간</th>
+<th>전류(220V)</th>
+<th>무슨 일이 일어나나</th>
+</tr></thead><tbody>
+<tr><td>0 ~ 12.8A</td><td>~2,816W</td><td>16A 멀티탭의 안전 사용선</td></tr>
+<tr><td>12.8 ~ 16A</td><td>2,816~3,520W</td><td>여유 없이 정격 한계까지 사용</td></tr>
+<tr><td>16 ~ 20A</td><td>3,520~4,400W</td><td><strong>멀티탭 정격 초과, 20A 차단기는 아직 버팀</strong></td></tr>
+<tr><td>20A 초과</td><td>4,400W~</td><td>차단기가 끊기기 시작(1.45배에서 60분 내)</td></tr>
+</tbody></table></div>
+<p>그래서 멀티탭에서 기대야 할 것은 분전반 차단기가 아니라 <strong>멀티탭 자체의 정격과 보호장치</strong>입니다. KS C 8305는 <strong>4구 이상 멀티콘센트에 퓨즈·차단기 같은 수동 복귀형 과부하 보호장치</strong>를 붙이도록 규정하고 있습니다(한국화재보험협회 인용). 살 때 뒷면의 "16A 250V" 표기와 함께 과부하 차단 기능이 있는지 봅니다.</p>
+<figure><img src="../assets/images/mt-fig-gap.png" alt="차단기 20A와 멀티탭 16A의 빈틈 — 16~20A는 멀티탭이 먼저 버티지 못합니다 (도해 = 픽얼리)" loading="lazy"><figcaption>차단기 20A와 멀티탭 16A의 빈틈 — 16~20A는 멀티탭이 먼저 버티지 못합니다 (도해 = 픽얼리)</figcaption></figure>
+<h3>2-1. 전선 굵기 — 2.5㎟가 최소입니다</h3>
+<p>KEC 231.3.1은 저압 옥내배선 전선을 <strong>단면적 2.5㎟ 이상 연동선</strong>으로 정합니다. KEC 232.5가 준용하는 KS C IEC 60364-5-52 부속서 B의 허용전류(동 도체, 주위 30℃, 1회로)는 이렇습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>전선·공사 방법</th>
+<th>1.5㎟</th>
+<th>2.5㎟</th>
+<th>4㎟</th>
+</tr></thead><tbody>
+<tr><td>IV(PVC 70℃) 전선관 노출·매입(B1, 단상)</td><td>17.5A</td><td><strong>24A</strong></td><td>32A</td></tr>
+<tr><td>HFIX(CV, XLPE 90℃) 전선관(B1, 단상)</td><td>23A</td><td><strong>31A</strong></td><td>42A</td></tr>
+</tbody></table></div>
+<p>주택 콘센트 회로의 표준 조합이 <strong>2.5㎟ 전선 + 20A 차단기</strong>인 이유가 여기 있습니다. IV 2.5㎟는 24A ≥ 20A로 조건을 만족하고, 1.5㎟는 옥내배선 최소 굵기에도 못 미칩니다. 같은 전선관에 회로가 여러 개 들어가면 감소계수(2회로 0.80, 3회로 0.70)를 곱하므로, 허용전류는 표보다 작아집니다.</p>
+<h2 id="sec-3">3. 고용량 가전은 몇 W인가 — 제조사 정격</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>기기·모델 예</th>
+<th>정격 소비전력</th>
+<th>출처</th>
+</tr></thead><tbody>
+<tr><td>전기히터·온풍기 (2kW급)</td><td>2,000W, 소비자24 실측 579~4,370W</td><td>효율관리 규정·소비자24 시험(2014)</td></tr>
+<tr><td>인덕션 3구 (LG BEI3 계열)</td><td>최대 <strong>3,400W</strong></td><td>LG전자 사용설명서</td></tr>
+<tr><td>인덕션 직결형 (삼성, 7,000W 이상)</td><td>6,600~7,400W</td><td>삼성전자서비스</td></tr>
+<tr><td>전자레인지 (삼성 MS23K3513AK)</td><td>1,100W (고주파 출력 700W)</td><td>삼성 공식 사양</td></tr>
+<tr><td>전자레인지 (삼성 MS23M4023AG)</td><td>1,450W (출력 1,000W)</td><td>삼성 제품 정보</td></tr>
+<tr><td>전자레인지 (삼성 MJ25R4000AT)</td><td>1,550W (출력 1,000W)</td><td>상품 정보 고시</td></tr>
+<tr><td>에어프라이어 (필립스 NA229/00)</td><td>1,500W</td><td>상품 정보 고시</td></tr>
+<tr><td>에어프라이어 (LG 카탈로그)</td><td>1,200~1,800W, 대형 2,750W</td><td>LG 베스트샵 소형가전 카탈로그</td></tr>
+<tr><td>전기주전자 (신일 SEP-LG15G)</td><td>2,000W</td><td>LG 베스트샵 카탈로그</td></tr>
+<tr><td>전기주전자 (신일 RCK-2)</td><td>1,800W</td><td>LG 베스트샵 카탈로그</td></tr>
+<tr><td>전기주전자 (케이페이지 KEP-S1800)</td><td>1,500W</td><td>LG 베스트샵 카탈로그</td></tr>
+<tr><td>헤어드라이어 (유닉스 UN-A3020)</td><td>1,800W</td><td>LG 베스트샵 카탈로그</td></tr>
+<tr><td>드럼세탁기·대형 냉장고·에어컨</td><td>2.2kW·1.5kW·3kW (일반값)</td><td>한국소방안전원 기고(2026-06)</td></tr>
+</tbody></table></div>
+<p>여기서 주의할 것은 <strong>전자레인지의 "출력 700W"와 "소비전력 1,100W"가 다르다</strong>는 점입니다. 전기 사용량은 소비전력(입력)으로 계산합니다. 같은 23L라도 모델에 따라 1,100W에서 1,550W까지 차이가 납니다. 전기밥솥·커피머신·전기그릴·식기세척기 등은 각 제품 라벨의 정격 소비전력(W)을 직접 확인하십시오.</p>
+<figure><img src="../assets/images/mt-fig-appliances.png" alt="고용량 가전 소비전력 — 인덕션 3,400W부터 전기주전자 2,000W, 전자레인지 1,100W (도해 = 픽얼리)" loading="lazy"><figcaption>고용량 가전 소비전력 — 인덕션 3,400W부터 전기주전자 2,000W, 전자레인지 1,100W (도해 = 픽얼리)</figcaption></figure>
+<h2 id="sec-4">4. 조합 계산 — 언제 16A·10A를 넘는가</h2>
+<p>모든 계산은 220V, 소비전력 합계 ÷ 220 = 전류(A)로 했습니다(픽얼리 계산, 소수 첫째 자리 반올림).</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>조합</th>
+<th>합계</th>
+<th>전류(220V)</th>
+<th>판정</th>
+</tr></thead><tbody>
+<tr><td>히터 2,000W + 전자레인지 1,100W + 에어프라이어 1,500W</td><td><strong>4,600W</strong></td><td><strong>20.9A</strong></td><td>16A 초과 · 20A 차단기 경계</td></tr>
+<tr><td>에어프라이어 1,500W + 전기주전자 2,000W</td><td>3,500W</td><td>15.9A</td><td>16A 안이지만 80%(2,816W) 초과</td></tr>
+<tr><td>전자레인지 1,100W + 전기주전자 1,500W</td><td>2,600W</td><td>11.8A</td><td>80% 안 (2,816W 이하)</td></tr>
+<tr><td>10A 멀티탭: 에어프라이어 1,500W + 헤어드라이어 1,800W</td><td>3,300W</td><td>15.0A</td><td><strong>10A의 150%</strong></td></tr>
+<tr><td>10A 멀티탭: 전기주전자 1,500W + 전자레인지 1,100W</td><td>2,600W</td><td>11.8A</td><td><strong>10A 초과</strong> (10A 안전선 1,760W)</td></tr>
+<tr><td>TV 150W + 공유기 15W + 노트북 65W + 스마트폰 20W + 스탠드 10W</td><td>260W</td><td>1.2A</td><td>여유 (80%의 9%)</td></tr>
+</tbody></table></div>
+<ul><li><strong>16A 멀티탭 하나에 전열기구 두 개는 이미 위험권</strong>입니다. 에어프라이어 1,500W와 전기주전자 2,000W만으로 3,500W로 정격 16A(3,520W) 코앞이자 80% 선(2,816W)을 25% 넘습니다.</li>
+<li><strong>10A 멀티탭은 소형 가전 전용</strong>입니다. 1,500W 에어프라이어 하나만 꽂아도 80% 선(1,760W)에 가깝고, 다른 것을 하나 더 꽂으면 곧바로 10A를 넘습니다.</li>
+<li><strong>안전한 조합은 "전열기구는 하나만"</strong>입니다. 전자레인지 1,100W 하나만 16A 멀티탭에 꽂으면 80% 선의 39%로 괜찮지만, 주전자·에어프라이어·전기밥솥을 함께 꽂으면 이야기가 달라집니다.</li></ul>
+<h3>4-1. 전열기구는 벽 콘센트에 단독으로</h3>
+<p>한국전기안전공사와 한국전기연구원은 한목소리로 <strong>전열기구·냉난방기기·대형 가전은 멀티탭이 아니라 벽 콘센트에 직접</strong> 꽂으라고 안내합니다. 벽면 콘센트도 16A 250V이므로 220V에서 3,520W가 한계인 것은 같습니다. 다만 벽 콘센트는 전선관 안 2.5㎟ 배선과 20A 차단기에 물려 있어 멀티탭보다 접촉 저항과 발열 위험이 작습니다. 에어컨처럼 2kW 이상인 제품은 별도 전용 회로(20A 배선차단기)를 권합니다(한국소방안전원 기고).</p>
+<p>인덕션은 더 까다롭습니다. LG전자 설명서는 <strong>접지된 220V·16A 전용 콘센트에 단독</strong>으로 꽂으라고 하고, 부득이할 때만 16A·3,520W 이상 접지형 고용량 멀티탭에 <strong>제품 하나만</strong> 쓰라고 합니다. 3,400W 인덕션은 80% 선(2,816W)을 이미 넘기 때문에, "고용량 멀티탭"은 안전 사용선이 아니라 <strong>정격 한계선</strong>에 맞춘 예외입니다.</p>
+<h2 id="sec-5">5. 멀티탭 고르기 — 다섯 가지</h2>
+<ol><li><strong>KC 인증</strong> — 국내 안전기준을 통과한 제품만 씁니다. 한국전기안전공사는 KC 마크 없는 저가 멀티탭을 쓰지 말라고 안내합니다.</li>
+<li><strong>정격용량 확인</strong> — 뒷면에 "16A 250V"인지 "10A 250V"인지 봅니다. 16A가 아니면 고용량 기기에 쓰지 않습니다.</li>
+<li><strong>과부하 보호장치</strong> — 4구 이상은 KS C 8305에 따라 수동 복귀형 과부하 보호장치가 있어야 합니다. 차단기가 내장된 제품이면 과부하 때 스위치가 내려갑니다.</li>
+<li><strong>접지극</strong> — 접지 있는 3구 멀티탭을 씁니다. KEC 234.5는 주택 옥내전로에 접지극이 있는 콘센트를 쓰도록 정하고 있고, 접지가 없으면 누전 시 감전 위험이 커집니다(한국화재보험협회).</li>
+<li><strong>개별 스위치·전선 길이</strong> — 안 쓰는 구멍은 개별 스위치로 끄고, 필요한 길이에 맞는 제품을 씁니다. 남는 전선을 묶어 쓰지 않습니다.</li></ol>
+<h3>5-1. 전선을 묶으면 정격보다 낮은 전류에서 뜨거워집니다</h3>
+<p>한국화재보험협회는 "전선을 정리하기 위해 케이블타이나 끈으로 묶어 놓는 경우 대기 중으로 열이 발산되지 못해 <strong>멀티탭의 정격전류보다 낮은 전류에서 과부하가 발생</strong>하며, 묶인 부분의 절연이 열화·탄화되면서 화재가 발생한다"고 적습니다. 전선은 늘어뜨린 상태로 두고, 문틈·가구 다리에 눌리지 않게 합니다.</p>
+<h3>5-2. 교체 주기 — 1~2년</h3>
+<p>법적으로 정한 사용 기한은 없지만, 한국화재보험협회는 한국전기안전공사·한국환경공단이 <strong>1년에서 최대 2년</strong>을 권장한다고 적습니다. 다음 증상이 하나라도 있으면 즉시 바꿉니다.</p>
+<ul><li>플러그를 꽂았을 때 헐겁거나 쑥 빠진다.</li>
+<li>표면·스위치 주변이 누렇게 변색됐거나 플라스틱 타는 냄새가 난다.</li>
+<li>본체·전선이 만졌을 때 매우 뜨겁다.</li>
+<li>흔들었을 때 안에서 소리가 난다(칼받이 고정부 파손·스프링 이탈).</li>
+<li>전원선 피복이 벗겨졌거나 눌림·변형이 있다.</li></ul>
+<h2 id="sec-6">6. 멀티탭 화재 — 2024년 841건, 원인의 89%가 전기적</h2>
+<p>한국화재보험협회가 소방청 국가화재정보시스템 자료를 정리한 표입니다(발화기기: 콘센트·스위치 멀티탭).</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>연도</th>
+<th>콘센트</th>
+<th>스위치 멀티탭</th>
+<th>합계</th>
+</tr></thead><tbody>
+<tr><td>2020</td><td>396</td><td>206</td><td>602</td></tr>
+<tr><td>2021</td><td>439</td><td>233</td><td>672</td></tr>
+<tr><td>2022</td><td>435</td><td>255</td><td>690</td></tr>
+<tr><td>2023</td><td>495</td><td>314</td><td>809</td></tr>
+<tr><td>2024</td><td>504</td><td>337</td><td><strong>841</strong></td></tr>
+</tbody></table></div>
+<p>5년 합계는 3,614건입니다. 2024년 화재 원인은 <strong>전기적 요인이 89.4%</strong> 로 가장 많았고, 그 안에서 <strong>접촉불량 단락 23% · 트래킹(먼지·수분) 단락 22.9% · 문어발식 과부하 14.2% · 절연열화 단락 11%</strong> 순이었습니다. 과부하만이 아니라 <strong>헐거운 접촉과 먼지</strong>도 큰 비중을 차지합니다. 플러그를 끝까지 꽉 꽂고, 전원을 끈 상태에서 마른 면봉으로 구멍 주변 먼지를 닦아내는 것만으로 위험을 줄일 수 있습니다.</p>
+<h2 id="sec-7">7. 체크리스트</h2>
+<ul><li>[ ] 멀티탭 뒷면의 <strong>정격(A·V)</strong> 을 읽고 220V 기준 허용 전력(10A 2,200W·16A 3,520W)과 80% 선(1,760W·2,816W)을 계산했다.</li>
+<li>[ ] 꽂은 기기들의 <strong>소비전력 합계 ÷ 220</strong> 이 80% 선을 넘지 않는다.</li>
+<li>[ ] 히터·온풍기·전기주전자·에어프라이어·전자레인지·인덕션 같은 <strong>전열기구는 벽 콘센트에 단독</strong>으로 꽂았다.</li>
+<li>[ ] 멀티탭은 <strong>KC 인증·접지 3구·과부하 보호장치(4구 이상 의무)</strong> 가 있는 제품이다.</li>
+<li>[ ] 멀티탭에 멀티탭을 잇는 문어발 연결을 하지 않았다.</li>
+<li>[ ] 전선을 묶거나 문틈·가구에 눌리게 두지 않았다.</li>
+<li>[ ] 플러그가 헐겁거나 변색·발열·냄새·내부 소리가 있으면 바로 교체한다(1~2년 권장).</li>
+<li>[ ] 인덕션은 220V·16A 접지 전용 콘센트에 단독, 7,000W 이상은 전용 차단기 직결이다.</li></ul>
+<h2 id="sec-8">8. 자주 묻는 질문</h2>
+<p><strong>Q. 16A 멀티탭은 4,000W까지 쓸 수 있지 않나요?</strong> 4,000W는 250V × 16A 값입니다. 한국 가정 전압은 220V이므로 220V × 16A = <strong>3,520W</strong>가 정격 한계이고, 안전 사용선은 그 80%인 <strong>2,816W</strong>입니다. LG전자 인덕션 설명서도 3,520W 기준을 씁니다.</p>
+<p><strong>Q. 16A 멀티탭에 3,800W를 꽂았는데 분전반 차단기가 안 내려갔습니다. 괜찮나요?</strong> 분전반 전열 차단기가 20A(4,400W)라 16~20A 구간에서는 차단기가 동작하지 않을 수 있습니다(한국화재보험협회). 차단기가 버텼다고 멀티탭이 안전한 것이 아니며, 멀티탭 내부 전선과 접촉부에서 먼저 열이 쌓입니다. 바로 연결을 줄이십시오.</p>
+<p><strong>Q. 10A 멀티탭은 어디에 써야 하나요?</strong> 충전기·공유기·TV·스탠드·노트북처럼 소비전력이 작은 기기 전용입니다. 10A 220V = 2,200W, 80% 선은 1,760W입니다. 에어프라이어 1,500W 하나만으로도 80% 선에 가깝고, 전기주전자와 함께 꽂으면 10A를 넘습니다.</p>
+<p><strong>Q. 전열기구를 멀티탭에 꼭 꽂아야 한다면?</strong> 한국전기안전공사·한국전기연구원 모두 벽 콘센트를 먼저 권합니다. 부득이하면 <strong>16A·3,520W 이상 접지형 고용량 멀티탭에 그 기기 하나만</strong> 꽂고, 다른 기기를 함께 꽂지 않습니다.</p>
+<p><strong>Q. 멀티탭은 몇 년 쓰면 바꾸나요?</strong> 법정 기한은 없지만 한국전기안전공사·한국환경공단이 1년~최대 2년을 권장합니다. 헐거움·변색·발열·냄새·내부 소리가 있으면 기한과 상관없이 교체합니다.</p>
+<p><strong>Q. 전자레인지 700W라고 적혀 있는데 700W만 계산하면 되나요?</strong> 아닙니다. 700W는 음식을 데우는 고주파 출력이고, 전기 사용량은 <strong>소비전력</strong>으로 계산합니다. 삼성 MS23K3513AK는 출력 700W·소비전력 1,100W이고, 같은 23L라도 모델에 따라 1,100~1,550W입니다. 제품 라벨의 소비전력을 보십시오.</p>
+<h2 id="sec-9">9. 참고 자료 (2026년 12월 26일 확인)</h2>
+<ul><li>한국화재보험협회 웹진 113호 (2025-10), 「멀티탭의 화재위험성 및 대책」 — 멀티탭 정격 16A·분기 차단기 20A의 틈, KS C 8305 4구 이상 과부하 보호장치, 2020~2024 콘센트·스위치 멀티탭 화재(602·672·690·809·841건), 2024년 원인(전기적 89.4%, 접촉불량 23%·트래킹 22.9%·과부하 14.2%·절연열화 11%), 전선 묶음 발열, 접지, 1~2년 교체 권장 — <a href="https://www.kfpa.or.kr/webzine/202510/disaster8.html" target="_blank" rel="noopener">https://www.kfpa.or.kr/webzine/202510/disaster8.html</a></li>
+<li>한국전기안전공사 전기안전종합정보시스템, 「멀티탭 용량에 맞춰 무리없이 잘 사용하고 있어요」 — 멀티탭 허용전력의 80%, 전열기구는 콘센트 직결 또는 고용량 멀티탭 — <a href="https://www.kes.go.kr/web/lay2/program/S1T170C177/ES/elctySafeVirtlExprn/kdElctySafe.do" target="_blank" rel="noopener">https://www.kes.go.kr/web/lay2/program/S1T170C177/ES/elctySafeVirtlExprn/kdElctySafe.do</a></li>
+<li>한국전기연구원 공식블로그 (2020-02-06), 「겨울철 난방기기, 멀티탭에 꽂으면 안되는 이유?」 — 250V 16A=4,000W·10A=2,500W, 80% 권장, 냉난방기기는 벽 콘센트 — <a href="https://m.blog.naver.com/keri_on/221798524876" target="_blank" rel="noopener">https://m.blog.naver.com/keri_on/221798524876</a></li>
+<li>한국전기안전공사 공식블로그 (2026-02-11), 「안전한 멀티탭 고르기」 — 접지, KC 마크, 정격용량, 노후 멀티탭 교체 — <a href="https://m.blog.naver.com/PostView.naver?blogId=kescomiri&amp;logNo=224180026551" target="_blank" rel="noopener">https://m.blog.naver.com/PostView.naver?blogId=kescomiri&amp;logNo=224180026551</a></li>
+<li>한국소방안전원 경기지부 기고 (FPN 119, 2026-06-05), 「문어발식 전기 사용의 위험성과 화재 예방 안전수칙」 — 가정용 콘센트 15A·3.3kW, 80% 2.64kW, 전자레인지 1.6kW·드럼세탁기 2.2kW·대형 냉장고 1.5kW·에어컨 3kW, 2kW 이상 전열기구 전용 회로 20A — <a href="https://www.fpn119.co.kr/252178" target="_blank" rel="noopener">https://www.fpn119.co.kr/252178</a></li>
+<li>국가법령정보센터, KS C IEC 60364-5-52 부속서 B(허용전류) — IV 2.5㎟ B1 단상 24A, HFIX 2.5㎟ B1 단상 31A, 1.5㎟ 17.5A/23A, 집합 감소계수(2회로 0.80·3회로 0.70) — <a href="https://www.law.go.kr/" target="_blank" rel="noopener">https://www.law.go.kr/</a></li>
+<li>전선 허용전류표(KEC·KS C IEC 60364-5-52 표 B.52.2~B.52.5 정리) — <a href="https://excone.co.kr/전선-허용전류표/" target="_blank" rel="noopener">https://excone.co.kr/전선-허용전류표/</a> · <a href="https://www.theutilhub.com/ko/utilities/utility/wire-size-calc" target="_blank" rel="noopener">https://www.theutilhub.com/ko/utilities/utility/wire-size-calc</a></li>
+<li>국가법령정보센터, 한국전기설비규정(KEC) — 231.3.1 저압 옥내배선 2.5㎟ 이상, 212.4.1 I_B ≤ I_n ≤ I_Z, 표 212.3-4 과전류 차단기 동작 특성(1.13배 60분 불동작·1.45배 동작), 234.5 콘센트(KS C 8305·접지) — <a href="https://www.law.go.kr/" target="_blank" rel="noopener">https://www.law.go.kr/</a></li>
+<li>KS C 8305, 배선용 꽂음 접속기 — 정격 16A 250V·10A 250V, 4구 이상 과부하 보호장치(수동 복귀형) — <a href="https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSC8305" target="_blank" rel="noopener">https://www.standard.go.kr/KSCI/standardIntro/getStandardSearchView.do?ksNo=KSC8305</a></li>
+<li>LG전자, 전기레인지 사용설명서 BEI3<strong>·BEH3</strong>·BEY3** (MFL31425217) — 220V 16A 전용 콘센트, 3,520W 이상 접지형 고용량 멀티탭 단독, 최대 3,400W, 16A 출력 제어 — <a href="https://gscs-b2c.lge.com/open/downloadFile?fileId=2Ts9UwQa9SgiU1aWOzDA" target="_blank" rel="noopener">https://gscs-b2c.lge.com/open/downloadFile?fileId=2Ts9UwQa9SgiU1aWOzDA</a></li>
+<li>LG전자, 전기레인지 사용설명서 BEI3W<strong>*</strong> (MFL71922905) — 220V/16A 전용 콘센트, 고용량 멀티 콘센트 단독, 멀티탭 문어발 금지 — <a href="https://gscs-b2c.lge.com/open/downloadFile?fileId=EkVT2t0Vv7cAOUlHMuHKIQ" target="_blank" rel="noopener">https://gscs-b2c.lge.com/open/downloadFile?fileId=EkVT2t0Vv7cAOUlHMuHKIQ</a></li>
+<li>삼성전자서비스, 「작동 시 전원 차단기가 내려갑니다」 (2026-11-24) — 7,000W 이상 별도 차단기, 4,000W 이하 플러그, 16A 이상, 15A 미만이면 차단기 내려감, 멀티탭 250V 15A 이상 단독 — <a href="https://www.samsungsvc.co.kr/solution/1024316" target="_blank" rel="noopener">https://www.samsungsvc.co.kr/solution/1024316</a></li>
+<li>삼성전자 MS23K3513AK 공식 사양 — 소비전력 1,100W·고주파 출력 700W — <a href="https://www.samsung.com/" target="_blank" rel="noopener">https://www.samsung.com/</a></li>
+<li>삼성전자 MS23M4023AG 제품 정보 — 소비전력 1,450W·출력 1,000W — <a href="https://price.enuri.com/catalog/22665249" target="_blank" rel="noopener">https://price.enuri.com/catalog/22665249</a></li>
+<li>삼성전자 MJ25R4000AT 상품정보 고시 — 소비전력 1,550W·출력 1,000W — <a href="https://store.ohou.se/goods/1290191" target="_blank" rel="noopener">https://store.ohou.se/goods/1290191</a></li>
+<li>필립스 NA229/00 상품정보 고시 — 정격 소비전력 1,500W — <a href="https://item.gmarket.co.kr/Item?goodsCode=4427276385" target="_blank" rel="noopener">https://item.gmarket.co.kr/Item?goodsCode=4427276385</a></li>
+<li>LG 베스트샵 소형가전 카탈로그 (2025-11) — 에어프라이어 1,200~1,800W·2,750W, 전기주전자 1,400~2,000W, 헤어드라이어 1,200~1,800W — <a href="https://www.lge.co.kr/kr/ebook/2025/november/os/catImage/614/20251112_os_catalogue.pdf" target="_blank" rel="noopener">https://www.lge.co.kr/kr/ebook/2025/november/os/catImage/614/20251112_os_catalogue.pdf</a></li>
+<li>픽얼리 확인 자료 — <a href="/articles/induction-highlight-gas-cost-cookware-guide">인덕션·하이라이트·가스레인지 전기요금과 냄비 호환</a>, <a href="/articles/winter-heater-electricity-cost-guide">전기히터·온풍기 전기요금</a>, <a href="/articles/lg-trom-dryer-10kg-rh10wta">트롬 건조기 10kg</a>, <a href="/articles/bespoke-ai-combo-25kg-2026">비스포크 AI 콤보 2026 25kg</a>, <a href="/articles/kc-cert-check-overseas-electronics">알리 전자제품 KC 인증 조회</a></li></ul>
+<p>※ 이 글은 일반 정보이며 특정 제품의 안전을 보증하지 않습니다. 실제 배선·차단기 구성은 집마다 다르므로, 새 고용량 기기 설치나 회로 증설은 전기 시공 전문가에게 확인하십시오.</p>
+      </div>
+      <footer class="article-end">
+        <div class="tags">
+          <span class="tag">#멀티탭 허용전력</span><span class="tag">#멀티탭 16A 3,520W</span><span class="tag">#멀티탭 10A</span><span class="tag">#멀티탭 과부하</span><span class="tag">#문어발 콘센트</span><span class="tag">#16A 콘센트 용량</span><span class="tag">#고용량 멀티탭</span><span class="tag">#차단기 20A</span><span class="tag">#전선 허용전류 2.5㎟</span><span class="tag">#구매 가이드</span>
+        </div>
+        <div class="share-row">
+          <span class="label">공유</span>
+          <button class="btn-ghost" type="button" data-copy-link="https://pickearly.com/articles/multitap-16a-10a-overload-guide">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 12.2 12.2 8M8.7 5.3l1.5-1.5a3.2 3.2 0 1 1 4.5 4.5l-1.5 1.5M11.3 14.7l-1.5 1.5a3.2 3.2 0 1 1-4.5-4.5l1.5-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-copy-label>링크 복사</span>
+          </button>
+          <a class="btn-ghost" href="mailto:?subject=%EB%A9%80%ED%8B%B0%ED%83%AD%2016A%C2%B710A%20%E2%80%94%203%2C520W%20%EA%B3%BC%EB%B6%80%ED%95%98%20%EA%B3%84%EC%82%B0%EA%B3%BC%20%EC%95%88%EC%A0%84%20%EC%82%AC%EC%9A%A9&body=https%3A//pickearly.com/articles/multitap-16a-10a-overload-guide">메일로 보내기</a>
+          <a class="btn-ghost" href="../articles">전체 기사</a>
+        </div>
+      </footer>
+      <section class="related">
+  <h2>이어서 읽기</h2>
+  <a class="related-card" href="induction-highlight-gas-cost-cookware-guide">
+    <span class="rc-thumb"><img src="../assets/images/thumb-ih.png" alt="인덕션·하이라이트·가스레인지 — 전기요금과 냄비 호환 (픽얼리 구매 가이드)" loading="lazy"></span>
+    <span class="rc-body">
+      <span class="badge cat-guide">픽얼리 · 구매 가이드</span>
+      <h3>인덕션·하이라이트·가스레인지 — 전기요금과 냄비 호환</h3>
+    </span>
+  </a>
+</section>
+    </div>
+    <aside class="toc" aria-label="목차">
+  <div class="toc-title">In this article</div>
+  <ol><li><a href="#sec-1" data-toc-link>1. 한눈에 — 정격별 허용 전력</a></li>
+<li><a href="#sec-2" data-toc-link>2. 분전반 차단기 20A와 멀티탭 16A의 빈틈</a></li>
+<li><a href="#sec-3" data-toc-link>3. 고용량 가전은 몇 W인가 — 제조사 정격</a></li>
+<li><a href="#sec-4" data-toc-link>4. 조합 계산 — 언제 16A·10A를 넘는가</a></li>
+<li><a href="#sec-5" data-toc-link>5. 멀티탭 고르기 — 다섯 가지</a></li>
+<li><a href="#sec-6" data-toc-link>6. 멀티탭 화재 — 2024년 841건, 원인의 89%가 전기적</a></li>
+<li><a href="#sec-7" data-toc-link>7. 체크리스트</a></li>
+<li><a href="#sec-8" data-toc-link>8. 자주 묻는 질문</a></li>
+<li><a href="#sec-9" data-toc-link>9. 참고 자료 (2026년 12월 26일 확인)</a></li></ol>
+</aside>
+  </div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="../">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3 23h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 24.2V15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M7.6 17.6A9.6 9.6 0 0 1 24.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="16" cy="9.4" r="2.5" fill="currentColor"/>
+</svg>
+          <span class="brand-text">
+            <span class="brand-name">Pick<span class="thin">Early</span></span>
+            <span class="brand-sub">얼리어답터 연구소</span>
+          </span>
+        </a>
+        <p>사기 전에 알아야 할 것부터 정리합니다. 쿠팡·알리에서 직접 확인한 값과 후기만으로 쓰는 리뷰 연구소.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Articles</h4>
+        <ul>
+          <li><a href="../articles">전체 기사</a></li>
+          <li><a href="../articles?c=coupang">AI 스마트 가전</a></li>
+          <li><a href="../articles?c=ali">AI 아이디어 기기</a></li>
+          <li><a href="../articles?c=guide">구매 가이드</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="../about">연구소 소개</a></li>
+          <li><a href="../about#disclosure">제휴 고지</a></li>
+          <li><a href="../privacy">개인정보처리방침</a></li>
+          <li><a href="../feed.xml">RSS 구독</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclosure">
+      <b>제휴 고지</b> · 픽얼리는 쿠팡 파트너스와 알리익스프레스 어필리에이트 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 수수료는 글의 결론에 영향을 주지 않으며, 구매 가격은 동일합니다.<br>
+      <b>정보 고지</b> · 본 사이트의 가격·재고·사양은 각 글에 적힌 확인 시점의 값이며, 판매처 사정에 따라 달라질 수 있습니다. 중요한 결정 전에는 판매 페이지의 최종 조건을 확인하세요.<br>
+      © 2026 PickEarly · 픽얼리 얼리어답터 연구소 · <a href="../privacy">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/app.js?v=20261211" defer></script>
+</body>
+</html>
