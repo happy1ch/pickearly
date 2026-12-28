@@ -6,7 +6,23 @@
     <description>쿠팡·알리에서 진짜 쓸 만한 것만 골라, 사기 전에 알아야 할 것부터 정리하는 얼리어답터 리뷰 연구소.</description>
     <language>ko</language>
     <atom:link href="https://pickearly.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 26 Dec 2026 10:20:20 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 21:46:48 +0900</lastBuildDate>
+    <item>
+      <title>전기장판·카본매트 전기요금 — 8시간 458~893Wh와 37℃ 저온화상</title>
+      <link>https://pickearly.com/articles/electric-blanket-carbon-mat-electricity-safety-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/electric-blanket-carbon-mat-electricity-safety-guide</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>전기장판은 정격 200W를 8시간 켜도 1,600Wh가 아니라 458~893Wh를 씁니다. 한국소비자원 탄소매트 10종 시험(2025-12-11)의 실측 8시간 소비전력량과 2026년 12월 한전 주택용 저압 요금(마지막 1kWh 151.4·258.2·363.0원)으로 하루 8시간·30일 월 2,080~9,725원, 취침 설정은 699~3,463원을 계산했습니다. 표면온도 39~64℃·온도편차 0.4~10.5℃·발열 12~49분, 수면 중 37℃ 이하·라텍스 금지·화재 5년 2,354건·사망 37명까지 정리한 제휴 링크 없는 가이드입니다.</description>
+    </item>
+    <item>
+      <title>전자레인지 출력과 용기 — 700W·1000W 시간 환산, 금속·PS·PET</title>
+      <link>https://pickearly.com/articles/microwave-output-watt-container-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/microwave-output-watt-container-guide</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>전자레인지의 700W는 고주파 출력이고, 소비전력은 1,050~1,570W입니다. 전기요금은 소비전력으로 계산하고, 시간은 출력으로 환산합니다(t2 = t1 × W1 ÷ W2 — 700W 3분은 1000W 2분 6초). LG·쿠쿠·Bosch·삼성 설명서의 출력·소비전력, LG MW23 1,570W 3분 11.9·20.3·28.5원, 식약처 기준 PP·HDPE·C-PET·내열PS와 금지 재질(PET·PS·멜라민·금속·은박), 계란·컵라면·밀봉·누설 전기 주의까지 정리한 제휴 링크 없는 가이드입니다.</description>
+    </item>
     <item>
       <title>멀티탭 16A·10A — 3,520W 과부하 계산과 안전 사용</title>
       <link>https://pickearly.com/articles/multitap-16a-10a-overload-guide</link>
