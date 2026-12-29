@@ -8,7 +8,7 @@ short_title: |-
   832L AI 냉장고
 excerpt: "LG전자 디오스 AI 오브제컬렉션 냉장고 832L(S836MWW002)이 쿠팡에서 1,650,000원 → 1,097,410원(33%)입니다. 같은 화면의 베이지·화이트(S836MEQ032, 1,250,200원)보다 152,790원 낮습니다. 다만 화이트에는 아이스메이커·정수가 없고, 에너지 2등급·중국 생산·LG 기사 방문 로켓설치라는 조건은 후반부에 정리했습니다."
 date: 2026-12-01
-updated: 2026-12-25
+updated: 2026-12-29
 thumb: assets/images/thumb-lg-dios-832l.png
 thumb_alt: "화이트 고르면 15만 원 싸지는 832L AI 냉장고, LG 디오스 S836MWW002"
 og: assets/og/og-lg-dios-832l.png
@@ -253,7 +253,7 @@ LG전자 제품 사양과 쿠팡 표기 정보를 합치면 이렇습니다.
 
 👉 **[쿠팡에서 현재가 보기 — 색상에서 ‘화이트’ 선택](https://link.coupang.com/a/i61LnXjZfw)** · LG전자 디오스 AI 오브제컬렉션 냉장고 832L (S836MWW002)
 
-주방 가전의 전기요금을 같은 누진 단가로 계산하는 예시는 [식기세척기 전기·수도요금과 세제·린스·소금·필터 관리](/articles/dishwasher-electricity-water-care-guide)에 있습니다.
+주방 가전의 전기요금을 같은 누진 단가로 계산하는 예시는 [식기세척기 전기·수도요금과 세제·린스·소금·필터 관리](/articles/dishwasher-electricity-water-care-guide)에 있습니다. 냉장고의 적정 온도(냉장 3℃·냉동 -18℃), 70% 적재, 옆·뒤 5~10cm 설치 간격, 월 전기요금 계산(800L 26.3~41.4kWh → 월 3,982~15,028원)은 [냉장고 적정 온도·전기요금 — 3℃·-18℃와 800L 26~41kWh](/articles/refrigerator-temperature-electricity-guide)에 정리했습니다.
 
 ## 참고 자료 (2026년 12월 1일 확인)
 

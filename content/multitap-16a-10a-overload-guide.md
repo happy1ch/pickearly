@@ -8,7 +8,7 @@ short_title: |
   20A 차단기가 먼저 안 내려갑니다
 excerpt: "멀티탭에 적힌 16A 250V는 250V 기준 4,000W지만, 220V에서는 3,520W이고 안전 사용선은 그 80%인 2,816W입니다. 분전반 전열 차단기는 20A라 멀티탭 16A를 넘어도 차단기가 내려가지 않을 수 있습니다. 한국화재보험협회·한국전기안전공사·한국전기설비규정(KEC)과 제조사 정격으로 10A·16A 허용 전력, 고용량 가전 조합 계산, 전선 굵기·차단기·접지·교체 기준을 정리했습니다. 제휴 링크 없는 가이드입니다."
 date: 2026-12-26
-updated: 2026-12-28
+updated: 2026-12-29
 thumb: assets/images/thumb-mt.png
 thumb_alt: "멀티탭 16A·10A — 3,520W 과부하 계산과 안전 사용 (픽얼리 구매 가이드)"
 og: assets/og/og-mt.png
@@ -41,7 +41,7 @@ draft: false
 
 겨울철에 멀티탭 사고가 늘어납니다. 전기히터·온풍기·전기요금·전기장판·에어프라이어가 한 콘센트에 모이기 때문입니다. 그런데 멀티탭 뒷면에 적힌 **"16A 250V"** 를 보고 "4,000W까지 되겠네"라고 생각하면 위험합니다. 우리 집 전압은 250V가 아니라 220V이고, 안전하게 쓰라고 권하는 선은 정격의 80%입니다.
 
-이 글은 세 가지를 숫자로 정리합니다. ① 10A·16A 멀티탭이 실제로 몇 W까지 견디는지, ② 분전반 차단기(20A)와 멀티탭(16A) 사이에 왜 빈틈이 있는지, ③ 히터·전자레인지·에어프라이어·인덕션 같은 고용량 가전을 조합하면 몇 A가 흐르고 어디서 넘는지입니다. 조리기기 쪽 전기 조건은 [인덕션·하이라이트·가스레인지 전기요금과 냄비 호환](/articles/induction-highlight-gas-cost-cookware-guide), 전열기구 요금은 [전기히터·온풍기 전기요금](/articles/winter-heater-electricity-cost-guide)에 이어집니다. 전기장판·카본매트의 실측 소비전력과 37℃ 안전 기준은 [전기장판·카본매트 전기요금 — 8시간 458~893Wh와 37℃ 저온화상](/articles/electric-blanket-carbon-mat-electricity-safety-guide)에, 전자레인지의 출력(700W·1000W)과 소비전력(1,050~1,570W) 구분·용기 재질은 [전자레인지 출력과 용기 — 700W·1000W 시간 환산, 금속·PS·PET](/articles/microwave-output-watt-container-guide)에 정리했습니다.
+이 글은 세 가지를 숫자로 정리합니다. ① 10A·16A 멀티탭이 실제로 몇 W까지 견디는지, ② 분전반 차단기(20A)와 멀티탭(16A) 사이에 왜 빈틈이 있는지, ③ 히터·전자레인지·에어프라이어·인덕션 같은 고용량 가전을 조합하면 몇 A가 흐르고 어디서 넘는지입니다. 조리기기 쪽 전기 조건은 [인덕션·하이라이트·가스레인지 전기요금과 냄비 호환](/articles/induction-highlight-gas-cost-cookware-guide), 전열기구 요금은 [전기히터·온풍기 전기요금](/articles/winter-heater-electricity-cost-guide)에 이어집니다. 전기장판·카본매트의 실측 소비전력과 37℃ 안전 기준은 [전기장판·카본매트 전기요금 — 8시간 458~893Wh와 37℃ 저온화상](/articles/electric-blanket-carbon-mat-electricity-safety-guide)에, 전자레인지의 출력(700W·1000W)과 소비전력(1,050~1,570W) 구분·용기 재질은 [전자레인지 출력과 용기 — 700W·1000W 시간 환산, 금속·PS·PET](/articles/microwave-output-watt-container-guide)에 정리했습니다. 에어프라이어(1,200~2,000W)의 소비전력·전용 콘센트·배출구 간격은 [에어프라이어 전기요금·세척·안전 — 1,700W 20분 86~206원](/articles/air-fryer-power-cleaning-safety-guide)에, 냉장고의 단독 콘센트·설치 간격은 [냉장고 적정 온도·전기요금 — 3℃·-18℃와 800L 26~41kWh](/articles/refrigerator-temperature-electricity-guide)에 정리했습니다.
 
 ![정격 10A·16A·20A의 220V 허용 전력과 80% 안전선 (도해 = 픽얼리)](mt-fig-rating.png)
 
