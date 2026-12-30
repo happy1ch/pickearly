@@ -8,7 +8,7 @@ short_title: |
   4K 픽셀 한계 계산
 excerpt: "TV는 몇 인치를 어디서 봐야 할까요. 삼성·LG가 쓰는 '대각선×1.2'(40° 시야)와 SMPTE 30°(대각선×1.63) 기준, 55인치 1.7m·65인치 2.0m·75인치 2.3m처럼 크기별 권장 거리표, 16:9 화면의 실제 폭·높이(55인치 121.8×68.5cm), 4K에서 픽셀이 보이기 시작하는 거리(20/20 시력 1분각으로 65인치 1.3m), 8K 차이, 시선 높이·벽걸이·프로젝터 투사비까지 공식 자료와 계산으로 정리했습니다. 제휴 링크 없는 가이드입니다."
 date: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-30
 thumb: assets/images/thumb-tv-distance.png
 thumb_alt: "TV 크기와 시청 거리 — 4K·거거익선·30°와 40° 기준 (픽얼리 구매 가이드)"
 og: assets/og/og-tv-distance.png
@@ -183,7 +183,7 @@ LG도 "40° 시야가 영화관 수준의 기준"이라며 **시청 거리(인�
 - 100인치(폭 221cm) × 1.2 ≈ **2.65m**
 - 120인치(폭 266cm) × 1.2 ≈ **3.19m**
 
-화면이 커질수록 같은 밝기로는 어두워지므로, 밝기(ANSI 루멘)와 화면 크기도 함께 봐야 합니다. [매그큐빅 L018 프로젝터 글](/articles/magcubic-l018-projector)에 계산 예가 있습니다.
+화면이 커질수록 같은 밝기로는 어두워지므로, 밝기(ANSI 루멘)와 화면 크기도 함께 봐야 합니다. [매그큐빅 L018 프로젝터 글](/articles/magcubic-l018-projector)에 계산 예가 있고, 투사비·ANSI루멘·휘도(fL) 계산과 소비자원 실측은 [빔프로젝터 거리·밝기 가이드](/articles/projector-throw-distance-brightness-guide)에 정리했습니다.
 
 ### 6-4. 거실·침실 예시 (삼성 캐나다)
 
@@ -245,7 +245,7 @@ LG도 "40° 시야가 영화관 수준의 기준"이라며 **시청 거리(인�
 - LG UK, Most common OLED TV questions answered (2024-05-20) — SMPTE 30° 최소, 55인치 약 2.3m·70인치 3.6m, 40° 55인치 약 1.7m — https://www.lg.com/uk/lg-experience/lg-lab/oled-tv-faq/
 - THX, How to build the THX home theater of your dreams — 시선 중심 정렬·위아래 15° 이내, 화면 크기÷0.835=최대 거리, 거리×0.835=화면 크기 — https://www.thx.com/room-size/
 - AAO EyeWiki, Visual Acuity Testing in Adults (2026-03-05) — 20/20 시력의 이론적 최소 분해능 1분각, Snellen 글자 5분각 — https://eyewiki.aao.org/Visual_Acuity_Testing_in_Adults
-- 픽얼리 확인 자료 — [모니터 고르는 법](/articles/monitor-panel-buying-guide), [4K 120Hz HDMI 가이드](/articles/hdmi-cable-4k120-guide), [삼성 M7 32인치](/articles/samsung-m7-32-moving-stand), [제우스랩 P16K](/articles/zeuslap-p16k-portable-monitor), [매그큐빅 L018 프로젝터](/articles/magcubic-l018-projector)
+- 픽얼리 확인 자료 — [모니터 고르는 법](/articles/monitor-panel-buying-guide), [4K 120Hz HDMI 가이드](/articles/hdmi-cable-4k120-guide), [삼성 M7 32인치](/articles/samsung-m7-32-moving-stand), [제우스랩 P16K](/articles/zeuslap-p16k-portable-monitor), [매그큐빅 L018 프로젝터](/articles/magcubic-l018-projector), [빔프로젝터 거리·밝기 가이드](/articles/projector-throw-distance-brightness-guide)
 
 ※ 이 글은 일반 정보이며 특정 TV의 성능을 보장하지 않습니다. 거리·화면 크기·PPI·픽셀 한계 계산은 공개 공식으로 픽얼리가 계산한 이론값이고, 실제 체감은 시력·방 조명·배치·개인 취향에 따라 다르니 평소 앉는 자리에서 실측해 확인하십시오.
 

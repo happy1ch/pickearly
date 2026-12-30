@@ -8,7 +8,7 @@ short_title: |
   96Gbps 2.2는 아직
 excerpt: "화면은 4K 120Hz라고 하는데 신호가 60Hz로 떨어지는 이유는 대개 네 곳 중 하나입니다. HDMI 포트 번호, 케이블 등급(Ultra High Speed 48Gbps), 사운드바·리시버 같은 중간 기기, TV의 입력 신호 설정입니다. 버전별 대역폭과 포맷별 필요 대역폭(4K 120Hz 10bit는 약 40Gbps), 인증 라벨을 확인하는 방법, HDMI 2.2·Ultra96(96Gbps)을 지금 살 필요가 있는지를 HDMI Licensing Administrator 공식 자료와 플레이스테이션 지원 안내로 정리했습니다. 제휴 링크 없는 가이드입니다."
 date: 2026-12-16
-updated: 2026-12-22
+updated: 2026-12-30
 thumb: assets/images/thumb-hdmi-4k120.png
 thumb_alt: "4K 120Hz가 안 될 때 — HDMI 케이블과 포트 확인 순서 (픽얼리 구매 가이드)"
 og: assets/og/og-hdmi-4k120.png
@@ -139,7 +139,7 @@ HDMI 측도 같은 현상을 설명합니다. 대역폭이 모자라면 "시스�
 - 4K 120Hz 10bit 4:4:4(40Gbps)는 48Gbps 케이블로 넉넉합니다.
 - Ultra96은 HDMI 2.2의 64Gbps·80Gbps·96Gbps 제품에 붙는 기능 이름이고, 그런 제품에는 **Ultra96 케이블이 필요**합니다. 지금은 그 대역폭을 쓰는 기기가 드물어, 케이블만 미리 사 두면 체감할 것이 없습니다.
 
-다만 **벽 속에 케이블을 매립**하거나 천장 배관으로 길게 빼 두는 공사라면 이야기가 다릅니다. 나중에 갈아 끼우기 어렵우니 그때는 상위 등급을 놓는 편이 낫습니다. HDMI LA도 매립처럼 손이 닿기 어려운 곳에는 낮은 EMI와 상위 등급 케이블을 권합니다. TV를 고를 때 화면 크기와 시청 거리, 4K 픽셀 한계는 [TV 크기와 시청 거리 가이드](/articles/tv-size-viewing-distance-guide)에 정리했습니다.
+다만 **벽 속에 케이블을 매립**하거나 천장 배관으로 길게 빼 두는 공사라면 이야기가 다릅니다. 나중에 갈아 끼우기 어렵우니 그때는 상위 등급을 놓는 편이 낫습니다. HDMI LA도 매립처럼 손이 닿기 어려운 곳에는 낮은 EMI와 상위 등급 케이블을 권합니다. TV를 고를 때 화면 크기와 시청 거리, 4K 픽셀 한계는 [TV 크기와 시청 거리 가이드](/articles/tv-size-viewing-distance-guide)에 정리했습니다. 프로젝터에서 4K를 보낼 때의 투사 거리·밝기 계산은 [빔프로젝터 거리·밝기 가이드](/articles/projector-throw-distance-brightness-guide)에 있습니다.
 
 ## 8. '2.1'이라고 다 같은 2.1이 아닙니다
 
@@ -187,6 +187,7 @@ HDMI 2.1은 기능이 많은 규격이라, 제품마다 지원 범위가 다릅�
 - HDMI LA 「HDMI FORUM RELEASES VERSION 2.1 OF THE HDMI SPECIFICATION」(2017-11-28) — 8K60·4K120·최대 10K, 48Gbps, Ultra High Speed HDMI Cable, Dynamic HDR, eARC, VRR·QMS·QFT·ALLM — https://www.hdmi.org/announce/detail/172
 - HDMI LA 「Top Three Applications Driving the Need for HDMI 2.1 Products」(2020-12-14) — 48Gbps와 4K120·8K60 구현에 Ultra High Speed 케이블이 필요, TV마다 지원하는 2.1 기능이 다르므로 확인 필요 — https://www.hdmi.org/blog/detail/123
 - 플레이스테이션 「PS5 콘솔 해상도 변경 방법」 — HDMI 2.1·4K 120Hz 지원, 4K 120Hz 문제 해결 점검 항목(TV 지원 여부·펌웨어·Ultra High Speed 케이블·직결 여부·HDMI 2.1 포트·해상도 자동/2160p·영상 전송 속도 자동), 전송 속도 -1/-2는 4K 120Hz 출력을 제한, 8K는 DSC 지원 TV 필요, 120Hz는 TV와 게임이 함께 지원해야 함 — https://www.playstation.com/ko-kr/support/hardware/ps5-4k-resolution-guide/
+- 픽얼리 가이드 — [빔프로젝터 거리·밝기 — 투사비와 ANSI 루멘](/articles/projector-throw-distance-brightness-guide)
 - 계산 — 필요 대역폭은 CTA-861 타이밍(4K 60Hz 픽셀 클럭 594MHz, 4K 120Hz 1,188MHz)에 픽셀당 비트(4:4:4 8bit 24, 10bit 30, 4:2:0 10bit 15)를 곱하고, 전송 부호화 여유(18/16)를 더해 구했습니다.
 
 ※ 이 글은 일반 정보이며 특정 기기의 동작을 보장하지 않습니다. 지원 여부는 화면·기기의 설명서와 제조사 안내로 확인하십시오.

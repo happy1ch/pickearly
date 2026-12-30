@@ -8,7 +8,7 @@ short_title: |
   세제·린스·소금·필터
 excerpt: "식기세척기 표준코스 1회는 0.624kWh·물 14.9L입니다. 한전 주택용 저압 누진 3단계의 마지막 1kWh 단가(151.4·258.2·363.0원)로 계산하면 1회 94·161·227원, 물 14.9L는 서울 가정용 1,230원/㎥ 기준 18원입니다. 하루 1회(월 30회)·3단계 집이면 월 7,345원. 한국소비자원 5종 시험의 자동코스 실측 1,305~1,846Wh와 린스 사용 시 전기 20% 감소, 세제·린스·소금(연수장치)의 양과 주의, 필터 한 달 1회·구연산 세척까지 정리한 제휴 링크 없는 가이드입니다."
 date: 2026-12-25
-updated: 2026-12-29
+updated: 2026-12-30
 thumb: assets/images/thumb-dw.png
 thumb_alt: "식기세척기 전기·수도요금과 세제·린스·소금·필터 관리 (픽얼리 구매 가이드)"
 og: assets/og/og-dw.png
@@ -42,7 +42,7 @@ draft: false
 
 식기세척기는 전기와 물을 아끼는 가전이라고 알려져 있지만, 정작 "한 번 돌리면 얼마 나오나"를 물으면 답이 분명한 집은 드뭅니다. 요금은 **한전 누진 단계**가 정하고, 실제 사용량은 **라벨의 0.624kWh보다 큰 경우가 많으며**, 냄새·흰 얼룩의 절반은 **세제·린스·소금·필터를 어떤 모델에 어떻게 쓰는지**에서 갈립니다.
 
-이 글은 ① 1회 전기·수도요금을 누진 단계별로 계산하는 법, ② 라벨 수치와 한국소비자원 실측이 왜 다른지, ③ 세제·린스·소금을 무엇으로 얼마나 넣는지(삼성·LG 설명서 대조), ④ 필터·세척조·노즐을 언제 어떻게 청소하는지를 다룹니다. 제품의 설치 치수와 가격은 [삼성 비스포크 AI 식기세척기 14인용](/articles/bespoke-ai-dishwasher-14) 글에 정리해 두었고, 같은 누진 단가로 계산하는 가전은 [히트펌프 건조기 전기요금](/articles/heat-pump-dryer-power-filter-care)과 [전기히터·온풍기 전기요금](/articles/winter-heater-electricity-cost-guide)에서 볼 수 있습니다. 같은 누진 단가로 조리대의 인덕션·하이라이트·가스레인지를 계산한 글은 [인덕션·하이라이트·가스레인지 — 전기요금과 냄비 호환](/articles/induction-highlight-gas-cost-cookware-guide)입니다. 에어프라이어의 전기요금·세척·안전은 [에어프라이어 전기요금·세척·안전 — 1,700W 20분 86~206원](/articles/air-fryer-power-cleaning-safety-guide)에, 냉장고의 적정 온도·전기요금·관리는 [냉장고 적정 온도·전기요금 — 3℃·-18℃와 800L 26~41kWh](/articles/refrigerator-temperature-electricity-guide)에 정리했습니다.
+이 글은 ① 1회 전기·수도요금을 누진 단계별로 계산하는 법, ② 라벨 수치와 한국소비자원 실측이 왜 다른지, ③ 세제·린스·소금을 무엇으로 얼마나 넣는지(삼성·LG 설명서 대조), ④ 필터·세척조·노즐을 언제 어떻게 청소하는지를 다룹니다. 제품의 설치 치수와 가격은 [삼성 비스포크 AI 식기세척기 14인용](/articles/bespoke-ai-dishwasher-14) 글에 정리해 두었고, 같은 누진 단가로 계산하는 가전은 [히트펌프 건조기 전기요금](/articles/heat-pump-dryer-power-filter-care)과 [전기히터·온풍기 전기요금](/articles/winter-heater-electricity-cost-guide)에서 볼 수 있습니다. 같은 누진 단가로 조리대의 인덕션·하이라이트·가스레인지를 계산한 글은 [인덕션·하이라이트·가스레인지 — 전기요금과 냄비 호환](/articles/induction-highlight-gas-cost-cookware-guide)입니다. 에어프라이어의 전기요금·세척·안전은 [에어프라이어 전기요금·세척·안전 — 1,700W 20분 86~206원](/articles/air-fryer-power-cleaning-safety-guide)에, 냉장고의 적정 온도·전기요금·관리는 [냉장고 적정 온도·전기요금 — 3℃·-18℃와 800L 26~41kWh](/articles/refrigerator-temperature-electricity-guide)에 정리했습니다. 세탁기 통세척·전기요금은 [드럼세탁기 통세척·전기요금 가이드](/articles/washing-machine-clean-electricity-guide)에 정리했습니다.
 
 ![식기세척기 1회 요금 — 0.624kWh × 누진 단계별 94·161·227원, 물 14.9L = 18원 (도해 = 픽얼리)](dw-fig-cost.png)
 
@@ -242,7 +242,7 @@ LG 설명서에 따르면 천일염 같은 일반 소금은 연수장치 기능�
 - 찾기 쉬운 생활법령정보·한국전력, 주택용 전력(저압) 요금 — 120.0·214.6·307.3원/kWh, 기본요금 910·1,600·7,300원 — https://www.easylaw.go.kr/CSA/template/hwp/csm/1008/2-1-1-16/parsed/content.view.html
 - 서울특별시 서울아리수본부, 요금업종별요율표 — 가정용 상수도 580원/㎥, 하수도 480원/㎥(2026), 물이용부담금 170원/㎥, 기본요금 15mm 1,080원 — https://i121.seoul.go.kr/cyber/front/cgcalc/NR_chargeTypeTariffInfo.do
 - 기후에너지환경부, 효율관리기자재 운용규정(고시 제2026-137호) — 식기세척기 표시항목(1회 소비전력량·1인당 물사용량·연간 에너지비용 등) — https://www.law.go.kr/
-- 픽얼리 확인 자료 — [삼성 비스포크 AI 식기세척기 14인용](/articles/bespoke-ai-dishwasher-14), [히트펌프 건조기 전기요금과 필터·콘덴서 관리](/articles/heat-pump-dryer-power-filter-care), [전기히터·온풍기 전기요금](/articles/winter-heater-electricity-cost-guide), [가습기 물때·곰팡이 세척](/articles/humidifier-scale-mold-cleaning-guide), [LG 디오스 AI 냉장고 832L](/articles/lg-dios-ai-832l)
+- 픽얼리 확인 자료 — [삼성 비스포크 AI 식기세척기 14인용](/articles/bespoke-ai-dishwasher-14), [히트펌프 건조기 전기요금과 필터·콘덴서 관리](/articles/heat-pump-dryer-power-filter-care), [전기히터·온풍기 전기요금](/articles/winter-heater-electricity-cost-guide), [가습기 물때·곰팡이 세척](/articles/humidifier-scale-mold-cleaning-guide), [LG 디오스 AI 냉장고 832L](/articles/lg-dios-ai-832l), [드럼세탁기 통세척·전기요금 가이드](/articles/washing-machine-clean-electricity-guide)
 
 ※ 이 글은 일반 정보이며 특정 모델의 요금·성능을 보장하지 않습니다. 전기요금은 한전 요금 개편과 계절 구간, 수도요금은 지자체 조례로 바뀝니다. 소비자원 시험은 2021년 모델 기준입니다.
 
