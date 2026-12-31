@@ -6,7 +6,23 @@
     <description>쿠팡·알리에서 진짜 쓸 만한 것만 골라, 사기 전에 알아야 할 것부터 정리하는 얼리어답터 리뷰 연구소.</description>
     <language>ko</language>
     <atom:link href="https://pickearly.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 30 Dec 2026 10:18:14 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 10:30:04 +0900</lastBuildDate>
+    <item>
+      <title>전기밥솥 보온·전기요금 — 12시간 13kWh, 패킹 1~3년</title>
+      <link>https://pickearly.com/articles/rice-cooker-keepwarm-electricity-packing-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/rice-cooker-keepwarm-electricity-packing-guide</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>전기밥솥은 전원 차단 기능이 없으면 플러그를 꽂아 둔 동안 보온이 계속돼 전기요금이 발생합니다. 한국소비자원이 소형 전기밥솥 9종을 시험한 결과 전원 차단 기능이 없는 3종은 12시간 방치 평균 33.8~36.6W로 월 12.17~13.18kWh, 2026년 4분기 한전 주택용 저압 요금(151.4·258.2·363.0원/kWh)으로 월 1,842~4,783원이었습니다. 전원 차단 기능이 있는 6종은 대기 1.7W 이하였습니다. 1회 취사+6시간 보온 라벨 비용 13,000~24,000원의 뜻, 12시간 보온 후 밥맛, 패킹 1~3년 교체와 물끓임 시험까지 정리한 제휴 링크 없는 가이드입니다.</description>
+    </item>
+    <item>
+      <title>무선청소기 흡입력 — 48,000Pa의 실측은 160W</title>
+      <link>https://pickearly.com/articles/cordless-vacuum-suction-units-battery-filter-guide</link>
+      <guid isPermaLink="true">https://pickearly.com/articles/cordless-vacuum-suction-units-battery-filter-guide</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>구매 가이드</category>
+      <description>무선청소기 광고의 48,000Pa와 280W는 같은 단위가 아닙니다. 한국소비자원이 2025년 무선청소기 10종의 최대 흡입력을 국제표준 IEC 62885-4로 측정한 결과 W·AW로 표시한 삼성·LG·다이슨 3종만 표시값 280을 충족했고, 드리미는 150AW 표시에 121W(80%)였습니다. Pa로 표시한 6종은 18,000~48,000Pa를 내세웠지만 실측은 58~160W였습니다. 흡입력 = 진공도 × 공기유량, W와 AW는 1:1 비교, Pa는 진공도 하나라는 차이와 배터리 사용 시간·필터 월 1회 세척 후 24시간 건조까지 정리한 제휴 링크 없는 가이드입니다.</description>
+    </item>
     <item>
       <title>드럼세탁기 통세척·전기요금 — 40℃ 401Wh, 냉수 91Wh</title>
       <link>https://pickearly.com/articles/washing-machine-clean-electricity-guide</link>
