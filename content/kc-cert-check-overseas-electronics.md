@@ -8,7 +8,7 @@ short_title: |
   관부가세 계산
 excerpt: "알리 전자제품을 사기 전에 확인할 것은 값이 아니라 세 가지입니다. R-R-로 시작하는 전파 적합성평가 번호를 국립전파연구원에서 조회하는 방법, 최저가로 뜬 옵션이 본체가 아닌 경우를 걸러내는 법, 150달러 목록통관 기준과 관부가세 계산 순서를 2026년 12월 11일 기준으로 정리했습니다. 제휴 링크 없이 쓴 가이드입니다."
 date: 2026-12-11
-updated: 2026-12-29
+updated: 2027-01-01
 thumb: assets/images/thumb-kc-cert.png
 thumb_alt: "알리 전자제품 KC 인증 조회와 미끼 옵션·관부가세 계산 — 픽얼리 구매 가이드"
 og: assets/og/og-kc-cert.png
@@ -210,7 +210,7 @@ USB 충전기는 **양쪽에 다 걸립니다**. 전파법에서는 '직류전�
 6. 무선 제품이면 **수입신고로 넘어갈 수 있다는 점**과 개인통관고유부호를 확인했다.
 7. 플러그가 **KR(접지)** 인지, 100–240V인지 봤다.
 
-이 일곱 줄은 5분이면 끝납니다. 값이 5만 원인 물건에 5분을 쓰는 것이 아깝다면, 반대로 생각해 보십시오. 반품 배송비와 통관 보류로 날리는 시간이 훨씬 깁니다. 해외직구 기계식 키보드·스위치를 고를 때 축·핫스왑 표기를 읽는 법은 [기계식 키보드 스위치 고르는 법 — 적축·갈축·청축·은축과 핫스왑](/articles/mechanical-keyboard-switch-guide)에 정리했습니다. 해외직구 SSD를 고를 때는 인증·관부가세에 더해 슬롯 규격과 TBW를 확인해야 하는데, 그 기준은 [SSD 고르는 법 — PCIe 4.0·5.0·TLC·QLC·TBW·DRAM](/articles/ssd-nvme-buying-guide)에 있습니다. 콘센트에 꽂는 국내 제품의 정격 표기(16A 250V·3,520W)를 읽는 법은 [멀티탭 16A·10A — 3,520W 과부하 계산](/articles/multitap-16a-10a-overload-guide)에, 직구 인덕션의 전원·냄비 조건은 [인덕션·하이라이트·가스레인지 — 전기요금과 냄비 호환](/articles/induction-highlight-gas-cost-cookware-guide)에 있습니다. 국내 제품의 KC 안전인증번호 확인과 37℃·용기 조건은 [전기장판·카본매트 전기요금 — 8시간 458~893Wh와 37℃ 저온화상](/articles/electric-blanket-carbon-mat-electricity-safety-guide)와 [전자레인지 출력과 용기 — 700W·1000W 시간 환산, 금속·PS·PET](/articles/microwave-output-watt-container-guide)에 정리했습니다. 에어프라이어의 KC 인증·220V 60Hz·접지 15A 콘센트와 세척·안전 기준은 [에어프라이어 전기요금·세척·안전 — 1,700W 20분 86~206원](/articles/air-fryer-power-cleaning-safety-guide)에 정리했습니다.
+이 일곱 줄은 5분이면 끝납니다. 값이 5만 원인 물건에 5분을 쓰는 것이 아깝다면, 반대로 생각해 보십시오. 반품 배송비와 통관 보류로 날리는 시간이 훨씬 깁니다. 해외직구 기계식 키보드·스위치를 고를 때 축·핫스왑 표기를 읽는 법은 [기계식 키보드 스위치 고르는 법 — 적축·갈축·청축·은축과 핫스왑](/articles/mechanical-keyboard-switch-guide)에 정리했습니다. 해외직구 SSD를 고를 때는 인증·관부가세에 더해 슬롯 규격과 TBW를 확인해야 하는데, 그 기준은 [SSD 고르는 법 — PCIe 4.0·5.0·TLC·QLC·TBW·DRAM](/articles/ssd-nvme-buying-guide)에 있습니다. 콘센트에 꽂는 국내 제품의 정격 표기(16A 250V·3,520W)를 읽는 법은 [멀티탭 16A·10A — 3,520W 과부하 계산](/articles/multitap-16a-10a-overload-guide)에, 직구 인덕션의 전원·냄비 조건은 [인덕션·하이라이트·가스레인지 — 전기요금과 냄비 호환](/articles/induction-highlight-gas-cost-cookware-guide)에 있습니다. 국내 제품의 KC 안전인증번호 확인과 37℃·용기 조건은 [전기장판·카본매트 전기요금 — 8시간 458~893Wh와 37℃ 저온화상](/articles/electric-blanket-carbon-mat-electricity-safety-guide)와 [전자레인지 출력과 용기 — 700W·1000W 시간 환산, 금속·PS·PET](/articles/microwave-output-watt-container-guide)에 정리했습니다. 에어프라이어의 KC 인증·220V 60Hz·접지 15A 콘센트와 세척·안전 기준은 [에어프라이어 전기요금·세척·안전 — 1,700W 20분 86~206원](/articles/air-fryer-power-cleaning-safety-guide)에 정리했습니다. 해외직구 디지털 도어락 10종 중 3종은 화재 시 수동레버가 녹고 리튬이차전지 5종은 170~260℃에서 발화·폭발했으며(소비자원 2025-02-18), 2025-05-07부터 리튬이차전지 도어락도 허용됩니다. KC 안전확인 확인과 비상전원·배터리 기준은 [스마트 도어락 배터리·화재 안전 — 3만 회, 270℃ 10분](/articles/smart-doorlock-battery-emergency-fire-safety-guide)에 정리했습니다.
 
 ## 참고 자료 (2026년 12월 11일 확인)
 
