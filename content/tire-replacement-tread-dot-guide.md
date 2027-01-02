@@ -8,7 +8,7 @@ short_title: |
   10℃에 0.07~0.14bar
 excerpt: "타이어 홈 1.6mm는 법적 마모한계이지 '아직 괜찮다'는 뜻이 아닙니다. TS한국교통안전공단 시험에서 빗길 시속 100km 제동거리는 홈 7.0mm 53m에서 1.6mm 91m(+38m)로 늘었고, 한국타이어는 3mm에서 여유 있게 교체하기를 제안합니다. 205/55R16 91V 표시(단면 폭·편평비·하중지수 615kg·속도기호 240km/h), DOT 끝 네 자리 생산연도(3525=2025년 35주), 미쉐린·콘티넨탈의 5년 점검·10년 교체 권고, 기온 10℃마다 0.07~0.14bar 감소와 공기압 점검법, 7℃ 이하 겨울용 타이어(눈길 40km/h 18.49m vs 37.84m)와 위치 교환 주기를 정리했습니다. 제휴 링크 없는 가이드입니다."
 date: 2026-12-20
-updated: 2026-12-23
+updated: 2027-01-02
 thumb: assets/images/thumb-tire-replacement.png
 thumb_alt: "타이어 교체 시기와 표시 읽기 — 마모한계 1.6mm·생산연도·공기압 (픽얼리 구매 가이드)"
 og: assets/og/og-tire-replacement.png
@@ -186,7 +186,7 @@ DOT 표시 끝의 숫자 네 자리가 제조 시점입니다. 앞 두 자리가
 - **두 개만 교체할 때** — 새 타이어 또는 마모가 적은 타이어를 **후륜**에 장착합니다. 미쉐린은 "안정성과 젖은 노면 접지력을 유지하기 위해 트레드가 깊은 타이어를 뒷바퀴에 장착하라"고 안내합니다.
 - **점검 항목** — 편마모, 중앙 집중 마모, 어깨 마모, 공기압 반복 저하, 주행 중 진동·쏠림이 있으면 얼라인먼트·밸런스를 점검합니다. 미쉐린은 스페어 타이어도 1년에 1회 공기압을 확인하라고 권합니다.
 
-차량 관리와 함께 보면 좋은 글이 있습니다. 겨울철 배터리와 블랙박스 주차녹화의 전압 기준은 [블랙박스 주차녹화와 배터리 — 차단 전압·녹화 시간 계산](/articles/dashcam-parking-battery-guide)에, 블랙박스용 microSD 선택은 [블랙박스·홈캠 microSD 고르는 법](/articles/dashcam-microsd-speed-endurance-guide)에 정리해 두었습니다. 차 안의 충전·연결 문제는 [무선 카플레이·안드로이드오토 동글 끊김과 지연 해결 순서](/articles/wireless-carplay-dongle-disconnect-guide), 실내 청소는 [차량 청소기 Baseus A5 Air](/articles/baseus-a5-air-car-vacuum) 글을 이어서 보면 됩니다.
+차량 관리와 함께 보면 좋은 글이 있습니다. 겨울철 배터리와 블랙박스 주차녹화의 전압 기준은 [블랙박스 주차녹화와 배터리 — 차단 전압·녹화 시간 계산](/articles/dashcam-parking-battery-guide)에, 블랙박스용 microSD 선택은 [블랙박스·홈캠 microSD 고르는 법](/articles/dashcam-microsd-speed-endurance-guide)에 정리해 두었습니다. 차 안의 충전·연결 문제는 [무선 카플레이·안드로이드오토 동글 끊김과 지연 해결 순서](/articles/wireless-carplay-dongle-disconnect-guide), 실내 청소는 [차량 청소기 Baseus A5 Air](/articles/baseus-a5-air-car-vacuum) 글을 이어서 보면 됩니다. 겨울철 워셔액(-25℃)·와이퍼 수명·배터리 관리와 성에 제거·점프 스타트 순서는 [겨울 자동차 와이퍼·워셔액·배터리 — 워셔액 -25℃, 와이퍼 1년](/articles/winter-car-wiper-washer-battery-guide)에 정리했습니다.
 
 ## 8. 교체 전 5분 체크리스트
 
